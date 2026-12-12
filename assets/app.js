@@ -52,6 +52,7 @@
   function applyStatic() {
     try {
       document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.documentElement.setAttribute("data-lang", lang);
       document.querySelectorAll("[data-i18n]").forEach(function (el) {
         var v = c(el.getAttribute("data-i18n"));
         if (v) el.textContent = v;

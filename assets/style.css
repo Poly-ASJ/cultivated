@@ -42,24 +42,26 @@
 }
 
 /* ---------------- 首帧语言闸门 ----------------
- * 静态 HTML 正文写的是中文，站点默认语言是英文：词库换文之前先把 data-i18n 藏起来，
- * 不然每次进页面都看得见「先中文、后英文」闪一下（换文还会撑一次布局）。
+ * 静态 HTML 正文写的是英文，站点默认语言也是英文：默认不藏任何文字，
+ * 读者进页面就直接看见内容，不用等脚本。
+ * 只有上次选过中文的读者（head 里的 lang-boot 先把 data-lang="zh" 挂上）才需要藏到换文完成，
+ * 免得看见「先英文、后中文」闪一下。
  * 放行有三条，任一条生效就够：
  *   1) app.js 的 applyStatic() 换完文设 data-i18n-ready（正常路径）；
  *   2) app.js 解析时预先挂的 1.5s 兜底定时器，换文中途抛错也会放行；
  *   3) 下面这条 1.2s 的 animation：JS 根本没加载进来时，纯 CSS 自己把文字放出来。
  * 用 visibility 而不是 display：元素仍然占位，放行时不会引起重排。
  */
-html:not([data-i18n-ready]) [data-i18n] {
+html[data-lang="zh"]:not([data-i18n-ready]) [data-i18n] {
   visibility: hidden;
   animation: ce-i18n-gate 1ms linear 1.2s forwards; /* token-ok: 首帧闸门兜底超时，不是动效手感值 */
 }
 @keyframes ce-i18n-gate {
   to { visibility: visible; }
 }
-/* 浏览器明确「脚本被禁」时不必等：直接显示页面里写好的中文原文 */
+/* 浏览器明确「脚本被禁」时不必等：lang-boot 不会跑，直接显示英文兜底 */
 @media (scripting: none) {
-  html:not([data-i18n-ready]) [data-i18n] {
+  html[data-lang="zh"]:not([data-i18n-ready]) [data-i18n] {
     visibility: visible;
     animation: none;
   }

@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script data-lang-boot>try{if(localStorage.getItem("ce-lang")==="zh")document.documentElement.setAttribute("data-lang","zh");}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
-<title data-i18n-title="k0515">更新日志 · CultivatED</title>
+<title data-i18n-title="k0515">Changelog · CultivatED</title>
 <meta name="description" content="Every release from 0.3.0 to 0.9.8, written in plain language.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2603c'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#faf9f5">
-<link rel="stylesheet" href="assets/style.css?v=273">
-  <link rel="stylesheet" href="assets/motion.css?v=273">
-  <link rel="stylesheet" href="assets/changelog.css?v=273">
+<link rel="stylesheet" href="assets/style.css?v=274">
+  <link rel="stylesheet" href="assets/motion.css?v=274">
+  <link rel="stylesheet" href="assets/changelog.css?v=274">
   <!-- seo:begin (tools/gen-seo.mjs) -->
   <link rel="canonical" href="https://poly-asj.github.io/cultivated/changelog">
   <meta property="og:type" content="website">
@@ -38,24 +39,24 @@
     <nav class="nav" data-i18n-tip="k0001">
       <div class="nav-tabs" data-nav-tabs data-active="none">
         <span class="nav-indicator" aria-hidden="true"></span>
-      <a class="nav-tab" href="./" data-i18n-tip="k0002" title="首页"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M9.5 20v-6h5v6"/></svg><span class="nav-label" data-i18n="k0002">首页</span></a>
-      <a class="nav-tab" href="paper-trail" data-i18n-tip="k0003" title="纸迹"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h6M9 16h6"/></svg><span class="nav-label" data-i18n="k0003">纸迹</span></a>
-      <a class="nav-tab" href="artifacts" data-i18n-tip="k0442" title="成果库"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span class="nav-label" data-i18n="k0442">成果库</span></a>
+      <a class="nav-tab" href="./" data-i18n-tip="k0002" title="首页"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M9.5 20v-6h5v6"/></svg><span class="nav-label" data-i18n="k0002">Home</span></a>
+      <a class="nav-tab" href="paper-trail" data-i18n-tip="k0003" title="纸迹"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h6M9 16h6"/></svg><span class="nav-label" data-i18n="k0003">Paper Trail</span></a>
+      <a class="nav-tab" href="artifacts" data-i18n-tip="k0442" title="成果库"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span class="nav-label" data-i18n="k0442">Artifacts</span></a>
       </div>
     </nav>
     <div class="submit-wrap" data-submit-wrap>
       <button class="submit-trigger" type="button" popovertarget="submit-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="submit-menu" data-i18n-tip="k0658" title="提交">
         <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>
-        <span class="submit-label" data-i18n="k0658">提交</span>
+        <span class="submit-label" data-i18n="k0658">Submit</span>
       </button>
       <div class="submit-menu" id="submit-menu" role="menu" aria-hidden="true" inert>
         <a class="submit-item" role="menuitem" href="feedback" data-i18n-tip="k0659" title="提交反馈">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
-          <span><b data-i18n="k0659">提交反馈</b><small data-i18n="k0617">对我们反馈</small></span>
+          <span><b data-i18n="k0659">Send feedback</b><small data-i18n="k0617">Goes straight to the team</small></span>
         </a>
         <a class="submit-item" role="menuitem" href="https://cultivated-upload.netlify.app/" target="_blank" rel="noopener" data-i18n-tip="k0661" title="提交作品">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>
-          <span><b data-i18n="k0661">提交作品</b><small data-i18n="k0662">上传 PPTX、PDF、图片或视频</small></span>
+          <span><b data-i18n="k0661">Submit work</b><small data-i18n="k0662">Upload a PPTX, PDF, image or video</small></span>
         </a>
       </div>
     </div>
@@ -66,8 +67,8 @@
 <section class="page-hero">
   <div class="wrap page-head">
       <span class="eyebrow">CHANGELOG</span>
-      <h1><span data-i18n="k0444">两百七十多个版本，改了什么</span></h1>
-      <p class="lede" data-i18n="k0445">版本按阶段分组，每段写这些版本给读者带来了什么变化：多了什么、删了什么、哪里更清楚了。早期版本没有逐条记录，只有阶段小结。</p>
+      <h1><span data-i18n="k0444">What changed across two hundred and seventy versions</span></h1>
+      <p class="lede" data-i18n="k0445">The page groups versions by phase. Each phase describes what changed for a reader and says what was added, what was removed, and what became clearer. Early versions have no record for each release, only a phase summary.</p>
   </div>
 </section>
 
@@ -77,136 +78,136 @@
     <div class="cl-phase">
       <div class="cl-phase-head">
         <span class="cl-range" data-i18n="k1470">0.3.0</span>
-        <h2 data-i18n="k1471">第一版能看</h2>
+        <h2 data-i18n="k1471">A first version</h2>
       </div>
       <ul class="cl-list prose">
-        <li><b>0.3.0</b><span data-i18n="k1472">最早的一批页面立起来：首页、成果库、三份完整故事、证据库。</span></li>
+        <li><b>0.3.0</b><span data-i18n="k1472">The first pages went up: a home page, the gallery, three full stories and an evidence library.</span></li>
       </ul>
     </div>
     <div class="cl-phase">
       <div class="cl-phase-head">
-        <span class="cl-range" data-i18n="k1473">0.3.0 到 0.3.1</span>
-        <h2 data-i18n="k1474">站点成形</h2>
+        <span class="cl-range" data-i18n="k1473">0.3.0 to 0.3.1</span>
+        <h2 data-i18n="k1474">The site takes shape</h2>
       </div>
       <ul class="cl-list prose">
-        <li><b>0.3.0</b><span data-i18n="k1475">交通账本单独一页，证据只放证据。</span></li>
-        <li><b>0.3.0</b><span data-i18n="k1476">成果库按三个阶段分组，Our Food 单开一页，旧链接照样能进。</span></li>
-        <li><b>0.3.1</b><span data-i18n="k1477">三份完整故事上线：Our Climate、Our Food、Our World。</span></li>
-        <li><b>0.3.1</b><span data-i18n="k1478">手机上也能正常读：导航、阅读进度、窄屏排版都补上了。</span></li>
+        <li><b>0.3.0</b><span data-i18n="k1475">The transport ledger got its own page, so evidence sits on its own.</span></li>
+        <li><b>0.3.0</b><span data-i18n="k1476">The gallery split into three phases, Our Food got its own page, and old links still work.</span></li>
+        <li><b>0.3.1</b><span data-i18n="k1477">Three full stories went up: Our Climate, Our Food and Our World.</span></li>
+        <li><b>0.3.1</b><span data-i18n="k1478">The site became readable on phones, with navigation, reading progress and a narrow-screen layout.</span></li>
       </ul>
     </div>
     <div class="cl-phase">
       <div class="cl-phase-head">
-        <span class="cl-range" data-i18n="k1479">0.3.1 到 0.3.2</span>
-        <h2 data-i18n="k1480">统一版式</h2>
+        <span class="cl-range" data-i18n="k1479">0.3.1 to 0.3.2</span>
+        <h2 data-i18n="k1480">One layout</h2>
       </div>
       <ul class="cl-list prose">
-        <li><b>0.3.1</b><span data-i18n="k1481">全站字号、行距、留白统一，页面之间不再各写各的。</span></li>
-        <li><b>0.3.2</b><span data-i18n="k1482">证据页加了吸顶导航，滚到哪都知道自己在哪个章节。</span></li>
-        <li><b>0.3.2</b><span data-i18n="k1483">顶栏定成现在的样子：磨砂玻璃、悬浮胶囊、手机上更矮的一行。</span></li>
+        <li><b>0.3.1</b><span data-i18n="k1481">Type sizes, line heights and spacing were unified across the site.</span></li>
+        <li><b>0.3.2</b><span data-i18n="k1482">The evidence page got a sticky index, so you always know which section you are in.</span></li>
+        <li><b>0.3.2</b><span data-i18n="k1483">The header settled into its current form: frosted glass, a floating pill row and a shorter bar on phones.</span></li>
       </ul>
     </div>
     <div class="cl-phase">
       <div class="cl-phase-head">
-        <span class="cl-range" data-i18n="k1484">0.3.2 到 0.3.5</span>
-        <h2 data-i18n="k1485">长出更多页面</h2>
+        <span class="cl-range" data-i18n="k1484">0.3.2 to 0.3.5</span>
+        <h2 data-i18n="k1485">More pages</h2>
       </div>
       <ul class="cl-list prose">
-        <li><b>0.3.2</b><span data-i18n="k1486">更新日志和关于我们两页上线。</span></li>
-        <li><b>0.3.3</b><span data-i18n="k1487">作品按日期排在一条时间线上，没有日期的也不会掉。</span></li>
-        <li><b>0.3.3</b><span data-i18n="k1488">四个任务各自有了详情页，做法、照片、幻灯片都能翻。</span></li>
-        <li><b>0.3.3</b><span data-i18n="k1489">全站换字体并自己托管；再生纸的照片和幻灯片的来源整理了一遍。</span></li>
-        <li><b>0.3.4</b><span data-i18n="k1490">成果库分成三层：三张阶段卡、上半屏的完整故事、下半屏的四个任务。</span></li>
-        <li><b>0.3.4</b><span data-i18n="k1491">页脚分成多列，关于我们和更新日志常驻底部。</span></li>
-        <li><b>0.3.4</b><span data-i18n="k1492">完整故事加了三节：四个任务怎么做、怎么自己核对、还没做完的部分。</span></li>
-        <li><b>0.3.5</b><span data-i18n="k1493">三份故事各自独立成页，成果库的地址改成 artifacts.html。</span></li>
+        <li><b>0.3.2</b><span data-i18n="k1486">A changelog page and an about page went up.</span></li>
+        <li><b>0.3.3</b><span data-i18n="k1487">Works were placed on a dated timeline, and the undated ones stayed visible.</span></li>
+        <li><b>0.3.3</b><span data-i18n="k1488">Each mission got a detail page with its method, photos and slides.</span></li>
+        <li><b>0.3.3</b><span data-i18n="k1489">The site switched to self-hosted fonts, and the recycled-paper photos and slide sources were tidied.</span></li>
+        <li><b>0.3.4</b><span data-i18n="k1490">The gallery became three layers: three phase cards, the full story on top and the four missions below.</span></li>
+        <li><b>0.3.4</b><span data-i18n="k1491">The footer split into columns, with About and Changelog always at the bottom.</span></li>
+        <li><b>0.3.4</b><span data-i18n="k1492">Full stories gained three sections: how each mission was done, how to check it yourself, and what is still open.</span></li>
+        <li><b>0.3.5</b><span data-i18n="k1493">Each story became its own page, and the gallery moved to artifacts.html.</span></li>
       </ul>
     </div>
     <div class="cl-phase">
       <div class="cl-phase-head">
-        <span class="cl-range" data-i18n="k1494">0.3.5 到 0.3.6</span>
-        <h2 data-i18n="k1495">改名，换个读法</h2>
+        <span class="cl-range" data-i18n="k1494">0.3.5 to 0.3.6</span>
+        <h2 data-i18n="k1495">A new name, a new read</h2>
       </div>
       <ul class="cl-list prose">
-        <li><b>0.3.5</b><span data-i18n="k1496">证据库改叫「纸迹 / Paper Trail」，旧链接还能用。</span></li>
-        <li><b>0.3.5</b><span data-i18n="k1497">完整故事去掉阶段切换按钮，一口气读完；手机上的时间线不再挤在一起。</span></li>
-        <li><b>0.3.6</b><span data-i18n="k1498">中英文案集中在一处维护，切语言不会再漏出中文。</span></li>
+        <li><b>0.3.5</b><span data-i18n="k1496">The evidence library became Paper Trail, and old links kept working.</span></li>
+        <li><b>0.3.5</b><span data-i18n="k1497">Stories dropped the phase switcher and read top to bottom, and the timeline stopped crowding on phones.</span></li>
+        <li><b>0.3.6</b><span data-i18n="k1498">Chinese and English copy lives in one place, so switching language no longer leaks Chinese.</span></li>
       </ul>
     </div>
     <div class="cl-phase">
       <div class="cl-phase-head">
-        <span class="cl-range" data-i18n="k1499">0.3.6 到 0.4.1</span>
-        <h2 data-i18n="k1500">任务页长出来，再收回去</h2>
+        <span class="cl-range" data-i18n="k1499">0.3.6 to 0.4.1</span>
+        <h2 data-i18n="k1500">Missions grow, then settle</h2>
       </div>
       <ul class="cl-list prose">
-        <li><b>0.3.6</b><span data-i18n="k1501">任务卡整张能点；任务详情排成四段：手册原文 / 我们的理解 / 我们的计划 / 最终成果。</span></li>
-        <li><b>0.3.6</b><span data-i18n="k1502">按钮、卡片、折叠块加了按压和展开反馈；点卡片进详情时，标题从卡片位置滑过去。</span></li>
-        <li><b>0.3.7</b><span data-i18n="k1503">切语言时页面平滑过渡，不再硬切。</span></li>
-        <li><b>0.3.7</b><span data-i18n="k1504">点目录、开图片、填表单都有反馈：目标段落闪一下，图片加载失败显示虚线框。</span></li>
-        <li><b>0.3.7</b><span data-i18n="k1505">市场调查加了一张记录表：日期、地点、商品、产地、价格、照片编号。</span></li>
-        <li><b>0.3.8</b><span data-i18n="k1506">全站中文改成同一个语气：标题、正文、按钮读起来是一套。</span></li>
-        <li><b>0.3.8</b><span data-i18n="k1507">成果库三个页面第一屏统一；纸迹的名字在页头、导航、标题里统一成 Paper Trail。</span></li>
-        <li><b>0.3.8</b><span data-i18n="k1509">关于我们、更新日志、反馈、任务、故事页第一屏统一成一个样子。</span></li>
-        <li><b>0.3.9</b><span data-i18n="k1510">减碳足迹和手工再生纸先写出详细版：做法、记录、照片。</span></li>
-        <li><b>0.3.9</b><span data-i18n="k1511">顶栏收成三格（首页 / 证据 / 成果库），任务列表页撤掉，入口并进阶段页。</span></li>
-        <li><b>0.3.9</b><span data-i18n="k1512">任务详情改回独立页面，点卡片跳过去。</span></li>
-        <li><b>0.4.0</b><span data-i18n="k1513">减碳足迹页加厚到 11 节，加了环形图和堆叠条；每节配图标。</span></li>
-        <li><b>0.4.0</b><span data-i18n="k1514">手机小屏上重排图标和图表，条形图滚到时会从零长出来。</span></li>
-        <li><b>0.4.0</b><span data-i18n="k1515">校园用纸、社区回收、手工再生纸三个任务页重排，每节配图标；没做完的部分标「待补」。</span></li>
-        <li><b>0.4.1</b><span data-i18n="k1516">页脚「关于我们」「更新日志」改成和同栏一样的颜色。</span></li>
-      </ul>
-    </div>
-
-    <div class="cl-phase">
-      <div class="cl-phase-head">
-        <span class="cl-range" data-i18n="k1518">0.4.1 到 0.8.4</span>
-        <h2 data-i18n="k1519">任务页回来，设计系统和英文重来一遍</h2>
-      </div>
-      <ul class="cl-list prose">
-        <li><b>0.7.7</b><span data-i18n="k1520">任务总览页撤掉，四个任务并进 Our Climate / Our Food / Our World；L3、M9 的详情重写成八节和七节，带数字卡、对比图和证据图。</span></li>
-        <li><b>0.7.6</b><span data-i18n="k1521">全站第一屏收成同一个外壳，四套旧页头从页面和样式表里一起删掉。</span></li>
-        <li><b>0.6.5</b><span data-i18n="k1522">设计系统开始被机器拦住：token 档位写进文档，检查脚本拦写死值；语言切换和阅读模式的转场用同一组时长。</span></li>
-        <li><b>0.7.5</b><span data-i18n="k1523">英文重写 299 句，去掉电报体和名词堆标题；中文一个字没动。文案检查进了发布门槛。</span></li>
-        <li><b>0.8.4</b><span data-i18n="k1524">条形图、环形图、堆叠条和小节图标换成一整套内嵌 SVG：参考线、斜线纹理、读屏标签都有。</span></li>
+        <li><b>0.3.6</b><span data-i18n="k1501">Whole mission cards became tappable, and details were laid out as source, understanding, plan and results.</span></li>
+        <li><b>0.3.6</b><span data-i18n="k1502">Buttons, cards and fold-outs got press and open feedback, and opening a card slides its title into place.</span></li>
+        <li><b>0.3.7</b><span data-i18n="k1503">Switching language now fades smoothly instead of cutting hard.</span></li>
+        <li><b>0.3.7</b><span data-i18n="k1504">Jumping to a section, opening an image and filling a form all give feedback; a broken image shows a dashed frame.</span></li>
+        <li><b>0.3.7</b><span data-i18n="k1505">The market survey got a record sheet with date, place, item, origin, price and photo number.</span></li>
+        <li><b>0.3.8</b><span data-i18n="k1506">Chinese headlines, paragraphs and buttons now share one voice.</span></li>
+        <li><b>0.3.8</b><span data-i18n="k1507">The three gallery pages got one first screen, and Paper Trail became the name everywhere.</span></li>
+        <li><b>0.3.8</b><span data-i18n="k1509">About, changelog, feedback, mission and story pages share one first screen.</span></li>
+        <li><b>0.3.9</b><span data-i18n="k1510">The low-carbon and recycled-paper missions got their detailed write-ups first: method, records, photos.</span></li>
+        <li><b>0.3.9</b><span data-i18n="k1511">The header shrank to three tabs, and the mission list page retired into the phase page.</span></li>
+        <li><b>0.3.9</b><span data-i18n="k1512">Mission details became separate pages opened from a card.</span></li>
+        <li><b>0.4.0</b><span data-i18n="k1513">The low-carbon page grew to eleven sections with a donut, a stacked bar and section icons.</span></li>
+        <li><b>0.4.0</b><span data-i18n="k1514">Icons and charts were re-fitted for small phones, and bars grow from zero as you reach them.</span></li>
+        <li><b>0.4.0</b><span data-i18n="k1515">The paper-use, community recycling and recycled-paper mission pages were rebuilt section by section; unfinished parts say so.</span></li>
+        <li><b>0.4.1</b><span data-i18n="k1516">The footer's About and Changelog links were recolored to match their column.</span></li>
       </ul>
     </div>
 
     <div class="cl-phase">
       <div class="cl-phase-head">
-        <span class="cl-range" data-i18n="k1531">0.8.5 到 0.9.0</span>
-        <h2 data-i18n="k1532">收尾：一眼看懂，也不添乱</h2>
+        <span class="cl-range" data-i18n="k1518">0.4.1 to 0.8.4</span>
+        <h2 data-i18n="k1519">Tasks return, then the design system and English get rebuilt</h2>
       </div>
       <ul class="cl-list prose">
-        <li><b>0.8.8</b><span data-i18n="k1533">手机打开首页，标题、导语、按钮和四个关键数字都在第一屏，不用先滚一下。</span></li>
-        <li><b>0.8.8</b><span data-i18n="k1534">出行的数字会从零跳到终值，约一秒；12 月 18 日这样的日期保持不动，免得读成一个数量。</span></li>
-        <li><b>0.8.8</b><span data-i18n="k1535">图下面不再挂一句解说，上下文写进正文；手机点一下也不会留下假的悬停色。</span></li>
-        <li><b>0.8.9</b><span data-i18n="k1536">首页四个数字按意思上色：变好的绿、变差的红，日期不上色。</span></li>
-        <li><b>0.8.9</b><span data-i18n="k1539">窄屏适配修好了：任务卡图片不再出框，320px 下也不横向滚动；目录标题跟着中英切换走。</span></li>
-        <li><b>0.9.0</b><span data-i18n="k1540">长篇搬到各阶段页面下面了，从首页进来走的也是这一层地址。</span></li>
-        <li><b>0.9.0</b><span data-i18n="k1541">证据页英文名统一为 Paper Trail；折叠块改用左侧小箭头，四个任务标记形状一致。</span></li>
+        <li><b>0.7.7</b><span data-i18n="k1520">The task index is gone: the four tasks now live inside Our Climate, Our Food and Our World. L3 and M9 details were rewritten into eight and seven sections, with number cards, comparison charts and photo evidence.</span></li>
+        <li><b>0.7.6</b><span data-i18n="k1521">Every inner page now opens the same way; the four older page headers were removed from both the pages and the stylesheets.</span></li>
+        <li><b>0.6.5</b><span data-i18n="k1522">The design system became something a script enforces: token steps live in the docs and hard-coded values fail the check. Language and reading-mode transitions share one set of durations.</span></li>
+        <li><b>0.7.5</b><span data-i18n="k1523">299 English sentences were rewritten to drop telegraphic phrasing and noun-stack headings; the Chinese stayed untouched. Copy checks joined the release gate.</span></li>
+        <li><b>0.8.4</b><span data-i18n="k1524">Bar charts, donuts, stacked bars and section icons are now one inline SVG system, with gridlines, hatching and screen-reader labels.</span></li>
       </ul>
     </div>
 
     <div class="cl-phase">
       <div class="cl-phase-head">
-        <span class="cl-range" data-i18n="k1568">0.9.0 到 0.9.8</span>
-        <h2 data-i18n="k1569">收口：地址统一，记录拆细</h2>
+        <span class="cl-range" data-i18n="k1531">0.8.5 to 0.9.0</span>
+        <h2 data-i18n="k1532">Finishing pass: legible at a glance, nothing in the way</h2>
       </div>
       <ul class="cl-list prose">
-        <li><b>0.9.2</b><span data-i18n="k1570">完整故事收进各自阶段目录，顶栏和页脚改由模板生成；四个任务的标记统一成同一种形状，折叠块换成左侧小箭头。</span></li>
-        <li><b>0.9.3</b><span data-i18n="k1571">证据页按九条意见逐条改：账本截图盖掉状态栏，条形图换成实心条，骑行写清美团、哈啰、滴滴青桔。</span></li>
-        <li><b>0.9.4</b><span data-i18n="k1572">账单证据换成按月拼接的四张图，151 条交通记录按月份分开，三万像素的长条不再出现。</span></li>
-        <li><b>0.9.5</b><span data-i18n="k1573">首页第三节改成行式列表，往下滚的两节不再长得一样。</span></li>
-        <li><b>0.9.6</b><span data-i18n="k1574">原始记录改成三层分类：账单、骑车记录、步数，账单再按商家拆开；站点地址换成新域名，29 处链接去掉 .html 后缀。</span></li>
-        <li><b>0.9.7</b><span data-i18n="k1575">上传通道修好跨域，一个作品能带多个文件和一张封面，上传页写成「要码、上传、等」三步。</span></li>
-        <li><b>0.9.8</b><span data-i18n="k1576">阶段页链接去掉多余参数，任务详情里指错的完整故事改到新页，成果库的跳阶段按钮补回描边和纸感底色。</span></li>
+        <li><b>0.8.8</b><span data-i18n="k1533">On a phone, the title, lede, buttons and four key numbers all fit the first screen, with no scrolling.</span></li>
+        <li><b>0.8.8</b><span data-i18n="k1534">Travel figures count up from zero in about a second; a date like 18 December stays still so it does not read as a quantity.</span></li>
+        <li><b>0.8.8</b><span data-i18n="k1535">Images no longer carry a caption line. Context lives in the copy, and a tap on a phone no longer leaves a fake hover colour behind.</span></li>
+        <li><b>0.8.9</b><span data-i18n="k1536">The four front-page numbers are colour-coded by meaning: green for improvement, red for a worsening, and dates stay plain.</span></li>
+        <li><b>0.8.9</b><span data-i18n="k1539">Narrow-screen fixes: mission images stay inside their cards, no sideways scrolling at 320px, and the contents label follows the language switch.</span></li>
+        <li><b>0.9.0</b><span data-i18n="k1540">Long reads now sit under their stage, and that is the path visitors take from the front page too.</span></li>
+        <li><b>0.9.0</b><span data-i18n="k1541">The evidence page is called Paper Trail in English throughout; collapsible blocks use one small left arrow, and all four mission tags share the same shape.</span></li>
+      </ul>
+    </div>
+
+    <div class="cl-phase">
+      <div class="cl-phase-head">
+        <span class="cl-range" data-i18n="k1568">0.9.0 to 0.9.8</span>
+        <h2 data-i18n="k1569">Tightening: one address per page, finer records</h2>
+      </div>
+      <ul class="cl-list prose">
+        <li><b>0.9.2</b><span data-i18n="k1570">Full stories moved under their stage folders; the header and footer now come from templates; the four task markers share one shape and the folding blocks use a small left arrow.</span></li>
+        <li><b>0.9.3</b><span data-i18n="k1571">The evidence page followed nine review notes: the ledger screenshots cover the status bar, bars became solid ink, and the rides name Meituan, Hello and Didi Qingju.</span></li>
+        <li><b>0.9.4</b><span data-i18n="k1572">Bill evidence became four monthly strips; 151 transport records sit under their months instead of one thirty-thousand-pixel image.</span></li>
+        <li><b>0.9.5</b><span data-i18n="k1573">The third homepage section uses a row list, so two stacked sections no longer look the same.</span></li>
+        <li><b>0.9.6</b><span data-i18n="k1574">Raw records gained three levels: bills, rides and steps, with bills split by merchant; the site moved to its new address and 29 links dropped the .html suffix.</span></li>
+        <li><b>0.9.7</b><span data-i18n="k1575">The upload channel passes its cross-origin check, one work can carry several files plus a cover, and the upload page reads as three steps.</span></li>
+        <li><b>0.9.8</b><span data-i18n="k1576">Stage links lost a leftover query parameter, a full-story link now points at the new page, and the jump button on the artifacts page got its border and paper fill back.</span></li>
       </ul>
     </div>
 
     <div class="cl-tail">
-      <h2 data-i18n="k0493">这一页怎么来的</h2>
-      <p data-i18n="k0494">版本号按发布顺序编排，每三个版本共用一个号，0.3.9 之后直接进 0.4.0。每条说明都按提交信息重写，用读者看得懂的话说清楚。早期版本合并成阶段写，没有依据的地方不补细节。</p>
-      <p><a class="act" href="team" data-i18n="k0495">关于我们与代码结构 →</a></p>
+      <h2 data-i18n="k0493">How this page was made</h2>
+      <p data-i18n="k0494">Version numbers come from the build count in the repository. Each note is rewritten from its commit into plain language a reader can follow. History before v69 is compressed into phase summaries, and where there is no record, the page says so.</p>
+      <p><a class="act" href="team" data-i18n="k0495">About us and the code layout →</a></p>
     </div>
 
   </div>
@@ -218,50 +219,50 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index"><span class="dot"></span><span class="brand-name">CultivatED</span></a>
-        <p data-i18n="k0696">这本账记着一所学校的碳足迹，每一笔都能自己查。</p>
+        <p data-i18n="k0696">This site tracks one school's carbon footprint in a ledger anyone can check.</p>
       </div>
 
       <nav class="foot-col" aria-label="Site">
-        <h4 data-i18n="k0697">站点</h4>
-        <a href="index" data-i18n="k0002">首页</a>
-        <a href="paper-trail" data-i18n="k0003">纸迹</a>
-        <a href="artifacts" data-i18n="k0442">成果库</a>
-        <a href="stages/our-climate/full-story" data-i18n="k0443">完整故事</a>
+        <h4 data-i18n="k0697">Site</h4>
+        <a href="index" data-i18n="k0002">Home</a>
+        <a href="paper-trail" data-i18n="k0003">Paper Trail</a>
+        <a href="artifacts" data-i18n="k0442">Artifacts</a>
+        <a href="stages/our-climate/full-story" data-i18n="k0443">Full story</a>
       </nav>
 
       <nav class="foot-col" aria-label="Missions">
-        <h4 data-i18n="k0702">任务</h4>
+        <h4 data-i18n="k0702">Missions</h4>
         <a href="stages/our-climate" data-i18n="k0016">Our Climate</a>
         <a href="stages/our-food" data-i18n="k0021">Our Food</a>
         <a href="stages/our-world" data-i18n="k0026">Our World</a>
       </nav>
 
       <nav class="foot-col" aria-label="About">
-        <h4 data-i18n="k0707">关于</h4>
-        <a class="about-link" href="team" data-i18n="k0693">关于我们</a>
-        <a class="about-link" href="changelog" data-i18n="k0709">更新日志</a>
-        <a href="feedback" data-i18n="k1309">填写反馈</a>
+        <h4 data-i18n="k0707">About</h4>
+        <a class="about-link" href="team" data-i18n="k0693">About us</a>
+        <a class="about-link" href="changelog" data-i18n="k0709">Changelog</a>
+        <a href="feedback" data-i18n="k1309">Send feedback</a>
       </nav>
 
       <nav class="foot-col" aria-label="Code">
-        <h4 data-i18n="k0711">代码</h4>
-        <a href="https://github.com/Poly-ASJ/cultivated" target="_blank" rel="noopener" data-i18n="k0712">GitHub 仓库 ↗</a>
+        <h4 data-i18n="k0711">Code</h4>
+        <a href="https://github.com/Poly-ASJ/cultivated" target="_blank" rel="noopener" data-i18n="k0712">GitHub repository ↗</a>
       </nav>
     </div>
 
     <div class="foot-base">
-      <span data-i18n="k0713">CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026</span>
-      <span class="foot-fine" data-i18n="k0714">GitHub 是海外网站，国内直连大概率打不开。</span>
+      <span data-i18n="k0713">CultivatED · Our World Main Mission · ASJ Pazhou campus · 2026</span>
+      <span class="foot-fine" data-i18n="k0714">GitHub is hosted abroad, so it usually won't load from mainland China.</span>
     </div>
   </div>
 </footer>
 <!-- FOOT:END -->
 
-<script src="assets/shared.js?v=273"></script>
-<script src="assets/content.js?v=273"></script>
-  <script src="assets/data.js?v=273"></script>
-<script src="assets/app.js?v=273"></script>
-<script src="assets/session.js?v=273"></script>
-<script src="assets/motion.js?v=273" defer></script>
+<script src="assets/shared.js?v=274"></script>
+<script src="assets/content.js?v=274"></script>
+  <script src="assets/data.js?v=274"></script>
+<script src="assets/app.js?v=274"></script>
+<script src="assets/session.js?v=274"></script>
+<script src="assets/motion.js?v=274" defer></script>
 </body>
 </html>

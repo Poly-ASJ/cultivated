@@ -3,17 +3,18 @@
 <head>
   <base href="../../">
 <meta charset="utf-8">
+<script data-lang-boot>try{if(localStorage.getItem("ce-lang")==="zh")document.documentElement.setAttribute("data-lang","zh");}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   
-<title data-i18n-title="k0975">Our Climate · 完整故事 · CultivatED</title>
+<title data-i18n-title="k0975">Our Climate · Full story · CultivatED</title>
 <meta name="description" content="The long version: what was done, where the numbers came from and what comes next.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23c9f531'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#faf9f5">
-<link rel="stylesheet" href="assets/style.css?v=273">
-  <link rel="stylesheet" href="assets/motion.css?v=273">
-  <link rel="stylesheet" href="assets/story-timeline.css?v=273">
+<link rel="stylesheet" href="assets/style.css?v=274">
+  <link rel="stylesheet" href="assets/motion.css?v=274">
+  <link rel="stylesheet" href="assets/story-timeline.css?v=274">
   <style>
     /* 本页专属：长文目录。只用 design-system 的 token 档位，别处不共享。 */
     .story-toc {
@@ -118,24 +119,24 @@
     <nav class="nav" data-i18n-tip="k0001">
       <div class="nav-tabs" data-nav-tabs data-active="2">
         <span class="nav-indicator" aria-hidden="true"></span>
-      <a class="nav-tab" href="./" data-i18n-tip="k0002" title="首页"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M9.5 20v-6h5v6"/></svg><span class="nav-label" data-i18n="k0002">首页</span></a>
-      <a class="nav-tab" href="paper-trail" data-i18n-tip="k0003" title="纸迹"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h6M9 16h6"/></svg><span class="nav-label" data-i18n="k0003">纸迹</span></a>
-      <a class="nav-tab" href="artifacts" aria-current="page" data-i18n-tip="k0442" title="成果库"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span class="nav-label" data-i18n="k0442">成果库</span></a>
+      <a class="nav-tab" href="./" data-i18n-tip="k0002" title="首页"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M9.5 20v-6h5v6"/></svg><span class="nav-label" data-i18n="k0002">Home</span></a>
+      <a class="nav-tab" href="paper-trail" data-i18n-tip="k0003" title="纸迹"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h6M9 16h6"/></svg><span class="nav-label" data-i18n="k0003">Paper Trail</span></a>
+      <a class="nav-tab" href="artifacts" aria-current="page" data-i18n-tip="k0442" title="成果库"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span class="nav-label" data-i18n="k0442">Artifacts</span></a>
       </div>
     </nav>
     <div class="submit-wrap" data-submit-wrap>
       <button class="submit-trigger" type="button" popovertarget="submit-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="submit-menu" data-i18n-tip="k0658" title="提交">
         <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>
-        <span class="submit-label" data-i18n="k0658">提交</span>
+        <span class="submit-label" data-i18n="k0658">Submit</span>
       </button>
       <div class="submit-menu" id="submit-menu" role="menu" aria-hidden="true" inert>
         <a class="submit-item" role="menuitem" href="feedback" data-i18n-tip="k0659" title="提交反馈">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
-          <span><b data-i18n="k0659">提交反馈</b><small data-i18n="k0617">对我们反馈</small></span>
+          <span><b data-i18n="k0659">Send feedback</b><small data-i18n="k0617">Goes straight to the team</small></span>
         </a>
         <a class="submit-item" role="menuitem" href="https://cultivated-upload.netlify.app/" target="_blank" rel="noopener" data-i18n-tip="k0661" title="提交作品">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>
-          <span><b data-i18n="k0661">提交作品</b><small data-i18n="k0662">上传 PPTX、PDF、图片或视频</small></span>
+          <span><b data-i18n="k0661">Submit work</b><small data-i18n="k0662">Upload a PPTX, PDF, image or video</small></span>
         </a>
       </div>
     </div>
@@ -145,8 +146,8 @@
 <nav class="crumb" aria-label="Breadcrumb">
   <div class="wrap">
     <ol>
-      <li><a href="index" data-i18n="k0002">首页</a></li>
-      <li><span aria-current="page" data-i18n="k0443">完整故事</span></li>
+      <li><a href="index" data-i18n="k0002">Home</a></li>
+      <li><span aria-current="page" data-i18n="k0443">Full story</span></li>
     </ol>
   </div>
 </nav>
@@ -156,8 +157,8 @@
 <section class="page-hero">
   <div class="wrap page-head">
     <p class="kicker">FULL STORY · 2026.11</p>
-    <h1 data-i18n="k0822">这半年做了什么</h1>
-    <p class="lead" data-i18n="k0823">这一页比汇报稿细：谁做了什么、数字怎么来的、哪里还没做到。每个数字都能点回纸迹，查原件。</p>
+    <h1 data-i18n="k0822">What six months produced</h1>
+    <p class="lead" data-i18n="k0823">This page goes into more detail than the deck. It says who did what, where each number came from, and what is still missing. Every figure links back to the original on the Paper Trail.</p>
   </div>
   <div class="wrap">
     <div class="hero-strip">
@@ -171,20 +172,20 @@
 
 <nav class="story-toc" aria-label="Contents">
   <details>
-    <summary><span data-i18n="k1537">目录</span><span class="toc-mark" aria-hidden="true">▾</span></summary>
+    <summary><span data-i18n="k1537">Contents</span><span class="toc-mark" aria-hidden="true">▾</span></summary>
     <ol>
-      <li><a href="#who"><span class="toc-no" aria-hidden="true">01</span><span data-i18n="k0827">八个人，各管一摊</span></a></li>
-      <li><a href="#numbers"><span class="toc-no" aria-hidden="true">02</span><span data-i18n="k0838">几个数字，摆在一起看</span></a></li>
-      <li><a href="#roadmap"><span class="toc-no" aria-hidden="true">03</span><span data-i18n="k0856">从 11 月到明年 6 月，四步走</span></a></li>
-      <li><a href="#method"><span class="toc-no" aria-hidden="true">04</span><span data-i18n="k0866">数字是怎么一步步做出来的</span></a></li>
-      <li><a href="#limits"><span class="toc-no" aria-hidden="true">05</span><span data-i18n="k0875">哪些地方还站不住</span></a></li>
-      <li><a href="#changes"><span class="toc-no" aria-hidden="true">06</span><span data-i18n="k0892">三件小事确实改了</span></a></li>
-      <li><a href="#deliver"><span class="toc-no" aria-hidden="true">07</span><span data-i18n="k0899">四件成品，两件已经成型</span></a></li>
-      <li><a href="#timeline"><span class="toc-no" aria-hidden="true">08</span><span data-i18n="k0915">到 12.18，还剩四步</span></a></li>
-      <li><a href="#mission-map"><span class="toc-no" aria-hidden="true">09</span><span data-i18n="k0924">四个任务，四条路子</span></a></li>
-      <li><a href="#check-it"><span class="toc-no" aria-hidden="true">10</span><span data-i18n="k0942">这一页的数字可以自己查</span></a></li>
-      <li><a href="#open-ends"><span class="toc-no" aria-hidden="true">11</span><span data-i18n="k0950">还没做完的部分，也写在这里</span></a></li>
-      <li><a href="#next"><span class="toc-no" aria-hidden="true">12</span><span data-i18n="k1320">读到这儿，往哪走都行</span></a></li>
+      <li><a href="#who"><span class="toc-no" aria-hidden="true">01</span><span data-i18n="k0827">Eight people, one job each</span></a></li>
+      <li><a href="#numbers"><span class="toc-no" aria-hidden="true">02</span><span data-i18n="k0838">The numbers, side by side</span></a></li>
+      <li><a href="#roadmap"><span class="toc-no" aria-hidden="true">03</span><span data-i18n="k0856">November to June next year, four steps</span></a></li>
+      <li><a href="#method"><span class="toc-no" aria-hidden="true">04</span><span data-i18n="k0866">How the numbers were made</span></a></li>
+      <li><a href="#limits"><span class="toc-no" aria-hidden="true">05</span><span data-i18n="k0875">Where this is still shaky</span></a></li>
+      <li><a href="#changes"><span class="toc-no" aria-hidden="true">06</span><span data-i18n="k0892">Three small changes, all landed</span></a></li>
+      <li><a href="#deliver"><span class="toc-no" aria-hidden="true">07</span><span data-i18n="k0899">Four deliverables, two already shaped</span></a></li>
+      <li><a href="#timeline"><span class="toc-no" aria-hidden="true">08</span><span data-i18n="k0915">Four steps to 12.18</span></a></li>
+      <li><a href="#mission-map"><span class="toc-no" aria-hidden="true">09</span><span data-i18n="k0924">Four missions, four routes</span></a></li>
+      <li><a href="#check-it"><span class="toc-no" aria-hidden="true">10</span><span data-i18n="k0942">The figures can be checked directly</span></a></li>
+      <li><a href="#open-ends"><span class="toc-no" aria-hidden="true">11</span><span data-i18n="k0950">This page also lists what is still unfinished.</span></a></li>
+      <li><a href="#next"><span class="toc-no" aria-hidden="true">12</span><span data-i18n="k1320">Where to go from here</span></a></li>
     </ol>
   </details>
 </nav>
@@ -192,55 +193,55 @@
 <section id="who" data-story-step="01" data-step-label="谁做了什么" data-step-when="11.05">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="sec-no" aria-hidden="true">01</span> <span data-i18n="k0827">八个人，各管一摊</span></h2>
-      <p data-i18n="k0828">主任务对外代表全组；每个分任务自己管自己的证据。谁做了什么、各自还缺什么，统一写在团队页，这里只留入口。</p>
+      <h2><span class="sec-no" aria-hidden="true">01</span> <span data-i18n="k0827">Eight people, one job each</span></h2>
+      <p data-i18n="k0828">The main task speaks for the whole group. Each sub-task keeps its own evidence. Who did what, and what each one still owes, is on the team page; this page just opens the door.</p>
     </div>
     <div class="hero-actions">
-      <a class="btn btn-lime" href="team"><span data-i18n="k0992">八个人，四项任务</span></a>
-      <a class="btn btn-ghost" href="mission?m=l3"><span data-i18n="k0829">主任务 · 减碳足迹</span></a>
-      <a class="btn btn-ghost" href="mission?m=m9"><span data-i18n="k0084">手工再生纸</span></a>
-      <a class="btn btn-ghost" href="mission?m=m10"><span data-i18n="k0091">校园纸张调查</span></a>
-      <a class="btn btn-ghost" href="mission?m=m14"><span data-i18n="k0097">社区回收物</span></a>
+      <a class="btn btn-lime" href="team"><span data-i18n="k0992">Eight people, four missions</span></a>
+      <a class="btn btn-ghost" href="mission?m=l3"><span data-i18n="k0829">Main mission · carbon footprint</span></a>
+      <a class="btn btn-ghost" href="mission?m=m9"><span data-i18n="k0084">Handmade recycled paper</span></a>
+      <a class="btn btn-ghost" href="mission?m=m10"><span data-i18n="k0091">Campus paper survey</span></a>
+      <a class="btn btn-ghost" href="mission?m=m14"><span data-i18n="k0097">Community recycling</span></a>
     </div>
-    <p class="note" data-i18n="k0837">Dora 和 Ann 还负责 Level 1 食物与交通，和三件小行动一起算在 Climate 这一阶段里。</p>
+    <p class="note" data-i18n="k0837">Dora and Ann also cover Level 1 food and transport, which the Climate phase counts together with the three small actions.</p>
   </div>
 </section>
 
 <section id="numbers" data-story-step="02" data-step-label="数字一览" data-step-when="11 月">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="sec-no" aria-hidden="true">02</span> <span data-i18n="k0838">几个数字，摆在一起看</span></h2>
-      <p data-i18n="k0839">下面这些数来自已经公开的账本和记录。三套数各按各的规矩算，没有合并。</p>
+      <h2><span class="sec-no" aria-hidden="true">02</span> <span data-i18n="k0838">The numbers, side by side</span></h2>
+      <p data-i18n="k0839">These figures come from the ledger and records that are already public. The three sets were counted by different rules, so they stay separate.</p>
     </div>
     <div class="metric-row">
-      <div class="metric"><b>57</b><span data-i18n="k0840">次骑行（9–11 月，加起来 ¥73.10）</span></div>
-      <div class="metric"><b>6,504</b><span data-i18n="k0841">步 / 天（11 月，App 估算）</span></div>
-      <div class="metric"><b>−69%</b><span data-i18n="k0566">日常打车支出（9 → 11 月）</span></div>
-      <div class="metric"><b>12.18</b><span data-i18n="k0843">书面方案截止</span></div>
+      <div class="metric"><b>57</b><span data-i18n="k0840">rides, Sep–Nov (¥73.10 total)</span></div>
+      <div class="metric"><b>6,504</b><span data-i18n="k0841">steps a day, Nov (app estimate)</span></div>
+      <div class="metric"><b>−69%</b><span data-i18n="k0566">daily taxi spend, Sep → Nov</span></div>
+      <div class="metric"><b>12.18</b><span data-i18n="k0843">written proposal due</span></div>
     </div>
     <div class="chart">
-      <div class="bar-row"><span class="bar-label" data-i18n="k0545">10 月 · 打车</span><span class="bar-val" data-i18n="k0546">¥854.39 · 24 笔</span><span class="bar ghost"><i style="width:100%"></i></span></div>
-      <div class="bar-row"><span class="bar-label" data-i18n="k0547">11 月 · 打车</span><span class="bar-val" data-i18n="k0548">¥151.46 · 6 笔</span><span class="bar accent"><i style="width:17.7%"></i></span></div>
-      <div class="bar-row"><span class="bar-label" data-i18n="k0848">10 月 · 地铁骑行</span><span class="bar-val" data-i18n="k0550">¥54.60 · 17 笔</span><span class="bar ghost"><i style="width:6.4%"></i></span></div>
-      <div class="bar-row"><span class="bar-label" data-i18n="k0850">11 月 · 地铁骑行</span><span class="bar-val" data-i18n="k0552">¥200.10 · 57 次</span><span class="bar accent"><i style="width:23.4%"></i></span></div>
+      <div class="bar-row"><span class="bar-label" data-i18n="k0545">Oct · taxi</span><span class="bar-val" data-i18n="k0546">¥854.39 · 24 trips</span><span class="bar ghost"><i style="width:100%"></i></span></div>
+      <div class="bar-row"><span class="bar-label" data-i18n="k0547">Nov · taxi</span><span class="bar-val" data-i18n="k0548">¥151.46 · 6 trips</span><span class="bar accent"><i style="width:17.7%"></i></span></div>
+      <div class="bar-row"><span class="bar-label" data-i18n="k0848">Oct · metro &amp; bikes</span><span class="bar-val" data-i18n="k0550">¥54.60 · 17 rides</span><span class="bar ghost"><i style="width:6.4%"></i></span></div>
+      <div class="bar-row"><span class="bar-label" data-i18n="k0850">Nov · metro &amp; bikes</span><span class="bar-val" data-i18n="k0552">¥200.10 · 57 rides</span><span class="bar accent"><i style="width:23.4%"></i></span></div>
     </div>
-    <div class="chart-legend"><span data-i18n="k0852">斜线 = 10 月</span><span class="now" data-i18n="k0554">陶土色 = 11 月</span></div>
-    <p class="note" data-i18n="k0854">账本最新核定：11 月交通 22 笔 ¥211.66，其中低碳 16 笔 ¥60.20；打车 6 笔 ¥151.46 单列，不计入低碳。10 月对照 ¥788.51。PPT 里还有另一套数，三套并列，待拍板。</p>
-    <p class="note"><a class="act" href="paper-trail" data-i18n="k0855">去纸迹逐笔看 →</a></p>
+    <div class="chart-legend"><span data-i18n="k0852">Hatched = October</span><span class="now" data-i18n="k0554">Clay = November</span></div>
+    <p class="note" data-i18n="k0854">The latest ledger has 22 transport rows from November for ¥211.66; 16 of them are low-carbon and come to ¥60.20. The 6 taxi rows come to ¥151.46 and sit apart, outside the low-carbon total. October comes to ¥788.51 for comparison. The deck uses a third way of counting, so all three sets sit side by side until someone decides.</p>
+    <p class="note"><a class="act" href="paper-trail" data-i18n="k0855">Check the records row by row →</a></p>
   </div>
 </section>
 
 <section id="roadmap" data-story-step="03" data-step-label="四阶段" data-step-when="11→6月">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="sec-no" aria-hidden="true">03</span> <span data-i18n="k0856">从 11 月到明年 6 月，四步走</span></h2>
-      <p data-i18n="k0857">项目时间线跟徽章的三段各算各的。现在走到第二步。</p>
+      <h2><span class="sec-no" aria-hidden="true">03</span> <span data-i18n="k0856">November to June next year, four steps</span></h2>
+      <p data-i18n="k0857">The project timeline and the three badge phases run on separate counts. The work is now at step two.</p>
     </div>
     <ol class="story-timeline">
-      <li class="done"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4.5 12h14.5"></path><path d="M13 6.5l5.5 5.5-5.5 5.5"></path></svg></span><span class="when">2026.11</span><h3 data-i18n="k0858">打底 · 已做完</h3><p data-i18n="k0859">11.05 启动会；11.09–11.11 拍了三次；11.02 起逐笔记账；11.22 十四天打卡结束。</p></li>
-      <li class="current"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4.5l4 4-9.5 9.5H5.5v-4z"></path><path d="M13 6.5l4 4"></path></svg></span><span class="when">2026.12</span><h3 data-i18n="k0860">定型 · 正在做</h3><p data-i18n="k0861">12.18 交书面方案：问题、目标、行动、分工、证据、时间线都写清。海报主张和视频脚本出第一版。徽章也转到 Our Food。</p></li>
-      <li><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 1 0 8a4 4 0 0 1 0-8"></path><path d="M12 3v2"></path><path d="M12 19v2"></path><path d="M3 12h2"></path><path d="M19 12h2"></path><path d="M6.2 6.2l1.4 1.4"></path><path d="M16.4 16.4l1.4 1.4"></path><path d="M17.8 6.2l-1.4 1.4"></path><path d="M7.6 16.4l-1.4 1.4"></path></svg></span><span class="when">2027.01–04</span><h3 data-i18n="k0862">执行 · 还没开始</h3><p data-i18n="k0863">1 月定范围和基线，2–3 月开始做、收反馈，4 月按同样的方法再测一次。</p></li>
-      <li><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7.5 4.5h9v6a4.5 4.5 0 0 1-9 0z"></path><path d="M7.5 7H5v2.5a3 3 0 0 0 3 3"></path><path d="M16.5 7H19v2.5a3 3 0 0 1-3 3"></path><path d="M12 15v4"></path><path d="M8.5 20h7"></path></svg></span><span class="when">2027.05–06</span><h3 data-i18n="k0864">登台 · 还没开始</h3><p data-i18n="k0865">海报定稿、视频剪完、英文讲稿彩排，然后当着跨校来宾展示、答问。</p></li>
+      <li class="done"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4.5 12h14.5"></path><path d="M13 6.5l5.5 5.5-5.5 5.5"></path></svg></span><span class="when">2026.11</span><h3 data-i18n="k0858">Foundation · done</h3><p data-i18n="k0859">The kickoff was 5 Nov, three shoots ran 9–11 Nov, the ledger started 2 Nov and the 14-day check-in ended 22 Nov.</p></li>
+      <li class="current"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4.5l4 4-9.5 9.5H5.5v-4z"></path><path d="M13 6.5l4 4"></path></svg></span><span class="when">2026.12</span><h3 data-i18n="k0860">Firming up · in progress</h3><p data-i18n="k0861">The written proposal is due on 18 Dec, and it sets out the problem, the goal, the actions, the roles, the evidence and the timeline. The first version of the poster claim and of the video script comes out then. The badge moves on to Our Food as well.</p></li>
+      <li><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 1 0 8a4 4 0 0 1 0-8"></path><path d="M12 3v2"></path><path d="M12 19v2"></path><path d="M3 12h2"></path><path d="M19 12h2"></path><path d="M6.2 6.2l1.4 1.4"></path><path d="M16.4 16.4l1.4 1.4"></path><path d="M17.8 6.2l-1.4 1.4"></path><path d="M7.6 16.4l-1.4 1.4"></path></svg></span><span class="when">2027.01–04</span><h3 data-i18n="k0862">Run · not started</h3><p data-i18n="k0863">The group sets the scope and the baseline in January, does the work and collects feedback in February–March, then measures again the same way in April.</p></li>
+      <li><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7.5 4.5h9v6a4.5 4.5 0 0 1-9 0z"></path><path d="M7.5 7H5v2.5a3 3 0 0 0 3 3"></path><path d="M16.5 7H19v2.5a3 3 0 0 1-3 3"></path><path d="M12 15v4"></path><path d="M8.5 20h7"></path></svg></span><span class="when">2027.05–06</span><h3 data-i18n="k0864">Show · not started</h3><p data-i18n="k0865">The group finishes the poster and the film, rehearses the English script, then presents to visiting schools and takes questions.</p></li>
     </ol>
   </div>
 </section>
@@ -248,13 +249,13 @@
 <section id="method" data-story-step="04" data-step-label="怎么做的" data-step-when="逐笔记账">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="sec-no" aria-hidden="true">04</span> <span data-i18n="k0866">数字是怎么一步步做出来的</span></h2>
+      <h2><span class="sec-no" aria-hidden="true">04</span> <span data-i18n="k0866">How the numbers were made</span></h2>
     </div>
     <div class="flow">
-      <div class="flow-step"><span class="flow-n">1</span><h3 data-i18n="k0867">记</h3><p data-i18n="k0868">逐笔记录，来源是微信记账本，11.02–11.20。</p></div>
-      <div class="flow-step"><span class="flow-n">2</span><h3 data-i18n="k0869">裁</h3><p data-i18n="k0870">只留交通相关条目，裁成 4 段、106 条；其余交易不公开。</p></div>
-      <div class="flow-step"><span class="flow-n">3</span><h3 data-i18n="k0871">核</h3><p data-i18n="k0872">全组复核，每笔都能在截图里找到；日期、金额、时间戳不改。</p></div>
-      <div class="flow-step"><span class="flow-n">4</span><h3 data-i18n="k0275">写</h3><p data-i18n="k0874">能算的进总账，不能算的单列；两组数对不上，就并排写出来，不合并。</p></div>
+      <div class="flow-step"><span class="flow-n">1</span><h3 data-i18n="k0867">Record</h3><p data-i18n="k0868">The group logs every row from the WeChat ledger between 2 and 20 November.</p></div>
+      <div class="flow-step"><span class="flow-n">2</span><h3 data-i18n="k0869">Crop</h3><p data-i18n="k0870">Only transport rows appear, in 4 crops and 106 entries. Other transactions stay unpublished.</p></div>
+      <div class="flow-step"><span class="flow-n">3</span><h3 data-i18n="k0871">Check</h3><p data-i18n="k0872">The whole group checks that every row appears in the crops, and the dates, amounts and timestamps stay untouched.</p></div>
+      <div class="flow-step"><span class="flow-n">4</span><h3 data-i18n="k0275">Write</h3><p data-i18n="k0874">Anything the group can count goes into the total, and anything it cannot count gets a line of its own. Where the two sets disagree, the page writes both out and merges nothing.</p></div>
     </div>
   </div>
 </section>
@@ -262,17 +263,17 @@
 <section id="limits" data-story-step="05" data-step-label="做不到什么" data-step-when="已知">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="sec-no" aria-hidden="true">05</span> <span data-i18n="k0875">哪些地方还站不住</span></h2>
-      <p data-i18n="k0876">下面每条写明它哪里站不住。</p>
+      <h2><span class="sec-no" aria-hidden="true">05</span> <span data-i18n="k0875">Where this is still shaky</span></h2>
+      <p data-i18n="k0876">Each row below says where it falls short.</p>
     </div>
     <div class="rows">
-      <div class="row"><span class="name" data-i18n="k0877">本组八个人，不代表整个校区</span><span class="pill todo" data-i18n="k0878">不能外推</span></div>
-      <div class="row"><span class="name" data-i18n="k0879">账本由一个人记录，口径也只由这一个人掌握。</span><span class="pill todo" data-i18n="k0880">单点</span></div>
-      <div class="row"><span class="name" data-i18n="k0881">步数是 App 估的，没人实测过。</span><span class="pill todo" data-i18n="k0882">估算</span></div>
-      <div class="row"><span class="name" data-i18n="k0883">60 张骑行截图里，只有 28 张能读出日期</span><span class="pill todo" data-i18n="k0884">部分缺日期</span></div>
-      <div class="row"><span class="name" data-i18n="k0885">11 月有些证据是截图，没有原始导出</span><span class="pill todo" data-i18n="k0886">非原始</span></div>
-      <div class="row"><span class="name" data-i18n="k0887">还缺：14 天打卡的每日计数</span><span class="pill todo" data-i18n="k0303">待补</span></div>
-      <div class="row"><span class="name" data-i18n="k0889">还缺：纸张调查的减少百分比</span><span class="pill todo" data-i18n="k0303">待补</span></div>
+      <div class="row"><span class="name" data-i18n="k0877">Eight people took part, so the numbers do not cover the whole campus.</span><span class="pill todo" data-i18n="k0878">no extrapolation</span></div>
+      <div class="row"><span class="name" data-i18n="k0879">One person keeps the ledger, so how it gets counted depends on that one person.</span><span class="pill todo" data-i18n="k0880">single point</span></div>
+      <div class="row"><span class="name" data-i18n="k0881">The app estimates the step count, and nobody has measured it.</span><span class="pill todo" data-i18n="k0882">estimate</span></div>
+      <div class="row"><span class="name" data-i18n="k0883">Only 28 of the 60 ride screenshots show a date you can read.</span><span class="pill todo" data-i18n="k0884">partial</span></div>
+      <div class="row"><span class="name" data-i18n="k0885">Some of the November evidence is just screenshots, and there is no raw export behind them.</span><span class="pill todo" data-i18n="k0886">not raw</span></div>
+      <div class="row"><span class="name" data-i18n="k0887">The page is still missing the daily counts from the 14-day check-in.</span><span class="pill todo" data-i18n="k0303">missing</span></div>
+      <div class="row"><span class="name" data-i18n="k0889">The page is still missing the percentage reduction from the paper survey.</span><span class="pill todo" data-i18n="k0303">missing</span></div>
     </div>
   </div>
 </section>
@@ -280,12 +281,12 @@
 <section id="changes" data-story-step="06" data-step-label="三件小事" data-step-when="11 月">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="sec-no" aria-hidden="true">06</span> <span data-i18n="k0892">三件小事确实改了</span></h2>
+      <h2><span class="sec-no" aria-hidden="true">06</span> <span data-i18n="k0892">Three small changes, all landed</span></h2>
     </div>
     <div class="change-grid">
-      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21c0-6.5 4-10.5 8-11.5-1 6.5-4 9.5-8 11.5z"></path><path d="M12 21c0-7-4-11-8-12 1 6.5 4 10.5 8 12z"></path></svg></span><h3 data-i18n="k0893">光盘行动</h3><p data-i18n="k0894">不带一次性餐盒的一餐算一次。少一个盒子就少一个盒子，没数就不写数。</p></div>
-      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 5h10l-1.5 13.5h-7z"></path><path d="M6.5 5h11"></path><path d="M12 9v5"></path></svg></span><h3 data-i18n="k0895">自带水杯</h3><p data-i18n="k0896">不再买瓶装水。手册把这条写在 Our Food，下一阶段直接归过去，无需重做。</p></div>
-      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M13 3l-7.5 11h6l-1 7 7.5-11h-6z"></path></svg></span><h3 data-i18n="k0897">随手关灯 + 地铁骑行</h3><p data-i18n="k0898">关灯省下的电不多；通勤换成地铁加骑行，账本里逐笔对得上。</p></div>
+      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21c0-6.5 4-10.5 8-11.5-1 6.5-4 9.5-8 11.5z"></path><path d="M12 21c0-7-4-11-8-12 1 6.5 4 10.5 8 12z"></path></svg></span><h3 data-i18n="k0893">Clean plate</h3><p data-i18n="k0894">A meal without a takeaway box counts as one. One box fewer is one box fewer, and if nobody counted it, the page writes no number.</p></div>
+      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 5h10l-1.5 13.5h-7z"></path><path d="M6.5 5h11"></path><path d="M12 9v5"></path></svg></span><h3 data-i18n="k0895">Own bottle</h3><p data-i18n="k0896">The group buys no more bottled water. The handbook files this action under Our Food, so the next phase takes it as done.</p></div>
+      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M13 3l-7.5 11h6l-1 7 7.5-11h-6z"></path></svg></span><h3 data-i18n="k0897">Lights off, metro and bike</h3><p data-i18n="k0898">Turning the lights off saves very little. The commute switch to metro and bike shows up row by row in the ledger.</p></div>
     </div>
   </div>
 </section>
@@ -293,36 +294,36 @@
 <section id="deliver" data-story-step="07" data-step-label="四件成品" data-step-when="12.18">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="sec-no" aria-hidden="true">07</span> <span data-i18n="k0899">四件成品，两件已经成型</span></h2>
+      <h2><span class="sec-no" aria-hidden="true">07</span> <span data-i18n="k0899">Four deliverables, two already shaped</span></h2>
     </div>
     <div class="deliver-grid">
-      <article class="work-card"><img src="assets/img/poster.webp" alt="海报" width="720" height="936" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/.webp$/, '.jpg')"><div class="body"><span class="pill wip" data-i18n="k0900">12 月定稿</span><h3 data-i18n="k0901">A1 海报</h3><p data-i18n="k0902">一个主张、几个数字、一个二维码指向本站。</p></div></article>
-      <article class="work-card"><img src="assets/img/video.webp" alt="视频素材" width="640" height="832" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/.webp$/, '.jpg')"><div class="body"><span class="pill wip" data-i18n="k0903">12 月粗剪</span><h3 data-i18n="k0904">60–90 秒竖屏视频</h3><p data-i18n="k0905">素材一共 17:43，还没剪。人脸会打码。</p></div></article>
-      <article class="work-card"><img src="assets/img/deck-en.webp" alt="英文汇报" width="900" height="506" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/.webp$/, '.jpg')"><div class="body"><span class="pill done">Done</span><h3 data-i18n="k0906">数据集 + 两版汇报</h3><p data-i18n="k0907">账本、六十次骑行、英文 9 页主版和中文 14 页简读版。</p></div></article>
-      <article class="work-card"><div class="cover-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4h8l4 4v12H6z"></path><path d="M14 4v4h4"></path><path d="M9 12h6"></path><path d="M9 16h4"></path></svg></div><div class="body"><span class="pill todo" data-i18n="k0908">12.18 截止</span><h3 data-i18n="k0909">Our World 书面方案</h3><p data-i18n="k0910">问题、目标、行动、分工、证据、时间线，六样都要写清。</p></div></article>
+      <article class="work-card"><img src="assets/img/poster.webp" alt="海报" width="720" height="936" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/.webp$/, '.jpg')"><div class="body"><span class="pill wip" data-i18n="k0900">final in Dec</span><h3 data-i18n="k0901">A1 poster</h3><p data-i18n="k0902">A poster shows the claim and numbers; a QR code points here.</p></div></article>
+      <article class="work-card"><img src="assets/img/video.webp" alt="视频素材" width="640" height="832" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/.webp$/, '.jpg')"><div class="body"><span class="pill wip" data-i18n="k0903">rough cut in Dec</span><h3 data-i18n="k0904">60–90-second vertical film</h3><p data-i18n="k0905">The group has 17 minutes 43 seconds of footage so far and has not cut it yet. Faces will be blurred.</p></div></article>
+      <article class="work-card"><img src="assets/img/deck-en.webp" alt="英文汇报" width="900" height="506" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/.webp$/, '.jpg')"><div class="body"><span class="pill done">Done</span><h3 data-i18n="k0906">Dataset + two decks</h3><p data-i18n="k0907">This page shows the ledger, sixty rides, a 9-slide English deck and a 14-slide abridged Chinese version.</p></div></article>
+      <article class="work-card"><div class="cover-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4h8l4 4v12H6z"></path><path d="M14 4v4h4"></path><path d="M9 12h6"></path><path d="M9 16h4"></path></svg></div><div class="body"><span class="pill todo" data-i18n="k0908">due 12.18</span><h3 data-i18n="k0909">Our World written proposal</h3><p data-i18n="k0910">A plan sets out the problem, the goal, actions, roles, evidence and the timeline.</p></div></article>
     </div>
     <figure class="viz">
-      <figcaption class="viz-lede" data-i18n="k0911">作品库里的七件都在 11 月到 12 月之间做出来：4 件已交，1 件在剪，2 件要等 12.18 之后。</figcaption>
+      <figcaption class="viz-lede" data-i18n="k0911">The seven artifacts all fall between November and December. Four are handed in, one is in the edit, and two come after 12.18.</figcaption>
       <div class="viz-canvas" data-viz-works></div>
       <details class="viz-sec">
-        <summary data-i18n="k0912">怎么算的</summary>
-        <p data-i18n="k0913">这张图的数据来自一个表格，一件作品一行。横轴从 11 月初排到 12.18。圆点颜色是状态：实心强调色是已交，实心墨色是在做，空心是未交。每件按日期落在 11.01–12.20 之间，没写日期的放在轴尾，标「待定」。有三件的日期都是 11.29，所以在图上叠成一列，数据本来就长这样。原始日期写法不统一，有的带年份，有的只写「12 月粗剪」；这里统一成月.日，缺日期的按当月 15 日放。</p>
+        <summary data-i18n="k0912">How it is calculated</summary>
+        <p data-i18n="k0913">The dates and status in this chart come from a table with one row per artifact. The window runs from early November to 12.18. Each dot's colour shows where that artifact stands. A solid accent dot means the work is handed in, a solid ink dot means it is in progress, and a hollow dot means it is still outstanding. Each dot sits at its date between 11.01 and 12.20, and anything without a date goes at the end marked TBD. Three artifacts carry the date 11.29, so they stack into one column, which is what the source data looks like. The source dates were written in different ways. Some carry a year, and some just say things like "rough cut in Dec". Every date is parsed to month.day, and a missing day sits on the 15th.</p>
       </details>
     </figure>
-    <p class="note"><a class="act" href="artifacts" data-i18n="k0914">去成果库看作品 →</a></p>
+    <p class="note"><a class="act" href="artifacts" data-i18n="k0914">Open the artifact library →</a></p>
   </div>
 </section>
 
 <section id="timeline" data-story-step="08" data-step-label="到 12.18" data-step-when="12.18">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="sec-no" aria-hidden="true">08</span> <span data-i18n="k0915">到 12.18，还剩四步</span></h2>
+      <h2><span class="sec-no" aria-hidden="true">08</span> <span data-i18n="k0915">Four steps to 12.18</span></h2>
     </div>
     <ol class="story-timeline compact">
-      <li class="done"><span class="node" aria-hidden="true">✓</span><span class="when">11.29</span><h3 data-i18n="k0916">四项证据交齐</h3><p data-i18n="k0917">一件做完就交，交了就算。</p></li>
-      <li class="current"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4.5l4 4-9.5 9.5H5.5v-4z"></path><path d="M13 6.5l4 4"></path></svg></span><span class="when">11.30–12.05</span><h3 data-i18n="k0918">海报主张定稿，数字锁住</h3><p data-i18n="k0919">把要写的数定死，后面别再改怎么算。</p></li>
-      <li><span class="node" aria-hidden="true">3</span><span class="when">12.05–12.12</span><h3 data-i18n="k0920">视频粗剪 + 方案主线</h3><p data-i18n="k0921">视频先出粗剪，书面方案把主线搭起来。</p></li>
-      <li><span class="node" aria-hidden="true">4</span><span class="when">12.12–12.18</span><h3 data-i18n="k0922">定稿、校对、提交</h3><p data-i18n="k0923">最后一遍改完，交上去，再彩排。</p></li>
+      <li class="done"><span class="node" aria-hidden="true">✓</span><span class="when">11.29</span><h3 data-i18n="k0916">Four evidence sets, all in</h3><p data-i18n="k0917">A piece counts once it is done and handed in.</p></li>
+      <li class="current"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4.5l4 4-9.5 9.5H5.5v-4z"></path><path d="M13 6.5l4 4"></path></svg></span><span class="when">11.30–12.05</span><h3 data-i18n="k0918">Poster claim locked, numbers frozen</h3><p data-i18n="k0919">You fix the numbers now so the method stops changing.</p></li>
+      <li><span class="node" aria-hidden="true">3</span><span class="when">12.05–12.12</span><h3 data-i18n="k0920">Rough cut + proposal spine</h3><p data-i18n="k0921">The film gets a rough cut first, and the written proposal sets out its storyline.</p></li>
+      <li><span class="node" aria-hidden="true">4</span><span class="when">12.12–12.18</span><h3 data-i18n="k0922">Final pass, proofread, submit</h3><p data-i18n="k0923">One last pass, submit, then rehearse.</p></li>
     </ol>
   </div>
 </section>
@@ -330,40 +331,40 @@
 <section id="mission-map" data-story-step="09" data-step-label="四个任务" data-step-when="now">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="sec-no" aria-hidden="true">09</span> <span data-i18n="k0924">四个任务，四条路子</span></h2>
-      <p data-i18n="k0925">主任务负责把账记清楚，三个可选任务各管一个环节：材料、用量、去向。四条路子最后都回到同一本账。</p>
+      <h2><span class="sec-no" aria-hidden="true">09</span> <span data-i18n="k0924">Four missions, four routes</span></h2>
+      <p data-i18n="k0925">The main mission keeps the ledger. Three optional missions cover one step each, whether material, volume or destination. All four routes lead back to the same ledger.</p>
     </div>
     <div class="deliver-grid">
       <a class="work-card" href="mission?m=l3">
         <div class="body">
-          <span class="pill wip" data-i18n="k0926">主任务 L3</span>
-          <h3 data-i18n="k0079">减碳足迹</h3>
-          <p data-i18n="k0928">Kellie 与 Shawn：把交通、餐食、用电逐笔记下来，任何数字都能顺着条目核对。</p>
-          <p><span class="act" data-i18n="k0929">看这个任务 →</span></p>
+          <span class="pill wip" data-i18n="k0926">Main mission L3</span>
+          <h3 data-i18n="k0079">Low-carbon footprint</h3>
+          <p data-i18n="k0928">Kellie and Shawn log travel, meals and power line by line, so anyone can trace a figure back to its entry.</p>
+          <p><span class="act" data-i18n="k0929">See this mission →</span></p>
         </div>
       </a>
       <a class="work-card" href="mission?m=m9">
         <div class="body">
-          <span class="pill wip" data-i18n="k0930">可选 M9</span>
-          <h3 data-i18n="k0084">手工再生纸</h3>
-          <p data-i18n="k0932">Leo 与 Andrew：把废纸打成浆再抄成纸，六步走完一个循环，材料没出校园。</p>
-          <p><span class="act" data-i18n="k0929">看这个任务 →</span></p>
+          <span class="pill wip" data-i18n="k0930">Optional M9</span>
+          <h3 data-i18n="k0084">Handmade recycled paper</h3>
+          <p data-i18n="k0932">Leo and Andrew pulp waste paper and pull new sheets. The work takes six steps, and the material never leaves campus.</p>
+          <p><span class="act" data-i18n="k0929">See this mission →</span></p>
         </div>
       </a>
       <a class="work-card" href="mission?m=m10">
         <div class="body">
-          <span class="pill wip" data-i18n="k0934">可选 M10</span>
-          <h3 data-i18n="k0091">校园纸张调查</h3>
-          <p data-i18n="k0936">Nathalie 与 Sunny 数了一周用纸，最该减的是重复打印，学生写字那部分不用动。</p>
-          <p><span class="act" data-i18n="k0929">看这个任务 →</span></p>
+          <span class="pill wip" data-i18n="k0934">Optional M10</span>
+          <h3 data-i18n="k0091">Campus paper survey</h3>
+          <p data-i18n="k0936">Nathalie and Sunny counted a week of paper use. Printing the same thing twice is the biggest saving, and paper for handwriting can stay.</p>
+          <p><span class="act" data-i18n="k0929">See this mission →</span></p>
         </div>
       </a>
       <a class="work-card" href="mission?m=m14">
         <div class="body">
-          <span class="pill wip" data-i18n="k0938">可选 M14</span>
-          <h3 data-i18n="k0097">社区回收物</h3>
-          <p data-i18n="k0940">Dora 与 Ann 采访管回收的老师与每天投递的同学，找出「投进去却没被回收」的那一步。</p>
-          <p><span class="act" data-i18n="k0929">看这个任务 →</span></p>
+          <span class="pill wip" data-i18n="k0938">Optional M14</span>
+          <h3 data-i18n="k0097">Community recycling</h3>
+          <p data-i18n="k0940">Dora and Ann interview the teacher who runs recycling and the students who drop items off each day, to find the step where a dropped item never gets recycled.</p>
+          <p><span class="act" data-i18n="k0929">See this mission →</span></p>
         </div>
       </a>
     </div>
@@ -373,12 +374,12 @@
 <section id="check-it" data-story-step="10" data-step-label="自己核对" data-step-when="anytime">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="sec-no" aria-hidden="true">10</span> <span data-i18n="k0942">这一页的数字可以自己查</span></h2>
+      <h2><span class="sec-no" aria-hidden="true">10</span> <span data-i18n="k0942">The figures can be checked directly</span></h2>
     </div>
     <ul>
-      <li><span data-i18n="k0944">想看原始记录就去纸迹：截图是脱敏后的原样，没有二次加工。</span> <a class="act" href="paper-trail" data-i18n="k0945">纸迹 →</a></li>
-      <li><span data-i18n="k0946">每一版改了什么，更新日志里按阶段全列着，包括修坏又改回来的那几次。</span> <a class="act" href="changelog" data-i18n="k0947">更新日志 →</a></li>
-      <li><span data-i18n="k0948">代码怎么算的也查得到：仓库是公开的，数据和页面都在里面。</span> <a class="act" href="https://github.com/Poly-ASJ/cultivated" target="_blank" rel="noopener" data-i18n="k0712">GitHub 仓库 ↗</a></li>
+      <li><span data-i18n="k0944">If you want the raw records, open the Paper Trail. The screenshots are redacted originals, with nothing reworked.</span> <a class="act" href="paper-trail" data-i18n="k0945">Paper Trail →</a></li>
+      <li><span data-i18n="k0946">The changelog lists what changed in each version, by phase, including the ones that broke and were reverted.</span> <a class="act" href="changelog" data-i18n="k0947">Changelog →</a></li>
+      <li><span data-i18n="k0948">You can also check how the code counts. The repository is public, and the data and pages are all in it.</span> <a class="act" href="https://github.com/Poly-ASJ/cultivated" target="_blank" rel="noopener" data-i18n="k0712">GitHub repository ↗</a></li>
     </ul>
   </div>
 </section>
@@ -386,14 +387,14 @@
 <section id="open-ends" data-story-step="11" data-step-label="还没做完" data-step-when="12.18">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="sec-no" aria-hidden="true">11</span> <span data-i18n="k0950">还没做完的部分，也写在这里</span></h2>
-      <p data-i18n="k0951">下面这些是明确的待办。</p>
+      <h2><span class="sec-no" aria-hidden="true">11</span> <span data-i18n="k0950">This page also lists what is still unfinished.</span></h2>
+      <p data-i18n="k0951">Below are the things still to do.</p>
     </div>
     <ul>
-      <li><span data-i18n="k0952">M14 的采访原文与逐字稿还没整理，页面上目前只有转述。</span></li>
-      <li><span data-i18n="k0953">M10 的分地点明细与行动后复测还没补进页面。</span></li>
-      <li><span data-i18n="k0954">M9 现在用的是幻灯片配图；等现场照片拍到，再一张张换掉。</span></li>
-      <li><span data-i18n="k0955">A1 海报与竖屏视频还在定稿，12 月交。</span></li>
+      <li><span data-i18n="k0952">The M14 interview transcripts are not written up yet, so the page only has a paraphrase for now.</span></li>
+      <li><span data-i18n="k0953">M10 still needs its breakdown by location and the follow-up measurement added to the page.</span></li>
+      <li><span data-i18n="k0954">M9 uses images from the deck for now, and each one gets swapped once the on-site photos arrive.</span></li>
+      <li><span data-i18n="k0955">The A1 poster and the vertical film are still being finalised, and both are due in December.</span></li>
     </ul>
   </div>
 </section>
@@ -401,26 +402,26 @@
 <section id="next">
   <div class="wrap">
     <div class="sec-head">
-      <h2 data-i18n="k1320">读到这儿，往哪走都行</h2>
-      <p data-i18n="k1321">三条路，不用再滚回页脚。</p>
+      <h2 data-i18n="k1320">Where to go from here</h2>
+      <p data-i18n="k1321">Three ways on. You no longer have to scroll back to the footer.</p>
     </div>
     <div class="deliver-grid">
       <a class="work-card" href="paper-trail">
         <div class="body">
-          <h3 data-i18n="k1322">看纸迹</h3>
-          <p data-i18n="k1323">每一笔记账都有原始截图，可以自己核对。</p>
+          <h3 data-i18n="k1322">See the paper trail</h3>
+          <p data-i18n="k1323">Every ledger line has its raw screenshot, so you can check it yourself.</p>
         </div>
       </a>
       <a class="work-card" href="artifacts">
         <div class="body">
-          <h3 data-i18n="k1324">看成果</h3>
-          <p data-i18n="k1325">四件做出来的东西。</p>
+          <h3 data-i18n="k1324">See the work</h3>
+          <p data-i18n="k1325">Four things actually made.</p>
         </div>
       </a>
       <a class="work-card" href="feedback">
         <div class="body">
-          <h3 data-i18n="k1326">说哪里不对</h3>
-          <p data-i18n="k1327">直接甩过来，改。</p>
+          <h3 data-i18n="k1326">Say what is wrong</h3>
+          <p data-i18n="k1327">Send it over. It gets fixed.</p>
         </div>
       </a>
     </div>
@@ -434,54 +435,54 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index"><span class="dot"></span><span class="brand-name">CultivatED</span></a>
-        <p data-i18n="k0696">这本账记着一所学校的碳足迹，每一笔都能自己查。</p>
+        <p data-i18n="k0696">This site tracks one school's carbon footprint in a ledger anyone can check.</p>
       </div>
 
       <nav class="foot-col" aria-label="Site">
-        <h4 data-i18n="k0697">站点</h4>
-        <a href="index" data-i18n="k0002">首页</a>
-        <a href="paper-trail" data-i18n="k0003">纸迹</a>
-        <a href="artifacts" data-i18n="k0442">成果库</a>
-        <a href="stages/our-climate/full-story" data-i18n="k0443">完整故事</a>
+        <h4 data-i18n="k0697">Site</h4>
+        <a href="index" data-i18n="k0002">Home</a>
+        <a href="paper-trail" data-i18n="k0003">Paper Trail</a>
+        <a href="artifacts" data-i18n="k0442">Artifacts</a>
+        <a href="stages/our-climate/full-story" data-i18n="k0443">Full story</a>
       </nav>
 
       <nav class="foot-col" aria-label="Missions">
-        <h4 data-i18n="k0702">任务</h4>
+        <h4 data-i18n="k0702">Missions</h4>
         <a href="stages/our-climate" data-i18n="k0016">Our Climate</a>
         <a href="stages/our-food" data-i18n="k0021">Our Food</a>
         <a href="stages/our-world" data-i18n="k0026">Our World</a>
       </nav>
 
       <nav class="foot-col" aria-label="About">
-        <h4 data-i18n="k0707">关于</h4>
-        <a class="about-link" href="team" data-i18n="k0693">关于我们</a>
-        <a class="about-link" href="changelog" data-i18n="k0709">更新日志</a>
-        <a href="feedback" data-i18n="k1309">填写反馈</a>
+        <h4 data-i18n="k0707">About</h4>
+        <a class="about-link" href="team" data-i18n="k0693">About us</a>
+        <a class="about-link" href="changelog" data-i18n="k0709">Changelog</a>
+        <a href="feedback" data-i18n="k1309">Send feedback</a>
       </nav>
 
       <nav class="foot-col" aria-label="Code">
-        <h4 data-i18n="k0711">代码</h4>
-        <a href="https://github.com/Poly-ASJ/cultivated" target="_blank" rel="noopener" data-i18n="k0712">GitHub 仓库 ↗</a>
+        <h4 data-i18n="k0711">Code</h4>
+        <a href="https://github.com/Poly-ASJ/cultivated" target="_blank" rel="noopener" data-i18n="k0712">GitHub repository ↗</a>
       </nav>
     </div>
 
     <div class="foot-base">
-      <span data-i18n="k0713">CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026</span>
-      <span class="foot-fine" data-i18n="k0714">GitHub 是海外网站，国内直连大概率打不开。</span>
+      <span data-i18n="k0713">CultivatED · Our World Main Mission · ASJ Pazhou campus · 2026</span>
+      <span class="foot-fine" data-i18n="k0714">GitHub is hosted abroad, so it usually won't load from mainland China.</span>
     </div>
   </div>
 </footer>
 <!-- FOOT:END -->
 
-<script src="assets/shared.js?v=273"></script>
-<script src="assets/content.js?v=273"></script>
-  <script src="assets/data.js?v=273"></script>
-  <script src="assets/catalogue.js?v=273"></script>
-<script src="assets/app.js?v=273"></script>
-<script src="assets/charts.js?v=273"></script>
-<script src="assets/session.js?v=273"></script>
-  <script src="assets/story-rail.js?v=273" defer></script>
-  <script src="assets/story-timeline.js?v=273" defer></script>
-  <script src="assets/motion.js?v=273" defer></script>
+<script src="assets/shared.js?v=274"></script>
+<script src="assets/content.js?v=274"></script>
+  <script src="assets/data.js?v=274"></script>
+  <script src="assets/catalogue.js?v=274"></script>
+<script src="assets/app.js?v=274"></script>
+<script src="assets/charts.js?v=274"></script>
+<script src="assets/session.js?v=274"></script>
+  <script src="assets/story-rail.js?v=274" defer></script>
+  <script src="assets/story-timeline.js?v=274" defer></script>
+  <script src="assets/motion.js?v=274" defer></script>
 </body>
 </html>
