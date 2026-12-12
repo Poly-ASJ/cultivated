@@ -3241,4 +3241,24 @@ window.CE_CONTENT = {
 "zh": "阶段页链接去掉多余参数，任务详情里指错的完整故事改到新页，成果库的跳阶段按钮补回描边和纸感底色。",
 "en": "Stage links lost a leftover query parameter, a full-story link now points at the new page, and the jump button on the artifacts page got its border and paper fill back."
 }
+,
+"k1577": {
+"zh": "9 月",
+"en": "Sep"
+}
+,
+"k1578": {
+"zh": "10 月",
+"en": "Oct"
+}
+,
+"k1579": {
+"zh": "11 月",
+"en": "Nov"
+}
+,
+"k1580": {
+"zh": "12 月",
+"en": "Dec"
+}
 };
