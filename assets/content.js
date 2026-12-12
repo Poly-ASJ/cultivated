@@ -3263,7 +3263,7 @@ window.CE_CONTENT = {
 }
 ,
 "k1621": {
-"zh": "账单截图不再四个月同时叠在一起；卡片底色改成暖白，主按钮换成陶土色，中文大标题降了一档。",
-"en": "Ledger screenshots stopped stacking four months at once; cards turned warm white, primary buttons clay, and Chinese headlines dropped one step."
+"zh": "账单截图不再四个月叠在一起；卡片改暖白、主按钮换陶土，中文标题的字距和行高重新调过。",
+"en": "Ledger screenshots stopped stacking four months at once; cards turned warm white, primary buttons clay, and Chinese headlines got their own letter spacing and line height."
 }
 };
