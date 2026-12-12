@@ -293,7 +293,9 @@
   margin-bottom: var(--sp-2);
 }
 
-.pm-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pm-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+/* 账单截图自带微信绿、哈啰蓝，饱和度压一档才压得住暖米白的底子 */
+.pm-thumb img { filter: saturate(0.86); }
 
 .pm-thumb.is-empty {
   display: grid;

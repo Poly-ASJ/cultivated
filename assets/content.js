@@ -3241,4 +3241,29 @@ window.CE_CONTENT = {
 "zh": "英文汇报",
 "en": "English presentation"
 }
+,
+"k1617": {
+"zh": "0.9.8 到 0.10.1",
+"en": "0.9.8 to 0.10.1"
+}
+,
+"k1618": {
+"zh": "属性双语、动态版本戳与设计审计",
+"en": "Bilingual attributes, versioned images and a design audit"
+}
+,
+"k1619": {
+"zh": "图片替代文字与图标标签接入词表，中英读者都能读到自己语言的说明。",
+"en": "Image alt text and icon labels joined the word list, so readers get the wording in their own language."
+}
+,
+"k1620": {
+"zh": "缩略图和证据图的版本号跟着构建走；截图基线扩到十个页面。",
+"en": "Thumbnail and evidence image addresses follow the build number, and the screenshot baseline covers ten pages."
+}
+,
+"k1621": {
+"zh": "账单截图不再四个月同时叠在一起；卡片底色改成暖白，主按钮换成陶土色，中文大标题降了一档。",
+"en": "Ledger screenshots stopped stacking four months at once; cards turned warm white, primary buttons clay, and Chinese headlines dropped one step."
+}
 };

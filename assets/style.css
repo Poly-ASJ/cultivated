@@ -76,7 +76,7 @@ html[data-lang="zh"]:not([data-i18n-ready]) [data-i18n] {
 
   --bg: #faf9f5;
   --paper: #faf9f5;   /* 灯箱里用到的浅色，与 --bg 同值 */
-  --surface: #ffffff;
+  --surface: #fffdf7;
   --surface-2: #f3f0e8;
   --ink: #1f1e1d;
   --ink-soft: #3d3a35;
@@ -100,6 +100,8 @@ html[data-lang="zh"]:not([data-i18n-ready]) [data-i18n] {
   --radius: 12px;
   --radius-lg: 18px;
   --max: 1120px;
+  /* 证据截图：相框限宽 + 折叠高度。原图 1172×13622，裸贴会把整页拉成一万四千像素高 */
+  --ev-shot-w: 760px;
   --serif: "Cultivated Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
     "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --sans: "Cultivated Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
@@ -567,7 +569,7 @@ a:focus-visible, button:focus-visible {
 @media (hover: hover) and (pointer: fine) {
   .btn:not(.btn-lime):not(.btn-ghost):hover { border-color: var(--line-strong); }
 }
-.btn-lime { background: var(--ink); border-color: var(--ink); color: var(--bg); } @media (hover: hover) and (pointer: fine) { .btn-lime:hover { background: #000; } }
+.btn-lime { background: var(--accent); border-color: var(--accent); color: var(--bg); } @media (hover: hover) and (pointer: fine) { .btn-lime:hover { background: var(--accent-deep); border-color: var(--accent-deep); } }
 
 .btn-ghost {
   background: transparent;
@@ -619,10 +621,10 @@ a:focus-visible, button:focus-visible {
   justify-content: center;
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-5);
-  font-size: var(--fs-caption, 12px);
-  letter-spacing: 0.08em;
+  font-size: var(--fs-meta, 13px);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--faint);
+  color: var(--ink-quiet);
   animation: none;
 }
 .marquee div span:nth-child(even) { display: none; }
@@ -1162,6 +1164,9 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
   html[lang="en"] .hero h1 { font-size: var(--fs-d3); line-height: var(--lh-tight); }
   html[lang="en"] .hero p.lead { max-width: 32ch; }
   html[lang="en"] .page-head h1 { font-size: var(--fs-d2); }
+  /* 中文标题单独一档：中文字形更重，同字号会比英文版压一头 */
+  html:lang(zh) .hero h1 { font-size: var(--fs-d3-zh); }
+  html:lang(zh) .page-head h1 { font-size: var(--fs-d2-zh); }
 }
 
 /* ---------------- figures / photos ---------------- */
@@ -2340,7 +2345,10 @@ html[lang="zh-CN"] .repo-tree-zh { display: block; }
      此前 h1 在四页有 34 / 48.96 / 52 / 59.04 四个值，48.96 来自 3.4vw。 */
   --fs-d1: 40px;   /* 区块级大标题：.sec-head h2、.shift-head h2 */
   --fs-d2: 48px;   /* 页面主标题：.page-head h1、故事页 h1 */
-  --fs-d3: 56px;   /* 首页 hero h1，全站唯一最大字 */
+  --fs-d3: 56px;
+  /* 中文：同样字号下中文衬线的视觉重量明显高于英文，降一档才和英文版同重 */
+  --fs-d2-zh: 43px;
+  --fs-d3-zh: 47px;   /* 首页 hero h1，全站唯一最大字 */
 
   /* 圆角：只允许四类 —— 0 / 控件 12 / 容器 18 / 胶囊 999 */
   --r-control: 12px;
@@ -2538,8 +2546,20 @@ body .page-head h2 { font-size: var(--fs-head); }
 .c-chart .c-fill-ink { fill: var(--ink); }
 
 /* 账单分月：图 + 月份小标签 */
-.ledger-months { display: block; }
-.ledger-shot { width: 100%; height: auto; display: block; border-radius: var(--r-container); }
+/* 证据截图不再裸贴：进相框、限宽、默认只露一截。
+   以前原图 1172×13622 撑满 1246px 宽，结论区一个区块就占掉三千多像素。 */
+/* 整个相框收到和图同宽：只收图不收卡片，两侧会留下两条等宽的空白带 */
+.figure.wide { padding: var(--sp-3); max-width: min(100%, var(--ev-shot-w)); }
+.figure.wide .ledger-months,
+.bill-shots { max-width: min(100%, var(--ev-shot-w)); margin-inline: auto; }
+.ledger-months { display: block; position: relative; }
+.ledger-shot { width: 100%; height: auto; display: block; }
+/* 16:9 裁的是原图正中，开头半行会被拦腰切掉；对齐顶部才读得出这是哪个月的账单 */
+.figure.wide .ledger-shot { object-position: top; }
+/* 关键：.ledger-shot 的 display:block 会盖掉 [hidden] 的 UA 样式，
+   四个季度图于是全部渲染（实测结论区因此多出 1284px 高度）。 */
+.ledger-shot[hidden] { display: none; }
+
 .ledger-tabs { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); flex-wrap: wrap; }
 .ledger-tab { font: inherit; font-size: var(--fs-caption); padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--muted); cursor: pointer; }
 .ledger-tab[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
