@@ -61,6 +61,15 @@
         var v = c(el.getAttribute("data-i18n-title"));
         if (v) document.title = v;
       });
+      // 图片替代文字与图标按钮的无障碍标签：默认英文写在 HTML 里，中文读者靠这里换回
+      document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+        var v = c(el.getAttribute("data-i18n-alt"));
+        if (v) el.setAttribute("alt", v);
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+        var v = c(el.getAttribute("data-i18n-aria"));
+        if (v) el.setAttribute("aria-label", v);
+      });
       document.querySelectorAll("[data-i18n-tip]").forEach(function (el) {
         var v = c(el.getAttribute("data-i18n-tip"));
         if (v) {

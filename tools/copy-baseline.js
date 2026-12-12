@@ -121,14 +121,6 @@ window.CE_CONTENT = {
 "zh": "看完整故事",
 "en": "Read the full story"
 },
-"k0073": {
-"zh": "已封存：",
-"en": "Archived: "
-},
-"k0074": {
-"zh": "交通账本、再生纸、社区回收、碳足迹。缺的数字写明来源，不补、不猜。",
-"en": "The page keeps the transport ledger, recycled paper, community recycling and carbon footprint. Missing numbers show the source, and none are filled in or guessed."
-},
 "k0075": {
 "zh": "这个阶段的四个任务",
 "en": "Four missions in this phase"
@@ -148,10 +140,6 @@ window.CE_CONTENT = {
 "k0080": {
 "zh": "把每天的交通、餐食与用电记成账本，让减排有数字可查。",
 "en": "The ledger logs each day's travel, meals and power, so the case for cutting carbon has numbers behind it."
-},
-"k0081": {
-"zh": "做法与成果",
-"en": "How it was done"
 },
 "k0082": {
 "zh": "可选任务",
@@ -232,10 +220,6 @@ window.CE_CONTENT = {
 "k0147": {
 "zh": "可选任务 · 待定",
 "en": "Optional mission · TBC"
-},
-"k0158": {
-"zh": "进行中 · 暂无成品。数字先留空，不补数、不猜数。",
-"en": "Work is under way, with no finished pieces yet. Numbers stay blank."
 },
 "k0179": {
 "zh": "Our Food · CultivatED",
@@ -746,8 +730,8 @@ window.CE_CONTENT = {
 "en": "Full story"
 },
 "k0444": {
-"zh": "一百六十多个版本，改了什么",
-"en": "What changed across a hundred and sixty versions"
+"zh": "两百七十多个版本，改了什么",
+"en": "What changed across two hundred and seventy versions"
 },
 "k0445": {
 "zh": "版本按阶段分组，每段写这些版本给读者带来了什么变化：多了什么、删了什么、哪里更清楚了。早期版本没有逐条记录，只有阶段小结。",
@@ -961,18 +945,6 @@ window.CE_CONTENT = {
 "zh": "上面的数字都来自这些记录。点开能一笔一笔核对；这里只放交通和计数，日期、金额、时间戳都没改。",
 "en": "Every number above comes from these records. Open one and check it row by row; only transport and daily counts live here, with dates, amounts and timestamps unchanged."
 },
-"k0578": {
-"zh": "Our Food：三项自选，数字先留空",
-"en": "Our Food picks three actions and leaves the numbers blank."
-},
-"k0580": {
-"zh": "无垃圾午餐，自带水杯餐具（已经做过，不用再做）；少用过度包装，加一份购物清单；本地市场调查。数字先空着，不补也不猜。光盘行动也算在这里，但不写成手册要求。",
-"en": "Students eat a waste-free lunch and bring a reusable bottle and cutlery, which are already done, so nobody needs to redo them. They use less packaging and keep a shopping list, and they survey the local market. The numbers stay blank, and nobody fills them in or guesses. The clean-plate action belongs here too, but the handbook does not require it."
-},
-"k0581": {
-"zh": "去 Our Food 阶段页看故事和作品 →",
-"en": "You can see the story and the work on the Our Food phase page →"
-},
 "k0601": {
 "zh": "纸迹 · CultivatED",
 "en": "Paper Trail · CultivatED"
@@ -1060,14 +1032,6 @@ window.CE_CONTENT = {
 "k0667": {
 "zh": "看证据",
 "en": "Open the evidence"
-},
-"k0668": {
-"zh": "成员",
-"en": "The team"
-},
-"k0669": {
-"zh": "11.05 · CultivatED 线上启动会，全组在教室一起看",
-"en": "On 5 Nov the class watched the online CultivatED kickoff together."
 },
 "k0670": {
 "zh": "8 个人 · 8 个月 · 2 件成品",
@@ -1189,18 +1153,6 @@ window.CE_CONTENT = {
 "zh": "这一页比汇报稿细：谁做了什么、数字怎么来的、哪里还没做到。每个数字都能点回纸迹，查原件。",
 "en": "This page goes into more detail than the deck. It says who did what, where each number came from, and what is still missing. Every figure links back to the original on the Paper Trail."
 },
-"k0824": {
-"zh": "11.05 启动会",
-"en": "Kickoff, 5 Nov"
-},
-"k0825": {
-"zh": "逐笔记账",
-"en": "The row-by-row ledger"
-},
-"k0826": {
-"zh": "再生纸过程",
-"en": "Recycled paper"
-},
 "k0827": {
 "zh": "八个人，各管一摊",
 "en": "Eight people, one job each"
@@ -1212,22 +1164,6 @@ window.CE_CONTENT = {
 "k0829": {
 "zh": "主任务 · 减碳足迹",
 "en": "Main mission · carbon footprint"
-},
-"k0830": {
-"zh": "Kellie 和 Shawn。他们交海报、视频和书面方案；自己那部分是把上下学通勤整个换成骑车加地铁，账本按月记。",
-"en": "Kellie and Shawn hand over the poster, the film and the written proposal. Their own part was swapping the whole school run for bike and metro, which they log month by month."
-},
-"k0832": {
-"zh": "Leo 和 Andrew。收废纸、泡、打浆、抄纸、晾干，做了 8 页双语 PPT。手册里「学做再生纸」就是这条。",
-"en": "Leo and Andrew collect waste paper, then soak it, pulp it, pull a sheet and dry it, and they wrote it up in an 8-page bilingual deck. This is the handbook's make-your-own-paper activity."
-},
-"k0834": {
-"zh": "Nathalie 和 Sunny。他们数了校园一周用掉多少纸，找哪里能省。手册问的「减少了百分之多少」，还没算出来。",
-"en": "Nathalie and Sunny counted a week of campus paper use and looked for what can be cut. They still have to work out the percentage reduction the handbook asks for."
-},
-"k0836": {
-"zh": "Dora 和 Ann。查社区回收站收什么、怎么分、最后去哪。现在缺带日期的现场照片。",
-"en": "Dora and Ann found out what the local recycling point takes, how it sorts things and where they end up. The group still needs dated photos from the site."
 },
 "k0837": {
 "zh": "Dora 和 Ann 还负责 Level 1 食物与交通，和三件小行动一起算在 Climate 这一阶段里。",
@@ -1400,10 +1336,6 @@ window.CE_CONTENT = {
 "k0889": {
 "zh": "还缺：纸张调查的减少百分比",
 "en": "The page is still missing the percentage reduction from the paper survey."
-},
-"k0891": {
-"zh": "标出来，评委就不用再替组员猜哪句站得住。",
-"en": "Each claim is marked, so reviewers do not have to guess which ones hold."
 },
 "k0892": {
 "zh": "三件小事确实改了",
@@ -1580,10 +1512,6 @@ window.CE_CONTENT = {
 "k0942": {
 "zh": "这一页的数字可以自己查",
 "en": "The figures can be checked directly"
-},
-"k0943": {
-"zh": "这一页的每个数字背后都留了入口。三条路，随便挑一条走到底。",
-"en": "Every number here opens onto its record. You can take any of the three routes to the end."
 },
 "k0944": {
 "zh": "想看原始记录就去纸迹：截图是脱敏后的原样，没有二次加工。",
@@ -2297,21 +2225,9 @@ window.CE_CONTENT = {
 "zh": "三 / HAND IN",
 "en": "3 / HAND IN"
 },
-"k1222": {
-"zh": "OUR FOOD · 进行中",
-"en": "OUR FOOD · IN PROGRESS"
-},
-"k1223": {
-"zh": "CULTIVATED · ASJ 琶洲 · OUR WORLD",
-"en": "CULTIVATED · ASJ PAZHOU · OUR WORLD"
-},
 "k1224": {
 "zh": "加载中",
 "en": "Loading"
-},
-"k1226": {
-"zh": "作品库",
-"en": "Artifacts"
 },
 "k1260": {
 "zh": "手册原文",
@@ -2940,255 +2856,389 @@ window.CE_CONTENT = {
 "k1516": {
 "zh": "页脚「关于我们」「更新日志」改成和同栏一样的颜色。",
 "en": "The footer's About and Changelog links were recolored to match their column."
-}
-,
+},
 "k1517": {
 "zh": "结论",
 "en": "Conclusion"
-}
-,
+},
 "k1518": {
 "zh": "0.4.1 到 0.8.4",
 "en": "0.4.1 to 0.8.4"
-}
-,
+},
 "k1519": {
 "zh": "任务页回来，设计系统和英文重来一遍",
 "en": "Tasks return, then the design system and English get rebuilt"
-}
-,
+},
 "k1520": {
 "zh": "任务总览页撤掉，四个任务并进 Our Climate / Our Food / Our World；L3、M9 的详情重写成八节和七节，带数字卡、对比图和证据图。",
 "en": "The task index is gone: the four tasks now live inside Our Climate, Our Food and Our World. L3 and M9 details were rewritten into eight and seven sections, with number cards, comparison charts and photo evidence."
-}
-,
+},
 "k1521": {
 "zh": "全站第一屏收成同一个外壳，四套旧页头从页面和样式表里一起删掉。",
 "en": "Every inner page now opens the same way; the four older page headers were removed from both the pages and the stylesheets."
-}
-,
+},
 "k1522": {
 "zh": "设计系统开始被机器拦住：token 档位写进文档，检查脚本拦写死值；语言切换和阅读模式的转场用同一组时长。",
 "en": "The design system became something a script enforces: token steps live in the docs and hard-coded values fail the check. Language and reading-mode transitions share one set of durations."
-}
-,
+},
 "k1523": {
 "zh": "英文重写 299 句，去掉电报体和名词堆标题；中文一个字没动。文案检查进了发布门槛。",
 "en": "299 English sentences were rewritten to drop telegraphic phrasing and noun-stack headings; the Chinese stayed untouched. Copy checks joined the release gate."
-}
-,
+},
 "k1524": {
 "zh": "条形图、环形图、堆叠条和小节图标换成一整套内嵌 SVG：参考线、斜线纹理、读屏标签都有。",
 "en": "Bar charts, donuts, stacked bars and section icons are now one inline SVG system, with gridlines, hatching and screen-reader labels."
-}
-,
+},
 "k1525": {
 "zh": "部分内容暂时读不到，稍后会自动重试。",
 "en": "Some content can't be loaded right now. It will retry automatically."
-}
-,
+},
 "k1526": {
 "zh": "数据说明：这一页的出行数字来自组员 11 月账本截图，逐笔记录和月度合计都在纸迹页；记账从 2026 年 9 月开始，到现在还只有 11 月一个月是完整的。作品区按任务接入，网格里没有作品时就是还没有提交。",
 "en": "Data note: the travel figures on this page come from a team member's November ledger screenshots; the itemised entries and monthly totals are on the Paper Trail page. Bookkeeping began in September 2026, and only November is a complete month so far. Work items are added task by task; an empty grid means nothing has been submitted yet."
-}
-,
+},
 "k1527": {
 "zh": "数据说明：这一页现在没有可填的数字。市场调查 12 月才开始，表格里每一格都留空，等真去市场看了、拍过照，再按实际件数填；没记下的不算证据。等调查有结果，本地和进口的件数会写进表格，出处是每次调查的日期和照片编号。",
 "en": "Data note: there are no figures to report on this page yet. The market survey starts in December, so every field is left blank until a real visit and photos exist; only counted items count as evidence. Once the survey produces results, the local and imported counts will be filled in from each visit's date and photo number."
-}
-,
+},
 "k1528": {
 "zh": "数据说明：这一页的数字栏全部空着，因为 Our Food 12 月才从 Climate 转过来，三项自选里只有市场调查定了，另两项等小组讨论。等开始做，才按实际次数和件数填；现在这一页写的是做什么、怎么做，不是做成了多少。",
 "en": "Data note: every figure on this page is blank because Our Food only starts in December, when the phase moves on from Climate. Of the three optional actions, only the market survey is settled; the other two await the group's decision. Counts will be filled in from real use once work begins, so this page currently describes what will be done, not how much has been done."
-}
-,
+},
 "k1529": {
 "zh": "数据说明：Our World 还没开始，这一页所有数字位都画成破折号，不是零。入门必做、自选活动、展示次数这些要等真做过才填，条形按真实件数画、不换算成百分比。M14 和跨校展示只是牵涉到这个板块，不能算成它的成绩。",
 "en": "Data note: Our World has not started, so every figure here is an em dash rather than a zero. The warm-up action, optional actions and showcase count stay blank until they actually happen, and bars are drawn from real counts rather than converted into percentages. M14 and the cross-school showcase only relate to this phase; they do not count as results for it."
-}
-,
+},
 "k1530": {
 "zh": "数据说明：这个阶段还没开始，所以作品区和数字都是空的。灰卡留在这里是为了不让它和别的阶段混在一起，点开也没有作品可看。等 Our World 真正开始，作品会按任务逐件接进来，数字再按实际件数填。",
 "en": "Data note: this phase has not begun, so the work area and all figures are empty. The grey card is kept here so the phase is not confused with the others, and opening it shows no work yet. Once Our World starts, work will be added task by task and figures will be filled in from real counts."
-}
-,
+},
 "k1531": {
 "zh": "0.8.5 到 0.9.0",
 "en": "0.8.5 to 0.9.0"
-}
-,
+},
 "k1532": {
 "zh": "收尾：一眼看懂，也不添乱",
 "en": "Finishing pass: legible at a glance, nothing in the way"
-}
-,
+},
 "k1533": {
 "zh": "手机打开首页，标题、导语、按钮和四个关键数字都在第一屏，不用先滚一下。",
 "en": "On a phone, the title, lede, buttons and four key numbers all fit the first screen, with no scrolling."
-}
-,
+},
 "k1534": {
 "zh": "出行的数字会从零跳到终值，约一秒；12 月 18 日这样的日期保持不动，免得读成一个数量。",
 "en": "Travel figures count up from zero in about a second; a date like 18 December stays still so it does not read as a quantity."
-}
-,
+},
 "k1535": {
 "zh": "图下面不再挂一句解说，上下文写进正文；手机点一下也不会留下假的悬停色。",
 "en": "Images no longer carry a caption line. Context lives in the copy, and a tap on a phone no longer leaves a fake hover colour behind."
-}
-,
+},
 "k1536": {
 "zh": "首页四个数字按意思上色：变好的绿、变差的红，日期不上色。",
 "en": "The four front-page numbers are colour-coded by meaning: green for improvement, red for a worsening, and dates stay plain."
-}
-,
+},
 "k1537": {
 "zh": "目录",
 "en": "Contents"
-}
-,
-"k1538": {
-"zh": "目录",
-"en": "Contents"
-}
-,
+},
 "k1539": {
 "zh": "窄屏适配修好了：任务卡图片不再出框，320px 下也不横向滚动；目录标题跟着中英切换走。",
 "en": "Narrow-screen fixes: mission images stay inside their cards, no sideways scrolling at 320px, and the contents label follows the language switch."
-}
-,
+},
 "k1541": {
 "zh": "证据页英文名统一为 Paper Trail；折叠块改用左侧小箭头，四个任务标记形状一致。",
 "en": "The evidence page is called Paper Trail in English throughout; collapsible blocks use one small left arrow, and all four mission tags share the same shape."
-}
-,
+},
 "k1540": {
 "zh": "长篇搬到各阶段页面下面了，从首页进来走的也是这一层地址。",
 "en": "Long reads now sit under their stage, and that is the path visitors take from the front page too."
-}
-,
+},
 "k1542": {
 "zh": "账单",
 "en": "Bills"
-}
-,
+},
 "k1543": {
 "zh": "骑行订单",
 "en": "Bike order pages"
-}
-,
+},
 "k1544": {
 "zh": "打卡与步数",
 "en": "Check-ins and steps"
-}
-,
+},
 "k1545": {
 "zh": "完整原始记录请进 →",
 "en": "Open all raw records →"
-}
-,
+},
 "k1546": {
 "zh": "长途打车指单笔 ≥100 元的行程（回老家和出游），不计入通勤对比。",
 "en": "Long taxi trips are single fares of ¥100 or more, trips home and outings, and stay out of the commute comparison."
-}
-,
+},
 "k1547": {
 "zh": "原始记录 · CultivatED",
 "en": "Raw records · CultivatED"
-}
-,
+},
 "k1548": {
 "zh": "9–12 月的逐笔账单，按商家拆开。",
 "en": "Bills from September to December, split by merchant."
-}
-,
+},
 "k1549": {
 "zh": "60 次骑行的订单详情。",
 "en": "Order pages for 60 rides."
-}
-,
+},
 "k1550": {
 "zh": "10 月与 11 月的每日计数。",
 "en": "Daily counts for October and November."
-}
-,
+},
 "k1551": {
 "zh": "上面的数字都来自这些原始记录。点开能一笔一笔核对；这里只放交通与计数，日期、金额、时间戳都没改。",
 "en": "Every number above comes from these records. Open one and check it row by row; only transport and daily counts live here, with dates, amounts and timestamps unchanged."
-}
-,
-"k1552": {
-"zh": "全部",
-"en": "All"
-}
-,
+},
 "k1553": {
 "zh": "骑车记录",
 "en": "Rides"
-}
-,
-"k1554": {
-"zh": "账单",
-"en": "Bills"
-}
-,
+},
 "k1555": {
 "zh": "骑车",
 "en": "Bike"
-}
-,
+},
 "k1556": {
 "zh": "地铁",
 "en": "Metro"
-}
-,
+},
 "k1557": {
 "zh": "美团",
 "en": "Meituan"
-}
-,
+},
 "k1558": {
 "zh": "哈啰",
 "en": "Hellobike"
-}
-,
+},
 "k1559": {
 "zh": "滴滴",
 "en": "DiDi"
-}
-,
+},
 "k1560": {
 "zh": "广州城市通",
 "en": "Guangzhou Transit"
-}
-,
+},
 "k1561": {
 "zh": "微信智慧出行",
 "en": "WeChat Transit"
-}
-,
+},
 "k1562": {
 "zh": "全国一卡通",
 "en": "National T-Union"
-}
-,
+},
 "k1563": {
 "zh": "支付宝账单",
 "en": "Alipay statement"
-}
-,
+},
 "k1564": {
 "zh": "滴滴出行账单",
 "en": "DiDi statement"
-}
-,
+},
 "k1565": {
 "zh": "步数",
 "en": "Steps"
-}
-,
+},
 "k1566": {
 "zh": "9–12 月的交通账单，按商家拆开；金额和日期都照原图。",
 "en": "Transport bills from September to December, split by merchant; amounts and dates are as they appear in the screenshots."
+},
+"k1567": {
+"zh": "需要邀请码；一个作品最多 4 个文件，传完还能改标题和封面。",
+"en": "Needs an invite code. Up to 4 files per work, and you can edit the title and cover afterwards."
+},
+"k1568": {
+"zh": "0.9.0 到 0.9.8",
+"en": "0.9.0 to 0.9.8"
+},
+"k1569": {
+"zh": "收口：地址统一，记录拆细",
+"en": "Tightening: one address per page, finer records"
+},
+"k1570": {
+"zh": "完整故事收进各自阶段目录，顶栏和页脚改由模板生成；四个任务的标记统一成同一种形状，折叠块换成左侧小箭头。",
+"en": "Full stories moved under their stage folders; the header and footer now come from templates; the four task markers share one shape and the folding blocks use a small left arrow."
+},
+"k1571": {
+"zh": "证据页按九条意见逐条改：账本截图盖掉状态栏，条形图换成实心条，骑行写清美团、哈啰、滴滴青桔。",
+"en": "The evidence page followed nine review notes: the ledger screenshots cover the status bar, bars became solid ink, and the rides name Meituan, Hello and Didi Qingju."
+},
+"k1572": {
+"zh": "账单证据换成按月拼接的四张图，151 条交通记录按月份分开，三万像素的长条不再出现。",
+"en": "Bill evidence became four monthly strips; 151 transport records sit under their months instead of one thirty-thousand-pixel image."
+},
+"k1573": {
+"zh": "首页第三节改成行式列表，往下滚的两节不再长得一样。",
+"en": "The third homepage section uses a row list, so two stacked sections no longer look the same."
+},
+"k1574": {
+"zh": "原始记录改成三层分类：账单、骑车记录、步数，账单再按商家拆开；站点地址换成新域名，29 处链接去掉 .html 后缀。",
+"en": "Raw records gained three levels: bills, rides and steps, with bills split by merchant; the site moved to its new address and 29 links dropped the .html suffix."
+},
+"k1575": {
+"zh": "上传通道修好跨域，一个作品能带多个文件和一张封面，上传页写成「要码、上传、等」三步。",
+"en": "The upload channel passes its cross-origin check, one work can carry several files plus a cover, and the upload page reads as three steps."
+},
+"k1576": {
+"zh": "阶段页链接去掉多余参数，任务详情里指错的完整故事改到新页，成果库的跳阶段按钮补回描边和纸感底色。",
+"en": "Stage links lost a leftover query parameter, a full-story link now points at the new page, and the jump button on the artifacts page got its border and paper fill back."
+},
+"k1577": {
+"zh": "9 月",
+"en": "Sep"
+},
+"k1578": {
+"zh": "10 月",
+"en": "Oct"
+},
+"k1579": {
+"zh": "11 月",
+"en": "Nov"
+},
+"k1580": {
+"zh": "12 月",
+"en": "Dec"
+},
+"k1581": {
+"zh": "切换阶段",
+"en": "Switch stage"
+},
+"k1582": {
+"zh": "11.05 CultivatED 线上启动会现场，全组在教室一起看",
+"en": "11.05 CultivatED online kickoff, the whole group watching together in the classroom"
+},
+"k1583": {
+"zh": "故事：讲清这八个月为什么这么做",
+"en": "Story: why these eight months went this way"
+},
+"k1584": {
+"zh": "证据：账本、交通记录、原始截图，自己逐笔核对",
+"en": "Evidence: ledger, transport records and original screenshots, checked line by line"
+},
+"k1585": {
+"zh": "微信账单 9 月交通支出逐条截图",
+"en": "WeChat bill, September transport spending, line by line"
+},
+"k1586": {
+"zh": "微信账单 10 月交通支出逐条截图",
+"en": "WeChat bill, October transport spending, line by line"
+},
+"k1587": {
+"zh": "微信账单 11 月交通支出逐条截图",
+"en": "WeChat bill, November transport spending, line by line"
+},
+"k1588": {
+"zh": "微信账单 12 月交通支出逐条截图",
+"en": "WeChat bill, December transport spending, line by line"
+},
+"k1589": {
+"zh": "支付宝账单，2026 年 12 月逐笔",
+"en": "Alipay bill, December 2026, line by line"
+},
+"k1590": {
+"zh": "支付宝账单，2026 年 11 月逐笔（一）",
+"en": "Alipay bill, November 2026, line by line (part 1)"
+},
+"k1591": {
+"zh": "支付宝账单，2026 年 11 月逐笔（二）",
+"en": "Alipay bill, November 2026, line by line (part 2)"
+},
+"k1592": {
+"zh": "支付宝账单，2026 年 11 月逐笔（三）",
+"en": "Alipay bill, November 2026, line by line (part 3)"
+},
+"k1593": {
+"zh": "支付宝账单，2026 年 10 月逐笔（上半）",
+"en": "Alipay bill, October 2026, line by line (first half)"
+},
+"k1594": {
+"zh": "支付宝账单，2026 年 10 月逐笔（下半）",
+"en": "Alipay bill, October 2026, line by line (second half)"
+},
+"k1595": {
+"zh": "支付宝账单，2026 年 10 月逐笔（末段）",
+"en": "Alipay bill, October 2026, line by line (last part)"
+},
+"k1596": {
+"zh": "支付宝账单，2026 年 9 月逐笔（一）",
+"en": "Alipay bill, September 2026, line by line (part 1)"
+},
+"k1597": {
+"zh": "支付宝账单，2026 年 9 月逐笔（二）",
+"en": "Alipay bill, September 2026, line by line (part 2)"
+},
+"k1598": {
+"zh": "美团结算逐笔",
+"en": "Meituan settlement, line by line"
+},
+"k1599": {
+"zh": "哈啰结算逐笔",
+"en": "Hello settlement, line by line"
+},
+"k1600": {
+"zh": "滴滴出行账单，11 月下旬",
+"en": "Didi trips, late November"
+},
+"k1601": {
+"zh": "滴滴出行账单，11 月上旬到 10 月中",
+"en": "Didi trips, early November to mid October"
+},
+"k1602": {
+"zh": "滴滴出行账单，10 月中到 9 月下旬",
+"en": "Didi trips, mid October to late September"
+},
+"k1603": {
+"zh": "滴滴出行账单，9 月下旬到 9 月初",
+"en": "Didi trips, late September to early September"
+},
+"k1604": {
+"zh": "广州地铁城市通乘车逐笔",
+"en": "Guangzhou Metro City Pass rides, line by line"
+},
+"k1605": {
+"zh": "微信支付智慧出行逐笔",
+"en": "WeChat Pay Smart Mobility rides, line by line"
+},
+"k1606": {
+"zh": "江苏交通一卡通逐笔",
+"en": "Jiangsu Transit Card rides, line by line"
+},
+"k1608": {
+"zh": "账单分类",
+"en": "Bill categories"
+},
+"k1609": {
+"zh": "商家",
+"en": "Merchant"
+},
+"k1610": {
+"zh": "全屏",
+"en": "Fullscreen"
+},
+"k1611": {
+"zh": "11.05 启动会现场",
+"en": "11.05 kickoff, on site"
+},
+"k1612": {
+"zh": "逐笔记账的交通账本截图",
+"en": "Transport ledger screenshot, line by line"
+},
+"k1613": {
+"zh": "再生纸制作过程",
+"en": "Recycled paper making"
+},
+"k1614": {
+"zh": "海报",
+"en": "Poster"
+},
+"k1615": {
+"zh": "视频素材",
+"en": "Video footage"
+},
+"k1616": {
+"zh": "英文汇报",
+"en": "English presentation"
 }
 };
