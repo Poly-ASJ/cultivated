@@ -2261,6 +2261,12 @@ a[href*=".pptx"], a[href*=".pdf"] {
 .who-site p, .repo p { margin: 0 0 var(--sp-3); font-size: var(--fs-body); line-height: 1.7; color: var(--ink); }
 .who-links { margin-top: var(--sp-2) !important; }
 .repo h4 { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-meta); letter-spacing: .04em; color: var(--muted); }
+/* 仓库结构图中英各一份：默认英文，切到中文时换一份。
+   两份都是纯文本，靠 html[lang] 控制，不参与词表换文。 */
+.repo-tree-zh { display: none; }
+html[lang="zh-CN"] .repo-tree-en { display: none; }
+html[lang="zh-CN"] .repo-tree-zh { display: block; }
+
 .repo-tree {
   margin: 0 0 var(--sp-3);
   padding: var(--sp-3);

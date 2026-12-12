@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script data-lang-boot>try{if(localStorage.getItem("ce-lang")==="zh")document.documentElement.setAttribute("data-lang","zh");}catch(e){}</script>
+<script data-lang-boot>try{if(localStorage.getItem("ce-lang")==="zh"){document.documentElement.setAttribute("data-lang","zh");document.documentElement.lang="zh-CN";}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
@@ -11,8 +11,8 @@
 <meta name="description" content="Eight students, four tasks and four stages, with the part each person built.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2603c'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#faf9f5">
-<link rel="stylesheet" href="assets/style.css?v=275">
-  <link rel="stylesheet" href="assets/motion.css?v=275">
+<link rel="stylesheet" href="assets/style.css?v=276">
+  <link rel="stylesheet" href="assets/motion.css?v=276">
   <!-- seo:begin (tools/gen-seo.mjs) -->
   <link rel="canonical" href="https://poly-asj.github.io/cultivated/team">
   <meta property="og:type" content="website">
@@ -141,7 +141,29 @@
       <p><a class="act" href="https://github.com/Poly-ASJ/cultivated" target="_blank" rel="noopener">github.com/Poly-ASJ/cultivated ↗</a></p>
 
       <h4 data-i18n="k1006">Repository layout</h4>
-      <pre class="repo-tree">cultivated/              仓库根目录就是站点本身
+      <pre class="repo-tree repo-tree-en">cultivated/              repo root, the site itself
+├── index.html           home: numbers, work cards, entry points
+├── paper-trail/         Paper Trail: accounts and raw records
+│   └── raw-records      per-transaction bills and ride orders
+├── artifacts/           finished work, grouped by stage
+├── stages/              three stage pages
+│   ├── our-climate      stage 01: page and full story
+│   ├── our-food         stage 02: page and full story
+│   └── our-world        stage 03: page and full story
+├── mission.html         mission detail, opened by id
+├── team.html            about us (this page)
+├── changelog.html       release notes
+├── admin.html           admin: review and hide uploads
+├── preview.html         artifact reader
+├── assets/              styles, scripts, data, fonts, images
+│   ├── data.js          site data (works, team, stages)
+│   ├── style.css        design tokens and page styles
+│   └── catalogue.js     work addressing (stable slug links)
+├── files/               raw evidence and previews
+├── uploads/             visitor-submitted work
+├── tools/               build, check and release scripts
+└── worker/              edge function entry</pre>
+      <pre class="repo-tree repo-tree-zh">cultivated/              仓库根目录就是站点本身
 ├── index.html           首页：数字、作品卡、入口
 ├── paper-trail/         纸迹：账目与原始记录
 │   └── raw-records      逐笔账单与骑行订单
@@ -218,12 +240,12 @@
 </footer>
 <!-- FOOT:END -->
 
-<script src="assets/shared.js?v=275"></script>
-<script src="assets/content.js?v=275"></script>
-  <script src="assets/data.js?v=275"></script>
-  <script src="assets/catalogue.js?v=275"></script>
-<script src="assets/app.js?v=275"></script>
-<script src="assets/session.js?v=275"></script>
-  <script src="assets/motion.js?v=275" defer></script>
+<script src="assets/shared.js?v=276"></script>
+<script src="assets/content.js?v=276"></script>
+  <script src="assets/data.js?v=276"></script>
+  <script src="assets/catalogue.js?v=276"></script>
+<script src="assets/app.js?v=276"></script>
+<script src="assets/session.js?v=276"></script>
+  <script src="assets/motion.js?v=276" defer></script>
 </body>
 </html>

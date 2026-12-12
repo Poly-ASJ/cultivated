@@ -18,7 +18,7 @@ const CHECK = process.argv.includes("--check");
 const SKIP = new Set(["assets", "_partials", "files", "uploads", "node_modules", ".git"]);
 
 const BOOT =
-  '<script data-lang-boot>try{if(localStorage.getItem("ce-lang")==="zh")document.documentElement.setAttribute("data-lang","zh");}catch(e){}</script>';
+  '<script data-lang-boot>try{if(localStorage.getItem("ce-lang")==="zh"){document.documentElement.setAttribute("data-lang","zh");document.documentElement.lang="zh-CN";}}catch(e){}</script>';
 
 function pages() {
   const out = [];
