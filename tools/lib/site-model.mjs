@@ -13,7 +13,8 @@ import path from "node:path";
 export const PAGE_SKIP = ["uploads", "files", "node_modules", ".git", "assets", "_partials", "worker"];
 
 // 只存在本机、永远不随站点上线的素材（整棵拷贝会误公开，2026-11-30 实测踩到）
-export const LOCAL_ONLY = [];
+// files/evidence/room：11 月再生纸组装过程照，未入 git、页面零引用，先留在本机等确认后再上。
+export const LOCAL_ONLY = ["files/evidence/room"];
 
 export function isLocalOnly(rel) {
   return LOCAL_ONLY.some((p) => rel === p || rel.startsWith(p + "/"));
@@ -104,12 +105,21 @@ export function orphanAssets(dir) {
     }
   })(dir);
   const text = corpus.join("\n");
+  // 同名 WebP 存在时，JPG 是格式兜底（<img onerror> 回退用），不是孤儿：
+  // 删了它，老浏览器加载 WebP 失败就只剩空白（2026-12 加 WebP 时立的规矩）。
+  const hasWebpTwin = (rel) => {
+    if (!/\.jpe?g$/i.test(rel)) return false;
+    return fs.existsSync(path.join(dir, rel.replace(/\.jpe?g$/i, ".webp")));
+  };
   const orphans = [];
   (function walk(d) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (e.isDirectory()) walk(p);
-      else if (!text.includes(e.name)) orphans.push(path.relative(dir, p).split(path.sep).join("/"));
+      else {
+        const rel = path.relative(dir, p).split(path.sep).join("/");
+        if (!text.includes(e.name) && !hasWebpTwin(rel)) orphans.push(rel);
+      }
     }
   })(assetsDir);
   return orphans.sort();

@@ -6,6 +6,45 @@ v162 及更早只记在那页上，这里从 v163 起记。
 部署时强制：`tools/ce.mjs deploy` 会检查这里有没有目标版本号的条目，没有就拒绝发布
 （站点页面和资源完全没变时豁免）。条目格式：两井号 + 版本号 + 破折号 + 日期，下面跟几条要点。
 
+## 0.10.0 — 2026-12-13
+
+team 页仓库结构图中英双份（构建 276）
+
+- 结构图原来是纯中文、不跟语言切换：英文读者会看到整屏中文注释，关 JS 时也一样。现在中英各一份 `<pre>`，默认显示英文，`html[lang="zh-CN"]` 时换成中文；CSS 只有两条规则，不参与词表换文。
+- `data-lang-boot` 顺带在首帧把 `html lang` 设好（存过 zh 的读者），中文读者不会先看到英文结构图再跳。
+- 校验：`node tools/ce.mjs check` 绿；闸门测试 7 条全过；本地实测：关 JS 时 team 页正文汉字数 1（只剩切换按钮的「中」），选过中文时结构图与正文都是中文。
+
+同版本补：账本月份标签中英切换（构建 277）
+
+- 纸迹页与气候页的月份标签原来是写死的中文（9 月、10 月…），关 JS 或英文读者都会看到中文，也不跟语言切换。改成词条 k1577–k1580（zh 9 月 / en Sep），行内兜底写英文；`aria-label` 同步改成 Bill months。
+- 校验：`node tools/ce.mjs check` 绿；本地关 JS 时纸迹页正文只剩语言切换按钮的「中」，月份标签为 Sep / Oct / Nov / Dec。
+
+## 0.9.9 — 2026-12-13
+
+图片减负：WebP、宽高与按需加载（构建 273）
+
+- 新增 `tools/gen-webp.py`：扫描 HTML/JS/CSS 实际引用的图片并转 WebP（质量 84），原 JPG 保留；清单写到 `.scratch/img-manifest.json`。
+- 新增 `tools/rewrite-images.mjs`：给 5 个页面的 38 个 `<img>` 补 `width`/`height`，非首屏图加 `loading="lazy"`，`src` 指向同名 `.webp`，`onerror` 回退到 `.jpg`。不包 `<picture>`：`display:contents` 在 flex 容器里会改变 gap，`display:block` 又给 hidden 的图留下空档。
+- `style.css` 的 `img` 基类补 `height: auto`：只加宽高属性时 `max-width:100%` 只压宽度、高度按属性值走，图会被拉长（本地两版逐像素比对时抓到并修掉）。
+- 账本月份图改为按需加载：默认只加载当月那张，其余月份写 `data-src`，点标签再取；无 JS 时仍显示 9 月那张。`assets/app.js` 的 `pick()` 在显示前补 `src`。
+- 孤儿资源规则补一条：同名 WebP 存在时 JPG 视为格式兜底，不算孤儿；不补的话 `ce tidy` 会删掉回退用的原图。
+- 数据文件：`assets/data.js`、`assets/missions-data.js` 里 20 处封面与插图改指 `.webp`（对应文件已生成，`dataRefsExist` 通过）。
+- 校验：`node tools/ce.mjs check` 绿；`node --test tools/tests/*.test.mjs` 17 个文件全过；Playwright 把 HEAD 与当前树同页面各拍一遍，12 组页面/视口布局签名完全一致；纸迹页首屏图片请求从 7 个 2,367KB 降到 2 个 831KB。
+- 视觉基线已按当前版本重建（旧基线还是改名前的页面名单，比对会误报）。
+
+同版本补：英文兜底与首帧闸门（构建 274）
+
+- 静态兜底从中文换成英文：`tools/sync-fallback.mjs` 扩到全站页面与 `_partials`，新增 `--lang`（默认 en）；两轮共写入 1000 余处，含页面标题、导航、页脚与正文。站点默认英文，静态 HTML 与 `<html lang="en">` 从此一致。
+- 修扫描顺序：外层节点带 `data-i18n-tip`（导航链接就是这样）时不再跳过里面的文字节点，导航标签第一次真正换成英文。
+- 首帧闸门只对中文读者生效：每页 `<head>` 新增 `data-lang-boot` 内联脚本，读 localStorage 的 `ce-lang`，命中 zh 才挂 `data-lang="zh"`；`style.css` 的闸门选择器加上这个条件，`app.js` 切语言时同步 `data-lang`。英文读者不再等脚本执行才看见文字。
+- 测试：`tools/tests/i18n-gate.test.mjs` 增加「每页都有 lang-boot」「app.js 同步 data-lang」两条，闸门选择器断言同步更新（7 条全过）。
+- 校验：`node tools/ce.mjs check` 绿；17 个测试文件全过；关 JS 抽查 4 页，标题与正文为英文（只剩语言切换按钮上的「中」）；localStorage 存 zh 时标题与正文切回中文。
+
+同版本补：未确认的本地素材不再随发布上线（构建 275）
+
+- `site/files/evidence/room/` 是 11 月再生纸组装的过程照，未入 git、页面零引用，但发布时整棵拷贝会把它带上线（实测线上 200）。把它加入 `tools/lib/site-model.mjs` 的 `LOCAL_ONLY`：发布树与 `pending` 都按这份名单过滤，本机原图保留，确认要公开时再移出名单。
+- 校验：`node --test tools/tests/site-model.test.mjs tools/tests/release-gates.test.mjs` 19 项全过；发布后线上该路径回到 404，页面不受影响。
+
 ## 0.9.8 — 2026-12-11
 
 阶段页链接去掉 `?phase=` 参数（构建 270）
@@ -31,6 +70,15 @@ v162 及更早只记在那页上，这里从 v163 起记。
 - `.btn-ghost` 显式写成透明底 + 透明边，`.btn-lime` 描边取 `--ink`（与自身底色同色），首页与阶段页的主按钮、故事页的幽灵按钮外观不变。
 - 改 `site/assets/style.css`（HTML 不动，仍是 `<button class="btn" data-jump-phase>`）。
 - 校验：`node tools/check-design.mjs` 通过（设计值全走 token）；`node tools/ce.mjs check` 通过；用 Playwright 把旧 CSS 注入页面、逐页拉 `.btn` 的计算样式对比，只有成果库这一枚变化（灰底/纯黑 → 白底/暖灰边/墨色字），其余页面两处属性差异（描边色 = 底色）像素上不可见。
+
+同版本补：对外可见三件套与更新日志补到最新（构建 272）
+
+- 分享预览：新增 `tools/gen-seo.mjs` 与 `tools/lib/seo-pages.mjs`，给 13 个可收录页写入 canonical、og、twitter 标签；封面 `site/assets/img/og-cover.png`（1200×630）由 `tools/gen-og-cover.py` 生成，颜色取纸色、墨色与陶土色。跳转桩、站长页、预览页不加分享标签。
+- 站点地图：同一份页面清单生成 `site/sitemap.xml`，13 个 URL；GitHub Pages 项目站的 robots.txt 在域名根目录，不归本站管，所以只做 sitemap。
+- 404：新增 `site/404.html`，品牌页头 + 三个入口 + noindex，不动全站导航。
+- 更新日志页：补「0.9.0 到 0.9.8」阶段与 7 条说明（0.9.2–0.9.8），标题从「一百六十多个版本」改为「两百七十多个版本」，与构建号一致；新词条 k1568–k1576，k0444 改写。
+- 描述 meta：13 个页面的 description 换成与分享描述同源的英文，搜索摘要和分享摘要不再两份说法；changelog 页那句「从 0.3.0 到 0.4.1」的过期范围一并换掉。
+- 校验：`node tools/ce.mjs check` 绿；`node --test tools/tests/*.test.mjs` 17 个文件全过；`sync-fallback --check` 漂移 0；`gen-seo --check` 无漂移。
 
 ## 0.9.7 — 2026-12-11
 

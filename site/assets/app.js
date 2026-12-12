@@ -52,6 +52,7 @@
   function applyStatic() {
     try {
       document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.documentElement.setAttribute("data-lang", lang);
       document.querySelectorAll("[data-i18n]").forEach(function (el) {
         var v = c(el.getAttribute("data-i18n"));
         if (v) el.textContent = v;
@@ -1338,8 +1339,18 @@
   var shots = [].slice.call(wrap.querySelectorAll('.ledger-shot'));
   var tabs = [].slice.call(document.querySelectorAll('.ledger-tab'));
   if (!shots.length || !tabs.length) return;
+  // 月份图默认只加载当前这张：其余三个月写在 data-src，点开再取，
+  // 否则 hidden 拦不住下载，首屏白付几百 KB（2026-12 实测）。
+  function load(s){
+    var d = s.getAttribute('data-src');
+    if (d && !s.getAttribute('src')) s.setAttribute('src', d);
+  }
   function pick(month){
-    shots.forEach(function(s){ s.hidden = s.getAttribute('data-month') !== month; });
+    shots.forEach(function(s){
+      var on = s.getAttribute('data-month') === month;
+      if (on) load(s);
+      s.hidden = !on;
+    });
     tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-month') === month ? 'true' : 'false'); });
   }
   tabs.forEach(function(t){

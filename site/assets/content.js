@@ -746,8 +746,8 @@ window.CE_CONTENT = {
 "en": "Full story"
 },
 "k0444": {
-"zh": "一百六十多个版本，改了什么",
-"en": "What changed across a hundred and sixty versions"
+"zh": "两百七十多个版本，改了什么",
+"en": "What changed across two hundred and seventy versions"
 },
 "k0445": {
 "zh": "版本按阶段分组，每段写这些版本给读者带来了什么变化：多了什么、删了什么、哪里更清楚了。早期版本没有逐条记录，只有阶段小结。",
@@ -3195,5 +3195,70 @@ window.CE_CONTENT = {
 "k1567": {
 "zh": "需要邀请码；一个作品最多 4 个文件，传完还能改标题和封面。",
 "en": "Needs an invite code. Up to 4 files per work, and you can edit the title and cover afterwards."
+}
+,
+"k1568": {
+"zh": "0.9.0 到 0.9.8",
+"en": "0.9.0 to 0.9.8"
+}
+,
+"k1569": {
+"zh": "收口：地址统一，记录拆细",
+"en": "Tightening: one address per page, finer records"
+}
+,
+"k1570": {
+"zh": "完整故事收进各自阶段目录，顶栏和页脚改由模板生成；四个任务的标记统一成同一种形状，折叠块换成左侧小箭头。",
+"en": "Full stories moved under their stage folders; the header and footer now come from templates; the four task markers share one shape and the folding blocks use a small left arrow."
+}
+,
+"k1571": {
+"zh": "证据页按九条意见逐条改：账本截图盖掉状态栏，条形图换成实心条，骑行写清美团、哈啰、滴滴青桔。",
+"en": "The evidence page followed nine review notes: the ledger screenshots cover the status bar, bars became solid ink, and the rides name Meituan, Hello and Didi Qingju."
+}
+,
+"k1572": {
+"zh": "账单证据换成按月拼接的四张图，151 条交通记录按月份分开，三万像素的长条不再出现。",
+"en": "Bill evidence became four monthly strips; 151 transport records sit under their months instead of one thirty-thousand-pixel image."
+}
+,
+"k1573": {
+"zh": "首页第三节改成行式列表，往下滚的两节不再长得一样。",
+"en": "The third homepage section uses a row list, so two stacked sections no longer look the same."
+}
+,
+"k1574": {
+"zh": "原始记录改成三层分类：账单、骑车记录、步数，账单再按商家拆开；站点地址换成新域名，29 处链接去掉 .html 后缀。",
+"en": "Raw records gained three levels: bills, rides and steps, with bills split by merchant; the site moved to its new address and 29 links dropped the .html suffix."
+}
+,
+"k1575": {
+"zh": "上传通道修好跨域，一个作品能带多个文件和一张封面，上传页写成「要码、上传、等」三步。",
+"en": "The upload channel passes its cross-origin check, one work can carry several files plus a cover, and the upload page reads as three steps."
+}
+,
+"k1576": {
+"zh": "阶段页链接去掉多余参数，任务详情里指错的完整故事改到新页，成果库的跳阶段按钮补回描边和纸感底色。",
+"en": "Stage links lost a leftover query parameter, a full-story link now points at the new page, and the jump button on the artifacts page got its border and paper fill back."
+}
+,
+"k1577": {
+"zh": "9 月",
+"en": "Sep"
+}
+,
+"k1578": {
+"zh": "10 月",
+"en": "Oct"
+}
+,
+"k1579": {
+"zh": "11 月",
+"en": "Nov"
+}
+,
+"k1580": {
+"zh": "12 月",
+"en": "Dec"
 }
 };

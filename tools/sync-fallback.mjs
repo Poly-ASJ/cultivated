@@ -1,7 +1,9 @@
-// 把页面里 data-i18n 元素的行内中文，同步成词表 site/assets/content.js 的当前值。
+// 把页面里 data-i18n 元素的行内兜底，同步成词表 site/assets/content.js 的当前值。
+// 站点默认英文，所以默认同步英文（en）；要回退到中文用 --lang zh。
 // 用法：
-//   node tools/sync-fallback.mjs --check   # 只报告漂移，有漂移退出 1
-//   node tools/sync-fallback.mjs --write   # 就地同步（会改 site/*.html 与 site/artifacts/*.html）
+//   node tools/sync-fallback.mjs --check            # 只报告漂移，有漂移退出 1
+//   node tools/sync-fallback.mjs --write            # 就地同步（全站页面，含子目录）
+//   node tools/sync-fallback.mjs --write --lang zh  # 同步成中文兜底
 //
 // 只处理「行内只有纯文本」的节点；带内联标签（<strong>、<br> 等）的节点跳过并报数，
 // 因为剥标签再回填很容易吃掉标签，宁可让人看一眼。
@@ -16,6 +18,14 @@ const SITE = join(ROOT, 'site');
 const TOOLS = join(ROOT, 'tools');
 const CONTENT = join(SITE, 'assets', 'content.js');
 const WRITE = process.argv.includes('--write');
+// 兜底语言：站点默认英文，静态 HTML 先写英文；中文用户在 JS 跑起来之前看到英文，
+// 跑完之后切到中文。要改回中文兜底传 --lang zh。
+const langArg = process.argv.indexOf('--lang');
+const LANG = langArg > 0 && process.argv[langArg + 1] ? process.argv[langArg + 1] : 'en';
+if (LANG !== 'zh' && LANG !== 'en') {
+  console.error('✗ --lang 只支持 zh 或 en');
+  process.exit(1);
+}
 const BACKUP = join(ROOT, '.scratch', 'fallback-backup');
 
 // 整文件改写会碰别人刚改过的页面：--write 必须持锁，且写完前后做属性指纹对比。
@@ -56,15 +66,27 @@ function loadContent() {
   return sandbox.window.CE_CONTENT || sandbox.CE_CONTENT;
 }
 
+// 全站页面都要扫：以前只扫根目录和 artifacts，stages 与 paper-trail 的子页一直漏着，
+// 兜底漂移在那些页上查不出来（2026-12 扩到全站）。
 function htmlFiles() {
   const out = [];
-  for (const f of readdirSync(SITE).filter((x) => x.endsWith('.html'))) out.push(join(SITE, f));
-  try {
-    const sub = join(SITE, 'artifacts');
-    for (const f of readdirSync(sub).filter((x) => x.endsWith('.html'))) out.push(join(sub, f));
-  } catch {}
+  (function walk(d) {
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) {
+        // _partials 也要同步：页脚与顶栏是单一来源，模板里还是中文的话，
+        // 页面按模板改回去就会把英文兜底又盖掉（2026-12 踩过一次）。
+        if (!['assets', 'files', 'uploads', 'node_modules', '.git'].includes(e.name)) walk(p);
+      } else if (e.name.endsWith('.html')) {
+        out.push(p);
+      }
+    }
+  })(SITE);
   return out;
 }
+
+// 写进 HTML 的文本做过转义，比较前先还原，否则带 & 的英文会永远「漂移」。
+const unesc = (s) => String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 // 找出所有带 data-i18n* 属性的元素，返回 { key, innerStart, innerEnd }
 function scanElements(html) {
@@ -78,7 +100,9 @@ function scanElements(html) {
     const close = html.indexOf('</' + tag + '>', innerStart);
     if (close === -1) continue;
     els.push({ key, innerStart, innerEnd: close });
-    re.lastIndex = close + tag.length + 3;
+    // 不要跳到闭合标签之后：外层节点常带 data-i18n-tip（导航链接就是这样），
+    // 一跳就会把里面真正的文字节点整个漏掉（2026-12 实测导航一直没换成英文）。
+    re.lastIndex = m.index + m[0].length;
   }
   return els;
 }
@@ -90,7 +114,7 @@ let withTags = 0;
 const files = [];
 
 for (const file of htmlFiles()) {
-  const lang = 'zh'; // 全站页面的行内兜底都跟词表的中文一致（JS 生效后再按语言换）
+  const lang = LANG; // 兜底语言：默认英文，与 <html lang> 和站点默认语言一致
   let html = readFileSync(file, 'utf8');
   const edits = [];
   for (const el of scanElements(html)) {
@@ -101,7 +125,7 @@ for (const file of htmlFiles()) {
       withTags++;
       continue;
     }
-    if (norm(inner) === norm(v[lang])) continue;
+    if (norm(unesc(inner)) === norm(v[lang])) continue;
     drift++;
     console.log('  漂移 ' + el.key + ' [' + lang + '] ' + file.replace(SITE + '/', '') + '：' + norm(inner).slice(0, 40) + ' → ' + norm(v[lang]).slice(0, 40));
     const parts = inner.match(/^(\s*)([\s\S]*?)(\s*)$/) || ['', '', inner, ''];

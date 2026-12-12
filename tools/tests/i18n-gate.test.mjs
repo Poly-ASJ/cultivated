@@ -8,12 +8,12 @@ import { fileURLToPath } from "node:url";
 /*
  * 首帧语言闸门的护栏。
  *
- * 站点默认语言是英文，但静态 HTML 正文写的是中文，靠 app.js 用词库换文。
- * 没有闸门时，浏览器先画中文、几十毫秒后才换成英文，每次切页都闪一下。
- * style.css 的闸门先把 [data-i18n] 藏起来，app.js 换完文才放行。
+ * 站点默认语言是英文，静态 HTML 正文也写英文：默认不藏文字，进页面先看见内容。
+ * 只有上次选过中文的读者才需要藏到 app.js 换完文，免得「先英文、后中文」闪一下。
+ * 判断必须发生在第一帧之前，所以每页 head 里有一段 lang-boot 内联脚本。
  *
- * 这里拦四件事：闸门选择器在不在、CSS 兜底超时在不在、换完文（含抛错）放不放行、
- * app.js 自己有没有 1.5s 兜底。任何一条丢了，下次发布就会被拦。
+ * 这里拦五件事：闸门只对中文读者生效、CSS 兜底超时在不在、换完文（含抛错）放不放行、
+ * app.js 自己有没有 1.5s 兜底、每页有没有 lang-boot。任何一条丢了，下次发布就会被拦。
  */
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -25,8 +25,10 @@ assert.ok(ASSETS, "找不到站点资源目录（源码的 site/assets 或部署
 const STYLE = fs.readFileSync(path.join(ASSETS, "style.css"), "utf8");
 const APP = fs.readFileSync(path.join(ASSETS, "app.js"), "utf8");
 
+const GATE_SELECTOR = 'html[data-lang="zh"]:not([data-i18n-ready]) [data-i18n]';
+
 function gateBlock() {
-  const at = STYLE.indexOf("html:not([data-i18n-ready]) [data-i18n]");
+  const at = STYLE.indexOf(GATE_SELECTOR);
   assert.ok(at >= 0, "style.css 里找不到首帧语言闸门的选择器");
   return STYLE.slice(at, at + 260);
 }
@@ -90,9 +92,10 @@ function runApp({ content, throwOnRead }) {
   };
 }
 
-test("闸门选择器还在，默认把带 data-i18n 的文字藏起来", () => {
+test("闸门只对中文读者生效，默认英文不藏文字", () => {
   const block = gateBlock();
   assert.match(block, /visibility:\s*hidden/, "闸门必须用 visibility: hidden（不占位变化，放行不重排）");
+  assert.match(GATE_SELECTOR, /data-lang="zh"/, "选择器必须带 data-lang=zh：默认英文读者不该等脚本");
 });
 
 test("闸门有纯 CSS 兜底：JS 没加载进来时文字也会自己露出来", () => {
@@ -120,3 +123,42 @@ test("app.js 自己挂了 1.5s 兜底定时器", () => {
     "app.js 顶部缺少兜底定时器：换文中途卡住或没等到 DOMContentLoaded 时会一直白着"
   );
 });
+
+/* 静态兜底改成英文之后，每页要先判断读者上次选的语言，再决定藏不藏文字。
+ * 这段脚本必须在 <head> 里、在样式生效前跑完，所以只能内联，不能等 app.js。 */
+const SITE = [path.resolve(HERE, "../../site"), path.resolve(HERE, "../..")].find((p) =>
+  fs.existsSync(path.join(p, "index.html"))
+);
+
+function sitePages(dir) {
+  const out = [];
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) {
+        if (!["assets", "_partials", "files", "uploads", "node_modules", ".git"].includes(e.name)) walk(p);
+      } else if (e.name.endsWith(".html")) {
+        out.push(p);
+      }
+    }
+  })(dir);
+  return out;
+}
+
+test("带 data-i18n 的页面都先跑 lang-boot", () => {
+  assert.ok(SITE, "找不到站点页面目录");
+  const missing = [];
+  for (const file of sitePages(SITE)) {
+    const html = fs.readFileSync(file, "utf8");
+    if (!/data-i18n/.test(html)) continue;
+    if (!/<script data-lang-boot>[^<]*localStorage\.getItem\("ce-lang"\)[^<]*<\/script>/.test(html)) {
+      missing.push(path.relative(SITE, file));
+    }
+  }
+  assert.deepEqual(missing, [], "缺 lang-boot 的页面：" + missing.join("、"));
+});
+
+test("app.js 切语言后同步 data-lang", () => {
+  assert.match(APP, /setAttribute\("data-lang"/, "app.js 没把当前语言写进 data-lang，切到中文后闸门会失准");
+});
+

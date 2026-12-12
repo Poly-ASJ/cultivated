@@ -49,7 +49,7 @@ window.CE.missionDetail = {
     ],
     outputs: [
       {
-        img: "assets/img/ledger-11.jpg",
+        img: "assets/img/ledger-11.webp",
         caption: "k1162"
       }
     ],
@@ -129,7 +129,7 @@ window.CE.missionDetail = {
       },
       {
         no: "08", h: "k1349", p: ["k1350"], ic: "clock",
-        figure: { img: "assets/img/ledger-11.jpg", caption: "k1351" }
+        figure: { img: "assets/img/ledger-11.webp", caption: "k1351" }
       },
       { no: "09", h: "k1352", p: ["k1353"], note: "k1354", ic: "alert" },
       {
@@ -182,13 +182,13 @@ window.CE.missionDetail = {
     ],
     outputNote: "k1174",
     outputs: [
-      { img: "assets/img/missions/m9-01.jpg", caption: "k1175" },
-      { img: "assets/img/missions/m9-02.jpg", caption: "k1176" },
-      { img: "assets/img/missions/m9-05.jpg", caption: "k1177" },
-      { img: "assets/img/missions/m9-06.jpg", caption: "k1178" },
-      { img: "assets/img/missions/m9-07.jpg", caption: "k1179" },
-      { img: "assets/img/missions/m9-03.jpg", caption: "k1180" },
-      { img: "assets/img/missions/m9-04.jpg", caption: "k1181" }
+      { img: "assets/img/missions/m9-01.webp", caption: "k1175" },
+      { img: "assets/img/missions/m9-02.webp", caption: "k1176" },
+      { img: "assets/img/missions/m9-05.webp", caption: "k1177" },
+      { img: "assets/img/missions/m9-06.webp", caption: "k1178" },
+      { img: "assets/img/missions/m9-07.webp", caption: "k1179" },
+      { img: "assets/img/missions/m9-03.webp", caption: "k1180" },
+      { img: "assets/img/missions/m9-04.webp", caption: "k1181" }
     ],
     links: [
       { href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx", label: "k1182" },
