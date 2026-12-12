@@ -5,7 +5,7 @@
  * status 只能是：done（已完成）/ wip（进行中）/ todo（还没开始）
  *
  * 作品库加一件作品：往 works 数组里加一项即可，cover 可以留空（显示缩写），
- * 也可以填图片路径，比如 "assets/img/poster.jpg"。
+ * 也可以填图片路径，比如 "assets/img/poster.webp"。
  */
 
 window.CE_DATA = {
@@ -113,7 +113,7 @@ window.CE_DATA = {
         { label: "k1079", href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx?v=68" },
         { label: "k1080", href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pdf?v=68" }
       ],
-      cover: "assets/img/paper-leo-andrew-en.jpg",
+      cover: "assets/img/paper-leo-andrew-en.webp",
       locales: [
         {
           code: "en", label: "k1081", slides: 8,
@@ -126,7 +126,7 @@ window.CE_DATA = {
             { label: "k1079", href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx?v=68" },
             { label: "k1080", href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pdf?v=68" }
           ],
-          cover: "assets/img/paper-leo-andrew-en.jpg"
+          cover: "assets/img/paper-leo-andrew-en.webp"
         },
         {
           code: "zh", label: "k1084", slides: 8,
@@ -139,7 +139,7 @@ window.CE_DATA = {
             { label: "k1079", href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pptx?v=68" },
             { label: "k1080", href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pdf?v=68" }
           ],
-          cover: "assets/img/paper-leo-andrew-zh.jpg"
+          cover: "assets/img/paper-leo-andrew-zh.webp"
         }
       ]
     },
@@ -160,7 +160,7 @@ window.CE_DATA = {
         { label: "k1079", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx?v=68" },
         { label: "k1080", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf?v=68" }
       ],
-      cover: "assets/img/deck-en.jpg",
+      cover: "assets/img/deck-en.webp",
       locales: [
         {
           code: "en", label: "k1081", slides: 6,
@@ -173,7 +173,7 @@ window.CE_DATA = {
             { label: "k1079", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx?v=68" },
             { label: "k1080", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf?v=68" }
           ],
-          cover: "assets/img/deck-en.jpg"
+          cover: "assets/img/deck-en.webp"
         },
         {
           code: "zh", label: "k1084", slides: 7,
@@ -186,7 +186,7 @@ window.CE_DATA = {
             { label: "k1079", href: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pptx?v=68" },
             { label: "k1080", href: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pdf?v=68" }
           ],
-          cover: "assets/img/deck-cn.jpg"
+          cover: "assets/img/deck-cn.webp"
         }
       ]
     },
@@ -196,7 +196,7 @@ window.CE_DATA = {
       phase: "climate",
       desc: "k1098",
       status: "wip", badge: "VIDEO", date: "k1099", by: "Shawn",
-      href: "", cover: "assets/img/video.jpg"
+      href: "", cover: "assets/img/video.webp"
     },
     {
       title: "k1100",
@@ -204,7 +204,7 @@ window.CE_DATA = {
       phase: "climate",
       desc: "k1101",
       status: "done", badge: "DATA", date: "11.02–11.20", by: "Shawn",
-      href: "evidence", cover: "assets/img/ledger-11.jpg"
+      href: "evidence", cover: "assets/img/ledger-11.webp"
     },
     {
       title: "k1102",
@@ -212,8 +212,8 @@ window.CE_DATA = {
       phase: "climate",
       desc: "k1103",
       status: "done", badge: "CLIPS", date: "11.09–11.11", by: "Shawn",
-      href: "assets/img/clip-a.jpg",
-      cover: "assets/img/clip-a.jpg"
+      href: "assets/img/clip-a.webp",
+      cover: "assets/img/clip-a.webp"
     },
     {
       title: "k1104",
