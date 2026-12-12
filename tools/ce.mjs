@@ -537,14 +537,26 @@ async function shoot(args = []) {
   const browser = await chromium.launch();
   const version = readVersion(BUILD_FILE);
   for (const [label, w, h] of [["phone", 390, 844], ["desktop", 1440, 900]]) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
+    // 减少动效：入场淡入会让同一页两次截图不一致，基线必须是可重复的
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, reducedMotion: "reduce" });
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    for (const p of ["index.html", "artifacts/index.html", "paper-trail/index.html", "team.html"]) {
+    for (const p of [
+      "index.html",
+      "paper-trail/index.html",
+      "paper-trail/raw-records.html",
+      "artifacts/index.html",
+      "stages/our-climate.html",
+      "stages/our-food.html",
+      "stages/our-world.html",
+      "team.html",
+      "feedback.html",
+      "changelog.html"
+    ]) {
       await page.goto(LOCAL + "/" + p + "?v=" + version, { waitUntil: "networkidle" });
       await page.waitForTimeout(600);
-      const file = out + "/" + label + "-" + p.replace(/\/index\.html$/, "").replace(".html", "") + ".png";
+      const file = out + "/" + label + "-" + p.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\//g, "-") + ".png";
       await page.screenshot({ path: file, fullPage: false });
       if (errors.length) console.log("  ! 控制台报错 " + p + "：" + errors.join(" | "));
     }

@@ -41,7 +41,17 @@
   function pad2(n) {
     return (n < 10 ? "0" : "") + n;
   }
-  var ASSET_V = "?v=68";
+  var ASSET_V = (function () {
+  // 动态拼出来的图片地址带当前构建号，避免写死旧号后浏览器一直用缓存。
+  // app.js 自己就是从 assets/app.js?v=<构建号> 加载的，从脚本地址里取。
+  try {
+    var src = (document.currentScript && document.currentScript.src) || "";
+    var m = /[?&]v=(\d+)/.exec(src);
+    return m ? "?v=" + m[1] : "";
+  } catch (e) {
+    return "";
+  }
+})();
 
   /* 打开 style.css 里的首帧语言闸门（html:not([data-i18n-ready]) [data-i18n]）。
    * 换文做完才放行；用 finally，某个词条取不到也不能让文字一直藏着。 */
