@@ -1995,6 +1995,32 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 .upload-entry { margin: var(--sp-36) 0 0; }
 .upload-entry .act { gap: var(--sp-2, 8px); }
 
+/* 作品点赞：卡片的命中链接铺满整张卡，按钮要自己站到它上面 */
+.work-like { position: relative; z-index: 3; margin-top: var(--sp-3); }
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-4) var(--sp-1) var(--sp-3);
+  font: inherit;
+  font-size: var(--fs-meta, 13px);
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: color var(--m-move, 200ms) var(--m-ease-settle), border-color var(--m-move, 200ms) var(--m-ease-settle), background-color var(--m-move, 200ms) var(--m-ease-settle);
+}
+.like-icon { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.like-n { font-variant-numeric: tabular-nums; min-width: 1.2ch; }
+.like-btn.is-on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.like-btn.is-on .like-icon { fill: color-mix(in srgb, var(--accent) 20%, transparent); }
+.like-btn.is-busy { opacity: .6; }
+@media (hover: hover) and (pointer: fine) {
+  .like-btn:hover { color: var(--accent); border-color: var(--accent); }
+}
+
 /* 作品库筛选条 */
 .works-filter { display: flex; flex-wrap: wrap; gap: var(--sp-2, 8px); margin: 0 0 var(--sp-5); }
 .works-filter .chip {

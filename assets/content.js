@@ -3243,8 +3243,8 @@ window.CE_CONTENT = {
 }
 ,
 "k1617": {
-"zh": "0.9.8 到 0.10.1",
-"en": "0.9.8 to 0.10.1"
+"zh": "0.9.8 到 0.10.2",
+"en": "0.9.8 to 0.10.2"
 }
 ,
 "k1618": {
@@ -3265,5 +3265,15 @@ window.CE_CONTENT = {
 "k1621": {
 "zh": "账单截图不再四个月叠在一起；卡片改暖白、主按钮换陶土，中文标题的字距和行高重新调过。",
 "en": "Ledger screenshots stopped stacking four months at once; cards turned warm white, primary buttons clay, and Chinese headlines got their own letter spacing and line height."
+}
+,
+"k1622": {
+"zh": "点赞这件作品",
+"en": "Like this work"
+}
+,
+"k1624": {
+"zh": "作品可以点赞了：每张作品卡下面有个按钮，计数存在站点后端。",
+"en": "Works can be liked now: each card carries a button, and the counts live in the site's own backend."
 }
 };
