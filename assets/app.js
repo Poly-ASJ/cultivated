@@ -1495,7 +1495,8 @@
       var num = el.querySelector(".like-n");
       var btn = el.querySelector(".like-btn");
       if (!slug || !num || !btn) return;
-      num.textContent = fmt(counts[slug]);
+      /* 计数读到了才写：没记录的作品显示 0，读不到就留空，不假装是 0 */
+      num.textContent = loaded ? fmt(counts[slug] || 0) : "";
       var on = Boolean(liked[slug]);
       btn.classList.toggle("is-on", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
