@@ -38,7 +38,17 @@
     return v[lang] || v.zh || v.en || "";
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
-  var ASSET_V = "?v=68";
+  var ASSET_V = (function () {
+  // 动态拼出来的图片地址带当前构建号，避免写死旧号后浏览器一直用缓存。
+  // app.js 自己就是从 assets/app.js?v=<构建号> 加载的，从脚本地址里取。
+  try {
+    var src = (document.currentScript && document.currentScript.src) || "";
+    var m = /[?&]v=(\d+)/.exec(src);
+    return m ? "?v=" + m[1] : "";
+  } catch (e) {
+    return "";
+  }
+})();
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var easeOut = "cubic-bezier(0.23, 1, 0.32, 1)";
   var readerVTSeq = 0;

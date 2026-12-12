@@ -41,7 +41,17 @@
   function pad2(n) {
     return (n < 10 ? "0" : "") + n;
   }
-  var ASSET_V = "?v=68";
+  var ASSET_V = (function () {
+  // 动态拼出来的图片地址带当前构建号，避免写死旧号后浏览器一直用缓存。
+  // app.js 自己就是从 assets/app.js?v=<构建号> 加载的，从脚本地址里取。
+  try {
+    var src = (document.currentScript && document.currentScript.src) || "";
+    var m = /[?&]v=(\d+)/.exec(src);
+    return m ? "?v=" + m[1] : "";
+  } catch (e) {
+    return "";
+  }
+})();
 
   /* 打开 style.css 里的首帧语言闸门（html:not([data-i18n-ready]) [data-i18n]）。
    * 换文做完才放行；用 finally，某个词条取不到也不能让文字一直藏着。 */
@@ -60,6 +70,15 @@
       document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
         var v = c(el.getAttribute("data-i18n-title"));
         if (v) document.title = v;
+      });
+      // 图片替代文字与图标按钮的无障碍标签：默认英文写在 HTML 里，中文读者靠这里换回
+      document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+        var v = c(el.getAttribute("data-i18n-alt"));
+        if (v) el.setAttribute("alt", v);
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+        var v = c(el.getAttribute("data-i18n-aria"));
+        if (v) el.setAttribute("aria-label", v);
       });
       document.querySelectorAll("[data-i18n-tip]").forEach(function (el) {
         var v = c(el.getAttribute("data-i18n-tip"));

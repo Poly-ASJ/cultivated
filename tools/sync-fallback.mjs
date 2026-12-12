@@ -91,7 +91,9 @@ const unesc = (s) => String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').repla
 // 找出所有带 data-i18n* 属性的元素，返回 { key, innerStart, innerEnd }
 function scanElements(html) {
   const els = [];
-  const re = /<([a-z0-9]+)\b([^>]*?\sdata-i18n(?:-[a-z-]+)?="([^"]+)"[^>]*)>/gi;
+  // 只认正文（data-i18n）和页面标题（data-i18n-title）。
+  // data-i18n-alt / -aria / -tip 是属性键：元素内文可能是图标或双语文案，不能当兜底改写。
+  const re = /<([a-z0-9]+)\b([^>]*?\sdata-i18n(?:-title)?="([^"]+)"[^>]*)>/gi;
   let m;
   while ((m = re.exec(html))) {
     const tag = m[1].toLowerCase();
