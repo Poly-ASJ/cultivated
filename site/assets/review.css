@@ -104,6 +104,8 @@ body.ce-locked { overflow: hidden; }
   backdrop-filter: blur(3px);
   animation: ce-fade var(--m-move, 200ms) var(--m-ease-settle);
 }
+/* 关闭时淡出，不再「啪」一下消失 */
+.ce-modal.is-closing { animation: none; opacity: 0; transition: opacity var(--m-surface) var(--m-ease-expo); }
 .ce-modal-card {
   position: relative;
   width: min(420px, 100%);
@@ -208,9 +210,21 @@ body.ce-locked { overflow: hidden; }
 
 
 /* ---------- 抽屉 ---------- */
-.ce-drawer { position: fixed; inset: 0; z-index: 280; display: flex; justify-content: flex-end; }
+/* 进 200ms / 出 150ms。位移用自身宽度 translateX(100%)，不是写死的 24px 像素。
+   display:none 交给 allow-discrete，退场过渡走完才真正隐藏。 */
+.ce-drawer {
+  position: fixed; inset: 0; z-index: 280;
+  display: flex; justify-content: flex-end;
+  transition: display var(--m-surface) allow-discrete;
+}
 .ce-drawer[hidden] { display: none; }
-.ce-drawer-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--ce-ink) 34%, transparent); backdrop-filter: blur(2px); animation: ce-fade var(--m-move, 200ms) var(--m-ease-settle); }
+.ce-drawer-scrim {
+  position: absolute; inset: 0;
+  background: color-mix(in srgb, var(--ce-ink) 34%, transparent);
+  backdrop-filter: blur(2px);
+  opacity: 1;
+  transition: opacity var(--m-surface) var(--m-ease-expo);
+}
 .ce-drawer-panel {
   position: relative;
   width: min(460px, 100%);
@@ -219,7 +233,20 @@ body.ce-locked { overflow: hidden; }
   flex-direction: column;
   background: var(--ce-paper);
   box-shadow: -24px 0 60px color-mix(in srgb, var(--ce-ink) 20%, transparent);
-  animation: ce-slide var(--m-move, 200ms) var(--m-ease-glide);
+  transform: translateX(0);
+  transition: transform var(--m-move) var(--m-ease-glide);
+}
+/* 关闭态：反向滑出，比进场更快更干脆 */
+.ce-drawer[hidden] .ce-drawer-scrim { opacity: 0; }
+.ce-drawer[hidden] .ce-drawer-panel {
+  transform: translateX(100%);
+  transition-duration: var(--m-surface);
+  transition-timing-function: var(--m-ease-expo);
+}
+/* 首次显示时的起始态（Chromium 117+；不支持的浏览器退化为直接出现） */
+@starting-style {
+  .ce-drawer:not([hidden]) .ce-drawer-scrim { opacity: 0; }
+  .ce-drawer:not([hidden]) .ce-drawer-panel { transform: translateX(100%); }
 }
 .ce-drawer-head {
   display: flex;
@@ -292,7 +319,7 @@ body.ce-locked { overflow: hidden; }
 .ce-msg { margin: 0; min-height: 15px; font-size: var(--fs-meta, 13px); color: var(--ce-mute); }
 
 @keyframes ce-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes ce-slide { from { transform: translateX(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+/* ce-slide 已随抽屉改用 transition + @starting-style 而删除 */
 
 /* ---------- 站长系统自检 ---------- */
 .ce-health .ce-modal-card { width: min(500px, 100%); max-height: 86vh; display: flex; flex-direction: column; }

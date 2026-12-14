@@ -350,9 +350,20 @@
 
   function escToClose(ev) { if (ev.key === "Escape") closeLogin(); }
 
+  var motionReduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  /* 退场走完再摘元素；与 review.css 的 --m-surface(150ms) 对齐，220ms 是兜底 */
+  function exitThenRemove(el) {
+    if (!el) return;
+    if (motionReduce) { el.remove(); return; }
+    el.classList.add("is-closing");
+    var gone = false;
+    var fin = function () { if (gone) return; gone = true; el.remove(); };
+    el.addEventListener("transitionend", fin, { once: true });
+    window.setTimeout(fin, 220);
+  }
+
   function closeLogin() {
-    var m = document.querySelector(".ce-modal");
-    if (m) m.remove();
+    exitThenRemove(document.querySelector(".ce-modal"));
     document.body.classList.remove("ce-locked");
     document.removeEventListener("keydown", escToClose);
   }
@@ -373,8 +384,7 @@
 
   /* ---------- 站长系统自检 ---------- */
   function closeHealth() {
-    var m = document.querySelector(".ce-health");
-    if (m) m.remove();
+    exitThenRemove(document.querySelector(".ce-health"));
     document.body.classList.remove("ce-locked");
   }
 
