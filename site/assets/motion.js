@@ -456,8 +456,12 @@
     /* 滚动补挂只登记 observer，不重复跑安全网（否则每次滚动都会叠一个 2.5s 定时器） */
     if (lazy) return;
     /* 安全网：2.5 秒后把已在视口内却还没进场的强制显示，绝不留白 */
-    /* 首屏已经在视口里的内容视为预加载：直接可见，不做入场 */
+    /* 首屏已经在视口里的内容视为预加载：直接可见，不做入场。
+       .hero-copy 的子元素例外：它们自己的 CSS 入场（motion.css:812）还没走完，
+       标 .instant 会用 !important 把它掐断，观感变成「看加载速度」。
+       它们有 animation-fill-mode: both 兜底，最终一定可见。 */
     document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+      if (n.parentElement && n.parentElement.classList.contains("hero-copy")) return;
       var box = n.getBoundingClientRect();
       if (box.top < window.innerHeight * 0.8) n.classList.add("instant");
     });

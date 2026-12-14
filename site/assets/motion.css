@@ -808,11 +808,13 @@ img.is-broken {
 [data-lang-toggle] svg { transition: transform var(--m-move) var(--m-ease-settle); }
 [data-lang-toggle][data-lang-state="zh"] svg { transform: rotate(180deg); }
 
-/* #6 首屏文案：依次上来，像纸被放上去 */
+/* #6 首屏文案：依次上来，像纸被放上去。
+   错峰写死 70ms / 140ms，不写 var(--m-stagger)：.reveal[data-tier="hero"]（本文件 891 行）
+   会把 --m-stagger 改成 0ms，写在 var() 里会让进行中的动画跳一截。
+   .hero-copy 只有 3 个子元素（index.html 的 h1 / p.lead / .hero-actions），不需要 nth-child(n+4)。 */
 .hero-copy > * { animation: ce-rise-in var(--m-enter) var(--m-ease-settle) both; }
-.hero-copy > :nth-child(2) { animation-delay: var(--m-stagger); }
-.hero-copy > :nth-child(3) { animation-delay: calc(var(--m-stagger) * 2); }
-.hero-copy > :nth-child(n+4) { animation-delay: calc(var(--m-stagger) * 3); }
+.hero-copy > :nth-child(2) { animation-delay: 70ms; }  /* token-ok: 值同 --m-stagger，但必须独立于 tier 覆盖 */
+.hero-copy > :nth-child(3) { animation-delay: 140ms; } /* token-ok: 2 × --m-stagger，同上 */
 
 /* #8 目录指示条：在项之间滑动，说明滚到哪一段 */
 .toc-list { position: relative; }
