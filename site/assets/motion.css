@@ -175,25 +175,10 @@
   100% { background-position: 0 50%; }
 }
 
-/* ---------------- 7. 导航选中胶囊（滑动） ---------------- */
-.nav { position: relative; }
-.nav-flip a[aria-current="page"] { border-color: transparent !important; }
-.nav-pill {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  height: calc(100% - 8px);
-  border-radius: 999px;
-  border: 2px solid var(--ink, #1f1e1d);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(0, -50%);
-  transition: transform var(--m-slide, 240ms) var(--m-ease-settle),
-              width var(--m-slide, 240ms) var(--m-ease-settle),
-              opacity var(--m-surface, 150ms) var(--m-ease-settle);
-  z-index: 0;
-}
-.nav-pill.on { opacity: 1; }
+/* ---------------- 7. 导航选中胶囊 ----------------
+   已删除：真正的选中胶囊是 .nav-indicator（style.css:274 + app.js 的 setupHeader），
+   .nav-pill 从来没有被任何代码创建过，只留下一条「把已有胶囊删掉」的清除代码。
+   .nav-flip 亦无对应 HTML。 */
 
 /* ---------------- 8. 语言切换：只淡入新内容 ---------------- */
 .ce-motion body.lang-in .wrap,
@@ -372,7 +357,6 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
   .ce-motion .bike-cell:hover img {
     transform: none !important;
   }
-  .nav-pill { transition: none !important; }
   .sk { animation: none !important; }
   .ce-motion .wrap,
   .ce-motion .pv-main { transition-duration: var(--m-stagger, 70ms) !important; }

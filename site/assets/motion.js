@@ -150,7 +150,8 @@
   }
 
   /* ---------------- 4. 导航选中胶囊滑动（跨页 FLIP） ---------------- */
-  function setupNavPill() {
+  /* 名字说真话：这里只把当前页标签滚到可视区中间，不碰任何胶囊元素 */
+  function centerActiveNavTab() {
     var nav = document.querySelector(".nav");
     if (!nav) return;
     var cur = nav.querySelector('a[aria-current="page"]');
@@ -290,7 +291,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     setupHead();
-    setupNavPill();
+    centerActiveNavTab();
     setupSkeletons();
     setupToc();
   });
@@ -312,7 +313,6 @@
   function clearNavFocus() {
     var a = document.activeElement;
     if (a && a.closest && a.closest(".nav")) a.blur();
-    document.querySelectorAll(".nav-pill").forEach(function (p) { p.remove(); });
   }
   clearNavFocus();
   window.addEventListener("pageshow", clearNavFocus);
