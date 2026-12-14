@@ -562,7 +562,6 @@ a:focus-visible, button:focus-visible {
   color: var(--ink);
   transition: background var(--m-move, 200ms), border-color var(--m-move, 200ms), color var(--m-move, 200ms), transform var(--m-move, 200ms);
 }
-.btn:active { transform: scale(0.99); }
 /* 次按钮悬停：只提边框亮度，不做位移 */
 @media (hover: hover) and (pointer: fine) {
   .btn:not(.btn-lime):not(.btn-ghost):hover { border-color: var(--line-strong); }
@@ -1683,7 +1682,7 @@ body.lb-lock { overflow: hidden; }
   overflow: hidden;
   background: var(--paper, #faf9f5);
   transition: transform var(--m-move, 200ms) var(--m-ease-settle);
-} @media (hover: hover) and (pointer: fine) { .ev-card:hover { transform: translateY(calc(-1 * var(--m-nudge))); box-shadow: 0 10px 30px color-mix(in srgb, var(--media-void) 8%, transparent); } }
+} /* .ev-card:hover 的位移与投影由 motion.css 的 v0.3 段统一负责，此处不再重复定义 */
 .ev-card:active { transform: none; }
 @media (prefers-reduced-motion: reduce) { .ev-card, .ev-card:hover, .ev-card:active { transition: none; transform: none; } }
 
@@ -1790,7 +1789,7 @@ body.lb-lock { overflow: hidden; }
   animation: ce-grow var(--m-enter, 320ms) var(--m-ease-settle) both;
 }
 
-.card .cover img { transition: transform var(--m-move, 200ms) var(--m-ease-settle); } @media (hover: hover) and (pointer: fine) { .card:hover .cover img { transform: scale(1.05); } }
+.card .cover img { transition: transform var(--m-move, 200ms) var(--m-ease-settle); }
 
 .bike-cell img, .ev-thumb img, .steps-shots img { transition: transform var(--m-move, 200ms) var(--m-ease-settle); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .bike-cell:hover img, .ev-card:hover .ev-thumb img, .steps-shots a:hover img { transform: scale(1.05); } }
 
@@ -1863,7 +1862,6 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   background: transparent;
   transition: background var(--m-move, 200ms), color var(--m-move, 200ms), transform var(--m-surface, 150ms);
 }
-.lang:active { transform: scale(0.96); }
 .lang.on { background: var(--ink, #1f1e1d); color: var(--paper, #faf9f5); }
 
 /* 状态标签选中态 */

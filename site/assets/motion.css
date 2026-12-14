@@ -93,12 +93,12 @@
   .ce-motion .card,
   .ce-motion .ev-card,
   .ce-motion .bike-cell {
+    /* translate 与 transform 分开：.ce-motion .reveal.in 的 transform:none 特异性更高
+       （0,3,0），会把悬停抬起整个压掉。.entry.phase-card 已经踩过同一个坑（见本文件 632 行）。 */
+    translate: 0 0;
     transition: transform var(--m-move) var(--m-ease-settle),
+                translate var(--m-move) var(--m-ease-settle),
                 border-color var(--m-move) var(--m-ease-settle);
-  }
-  .ce-motion .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 10%, transparent);
   }
   .ce-motion .card .cover img,
   .ce-motion .card img.thumb {
@@ -452,17 +452,12 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
 .ev-thumb img {
   transition: transform var(--m-move) var(--m-ease-out);
 }
-.btn:active,
-.card-hit:active {
-  transform: scale(.975);
-}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .card:hover,
   .ev-card:hover {
-    transform: translateY(-3px);
+    translate: 0 calc(-1 * var(--m-nudge));
     box-shadow: 0 14px 34px color-mix(in srgb, var(--ink) 10%, transparent);
   }
-  .card:hover img,
   .ev-card:hover img {
     transform: scale(1.015);
   }
@@ -576,7 +571,7 @@ body.story-intro .wrap {
     color var(--m-feedback) var(--m-ease-settle);
 }
 .btn:active, .btn-ghost:active, .submit-trigger:active, .feedback-submit:active,
-.pv-btn:active, .chip:active, .lang:active {
+.pv-btn:active, .chip:active, .lang:active, .card-hit:active {
   transform: scale(var(--m-scale-surface));
   transition-duration: var(--m-instant);
 }
