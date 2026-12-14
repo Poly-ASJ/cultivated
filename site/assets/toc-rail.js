@@ -35,13 +35,11 @@
   var active = null;
   var frame = 0;
   var pinned = null;
-  var lastH = 0;
 
   function measure() {
     tops = stops.map(function (s) {
       return s.el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
     });
-    lastH = document.documentElement.scrollHeight;
     document.documentElement.style.setProperty("--rail-h", rail.offsetHeight + "px");
     schedule();
   }
@@ -84,6 +82,7 @@
     if (moved) center(link);
   }
 
+  var lastIndH = -1;
   function placeInd(link) {
     if (!ind) return;
     if (!link) { ind.style.opacity = "0"; return; }
@@ -100,14 +99,17 @@
     // 只做纵向位移。横向若拿 scrollLeft 去补，会把竖条推到容器外（实测 x 变成负值）；
     // 它在 .toc-list 里的水平位置由 CSS 的 inset-inline-start 决定，外面再包一层遮罩就好。
     ind.style.transform = "translateY(" + y + "px)";
-    ind.style.blockSize = lb.height + "px";
+    // 高度只在换段时变：block-size 是布局属性，别每帧都写
+    if (lb.height !== lastIndH) {
+      lastIndH = lb.height;
+      ind.style.blockSize = lb.height + "px";
+    }
   }
 
   function progress() {
     frame = 0;
     if (!tops.length) return;
-    /* 图片懒加载撑高页面后，旧的位置全部作废，重量一遍 */
-    if (document.documentElement.scrollHeight !== lastH) { measure(); return; }
+    // 页面变高由 measure() 负责（body 的 ResizeObserver + load 已在盯），不再逐帧读 scrollHeight
     var y = (window.pageYOffset || document.documentElement.scrollTop || 0) + line();
     var pick = stops[0];
     for (var i = 0; i < stops.length; i++) if (tops[i] <= y) pick = stops[i];

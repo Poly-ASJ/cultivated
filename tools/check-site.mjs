@@ -302,7 +302,7 @@ async function checkTap(browser, base, pages) {
 
 // 3) 减少动态：开启后不应有运行中的动画，位移类过渡时长应约等于 0
 async function checkReduced(browser, base, pages) {
-  const sample = pages.filter((p) => ['index', 'evidence', 'team'].includes(p));
+  const sample = pages.filter((p) => ['index', 'paper-trail/index', 'team'].includes(p));
   const anims = [];
   const moves = [];
   for (const page of sample) {
@@ -546,7 +546,7 @@ async function checkEasing() {
 
 // 7) 目录条：evidence 页吸顶 + 当前小节高亮 + 390 不横向溢出（回归护栏）
 async function checkRail(browser, base) {
-  const { ctx, tab } = await open(browser, base, 'evidence', { viewport: { width: 1440, height: 900 } });
+  const { ctx, tab } = await open(browser, base, 'paper-trail/index', { viewport: { width: 1440, height: 900 } });
   let data;
   try {
     await tab.evaluate(() => window.scrollTo(0, 3000));
@@ -565,7 +565,7 @@ async function checkRail(browser, base) {
   } finally {
     await ctx.close();
   }
-  const { ctx: ctx2, tab: tab2 } = await open(browser, base, 'evidence', {
+  const { ctx: ctx2, tab: tab2 } = await open(browser, base, 'paper-trail/index', {
     viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
   });
   let overflow = false;

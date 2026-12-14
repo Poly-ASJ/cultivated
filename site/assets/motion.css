@@ -823,7 +823,7 @@ img.is-broken {
   border-radius: 2px;
   background-color: currentColor;
   opacity: .8;
-  transition: transform var(--m-move) var(--m-ease-glide), block-size var(--m-move) var(--m-ease-glide);
+  transition: transform var(--m-move) var(--m-ease-glide);
   pointer-events: none;
 }
 
