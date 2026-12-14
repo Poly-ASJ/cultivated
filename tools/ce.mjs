@@ -551,6 +551,7 @@ async function shoot(args = []) {
       "stages/our-food.html",
       "stages/our-world.html",
       "team.html",
+      "support.html",
       "feedback.html",
       "changelog.html"
     ]) {

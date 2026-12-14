@@ -72,6 +72,12 @@ export const PAGES = [
     desc: "Eight students, four tasks and four stages, with the part each person built."
   },
   {
+    file: "support.html",
+    path: "/support",
+    title: "Support · CultivatED",
+    desc: "The school and the organisations behind the badge handbook that sets this project tasks."
+  },
+  {
     file: "feedback.html",
     path: "/feedback",
     title: "Send feedback · CultivatED",
