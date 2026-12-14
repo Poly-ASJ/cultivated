@@ -667,7 +667,7 @@ section { padding: var(--sp-56) 0; }
   border-radius: var(--radius);
   padding: var(--sp-4);
   transition: border-color var(--m-move, 200ms), transform var(--m-move, 200ms);
-} @media (hover: hover) and (pointer: fine) { .member:hover { border-color: var(--line-strong); transform: translateY(-2px); } }
+} @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .member:hover { border-color: var(--line-strong); transform: translateY(-2px); } }
 
 .member b {
   display: block;
@@ -1787,7 +1787,7 @@ body.lb-lock { overflow: hidden; }
 
 .card .cover img { transition: transform var(--m-move, 200ms) var(--m-ease-settle); } @media (hover: hover) and (pointer: fine) { .card:hover .cover img { transform: scale(1.05); } }
 
-.bike-cell img, .ev-thumb img, .steps-shots img { transition: transform var(--m-move, 200ms) var(--m-ease-settle); } @media (hover: hover) and (pointer: fine) { .bike-cell:hover img, .ev-card:hover .ev-thumb img, .steps-shots a:hover img { transform: scale(1.05); } }
+.bike-cell img, .ev-thumb img, .steps-shots img { transition: transform var(--m-move, 200ms) var(--m-ease-settle); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .bike-cell:hover img, .ev-card:hover .ev-thumb img, .steps-shots a:hover img { transform: scale(1.05); } }
 
 
 .stat b, .steps-avg { display: inline-block; }
