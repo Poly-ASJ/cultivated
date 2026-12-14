@@ -1056,6 +1056,11 @@ section { padding: var(--sp-56) 0; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+/* 脚本没跑起来时（浏览器禁脚本、脚本被拦），.reveal 永远等不到 .in，写死在 HTML 里
+   的那几张卡会永久透明。与上面 i18n 闸门同一口径：明确禁了脚本就直接给终态。 */
+@media (scripting: none) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
 
 /* ================= tablet ================= */
 @media (min-width: 720px) {
