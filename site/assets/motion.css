@@ -9,9 +9,8 @@
   /* 高速出场：用于大面积位移的收尾 */
   --m-ease-expo: cubic-bezier(.23, 1, .32, 1);
 
-  /* 环境动效：骨架屏微光与极慢环境位移 */
+  /* 环境动效：骨架屏微光 */
   --m-shimmer: 1.6s;
-  --m-ambient: 8s;
 
   --stagger: 45ms;
   --rise: 14px;
@@ -32,7 +31,6 @@
   --m-swap-gap: 50ms;
   --m-stagger: 70ms;
   --m-ease-standard: ease;
-  --m-ease-out: ease-out;
   --m-ease-settle: cubic-bezier(.22, 1, .36, 1);
   --m-ease-enter: cubic-bezier(.34, 1.3, .64, 1);
   --m-ease-glide: cubic-bezier(.22, .61, .36, 1);
@@ -167,7 +165,7 @@
     color-mix(in srgb, var(--ink) 11%, transparent) 37%,
     color-mix(in srgb, var(--ink) 6%, transparent) 63%);
   background-size: 400% 100%;
-  animation: sk-shimmer 1.6s ease-in-out infinite;
+  animation: sk-shimmer var(--m-shimmer) ease-in-out infinite;
   border-radius: 4px;
 }
 @keyframes sk-shimmer {
@@ -430,11 +428,11 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
    卡片悬浮抬升 + 图片微缩放 + 按钮按压，全部只动 transform/opacity。 */
 .card,
 .ev-card {
-  transition: transform var(--m-move) var(--m-ease-out);
+  transition: transform var(--m-move) var(--m-ease-expo);
 }
 .card img,
 .ev-thumb img {
-  transition: transform var(--m-move) var(--m-ease-out);
+  transition: transform var(--m-move) var(--m-ease-expo);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .card:hover,
@@ -450,7 +448,7 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
 .ce-motion .reveal {
   /* 2026-12：入场只做淡入 + 上移，不做回弹过冲；--m-ease-enter 的 1.3 过冲
      会让整块内容「弹一下」，改走 settle 曲线（.22,1,.36,1）。时长收到 280ms。 */
-  transition: opacity var(--m-reveal, 280ms) var(--m-ease-out),
+  transition: opacity var(--m-reveal, 280ms) var(--m-ease-expo),
               transform var(--m-reveal, 280ms) var(--m-ease-settle);
   /* 组内最多错 4 步（280ms），避免长列表末位等半秒 */
   transition-delay: calc(min(var(--i, 0), 4) * var(--m-stagger));
@@ -472,9 +470,10 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
   transition-duration: var(--m-surface);
   transition-timing-function: var(--m-ease-settle);
 }
+/* 退场用强 ease-out：起步就快，收得果断（进场才用 settle） */
 .submit-menu[popover]:not(:popover-open) {
   transition-duration: var(--m-exit);
-  transition-timing-function: var(--m-ease-standard);
+  transition-timing-function: var(--m-ease-expo);
 }
 .submit-menu[popover] { --m-nudge: 4px; }
 /* 全覆盖 v0.5（仅 token 模式）：所有可交互元素统一反馈时长与曲线。
@@ -536,7 +535,7 @@ body.story-intro main,
 body.story-intro .hero,
 body.story-intro > section:first-of-type,
 body.story-intro .wrap {
-  animation: ce-story-in .8s var(--m-ease-glide) both;
+  animation: ce-story-in .8s var(--m-ease-glide) both; /* token-ok: 800ms 不在时长档位表，故事首屏一次性入场 */
 }
 
 /* ==========================================================================
@@ -588,7 +587,7 @@ body.story-intro .wrap {
   border-inline-end-color: transparent;
   border-radius: 50%;
   vertical-align: -0.1em;
-  animation: ce-spin .8s linear infinite;
+  animation: ce-spin .8s linear infinite; /* token-ok: 800ms 不在时长档位表，无限旋转的 spinner */
 }
 @keyframes ce-spin { to { transform: rotate(360deg); } }
 
@@ -619,7 +618,7 @@ a.entry.phase-card.reveal {
   translate: 0 0;
   box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent);
   transition:
-    opacity var(--m-reveal) var(--m-ease-out),
+    opacity var(--m-reveal) var(--m-ease-expo),
     transform var(--m-reveal) var(--m-ease-settle),
     translate var(--m-move) var(--m-ease-glide),
     box-shadow var(--m-move) var(--m-ease-glide),
