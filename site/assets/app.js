@@ -1060,8 +1060,13 @@
       window.setTimeout(function () { suppressClick = false }, 350)
       var target = clamp(Math.round(g.index + g.dx / step()), 0, tabs.length - 1)
       var changed = target !== g.index
-      setIndicator(target, false, hasActive || changed)
-      if (changed) window.requestAnimationFrame(function () { window.location.href = tabs[target].href })
+      // 松手要让胶囊滑进最近一格，不能瞬移（瞬移是跟手交互里最容易察觉的廉价感）
+      setIndicator(target, true, hasActive || changed)
+      // 200ms 与 .nav-indicator 的 --m-move 对齐：先让胶囊落地，再换页
+      if (changed) {
+        if (reduce) window.location.href = tabs[target].href
+        else window.setTimeout(function () { window.location.href = tabs[target].href }, 200)
+      }
     }
 
     tabsWrap.addEventListener("pointerdown", function (e) {

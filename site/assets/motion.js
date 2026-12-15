@@ -150,7 +150,8 @@
   }
 
   /* ---------------- 4. 导航选中胶囊滑动（跨页 FLIP） ---------------- */
-  function setupNavPill() {
+  /* 名字说真话：这里只把当前页标签滚到可视区中间，不碰任何胶囊元素 */
+  function centerActiveNavTab() {
     var nav = document.querySelector(".nav");
     if (!nav) return;
     var cur = nav.querySelector('a[aria-current="page"]');
@@ -290,7 +291,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     setupHead();
-    setupNavPill();
+    centerActiveNavTab();
     setupSkeletons();
     setupToc();
   });
@@ -312,7 +313,6 @@
   function clearNavFocus() {
     var a = document.activeElement;
     if (a && a.closest && a.closest(".nav")) a.blur();
-    document.querySelectorAll(".nav-pill").forEach(function (p) { p.remove(); });
   }
   clearNavFocus();
   window.addEventListener("pageshow", clearNavFocus);
@@ -456,8 +456,12 @@
     /* 滚动补挂只登记 observer，不重复跑安全网（否则每次滚动都会叠一个 2.5s 定时器） */
     if (lazy) return;
     /* 安全网：2.5 秒后把已在视口内却还没进场的强制显示，绝不留白 */
-    /* 首屏已经在视口里的内容视为预加载：直接可见，不做入场 */
+    /* 首屏已经在视口里的内容视为预加载：直接可见，不做入场。
+       .hero-copy 的子元素例外：它们自己的 CSS 入场（motion.css:812）还没走完，
+       标 .instant 会用 !important 把它掐断，观感变成「看加载速度」。
+       它们有 animation-fill-mode: both 兜底，最终一定可见。 */
     document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+      if (n.parentElement && n.parentElement.classList.contains("hero-copy")) return;
       var box = n.getBoundingClientRect();
       if (box.top < window.innerHeight * 0.8) n.classList.add("instant");
     });

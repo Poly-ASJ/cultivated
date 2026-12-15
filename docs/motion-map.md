@@ -4,9 +4,14 @@
 判定原则（来自 /motion）：先过闸再定数值——高频但纯装饰的不加；能解释状态变化才值得加；
 所有新增动效必须带 `prefers-reduced-motion` 与 `@media (hover: hover)` 门控。
 
-真实 token 清单：时长 instant 80 / feedback 120 / move 150 / surface 200 / enter 240 / exit 200 /
-open 280 / slide 300 / settle 320；位移 nudge 4 / travel 8 / rise 12；
-缩放 surface .98 / dropdown .97 / dialog .96；缓动 settle / enter / glide / spring / out / standard。
+真实 token 清单（以 `site/assets/motion.css` 的 `:root` 为准）：
+时长 instant 80 / feedback 120 / surface 150 / exit 120 / move 200 / slide 240 / open 250 /
+reveal 280 / enter 320 / page 300 / swap 150 / swap-gap 50 / stagger 70（单位 ms）；
+位移 nudge 4 / travel 8 / rise 12 / rise-title 6；
+缩放 surface .98 / dropdown .97 / dialog .96；
+缓动 settle cubic-bezier(.22,1,.36,1) / enter cubic-bezier(.34,1.3,.64,1) /
+glide cubic-bezier(.22,.61,.36,1) / spring cubic-bezier(.34,1.45,.64,1) /
+expo cubic-bezier(.23,1,.32,1) / standard ease。
 
 # CultivatED 动效候选（每要素一条）
 站点：纯 HTML/CSS/JS，手机优先；token 已有 --m-*（80/120/150/200/240/250/280/300/320ms，缓动 settle/enter/glide/spring），位移 --m-nudge 4 / --m-travel 8 / --m-rise 12，缩放 surface .98 / dropdown .97 / dialog .96。
@@ -85,7 +90,7 @@ open 280 / slide 300 / settle 320；位移 nudge 4 / travel 8 / rise 12；
 | `title` | 小节标题（`h2`/`h3`/`.sec-head`） | `--m-rise-title`（6px） | 无 | 幅度小，只做「轻微上浮」的暗示 |
 | `card` | 卡片、列表项、其余块 | `--m-rise`（12px） | `--m-stagger` | 幅度与错峰都最大的一档 |
 
-三条硬规则：
+四条硬规则：
 
 1. **入场不用过冲缓动**。`--m-ease-enter`（y = 1.3）只留作交互反馈（按下去弹回那类），
    所有 `animation:` 简写的入场一律用 `--m-ease-settle`。any 检查脚本的 `entrance` 项会拦。
@@ -93,6 +98,10 @@ open 280 / slide 300 / settle 320；位移 nudge 4 / travel 8 / rise 12；
    延迟 = 条的生长时长 + 逐条错峰，保证读者先看到形状，再读数字。
 3. **减少动态时全部归零**。`prefers-reduced-motion: reduce` 下 `ce-data-text` 设 `animation: none`，
    位移类过渡时长压到 0.01ms；检查脚本的 `reduced` 项要求「运行中的动画 0 个、位移类过渡 0 个」。
+4. **首屏文案是 hero 档的唯一例外**。`.hero-copy` 的子元素由 `motion.css` 的 `ce-rise-in`
+   自行入场（12px 上浮 + 70ms 错峰），不参与 `.reveal` 的预加载放行；
+   因而 `motion.js` 的 `choreograph()` 会跳过它们。改动这两处时两边要一起看。
 
 对应 token 在 `site/assets/motion.css` 顶部：`--m-rise`、`--m-rise-title`、`--m-stagger`、`--m-data-grow`、`--m-ease-settle`。
+（`--m-data-grow` 已定义、暂时没有任何地方引用，不要以为它在生效。）
 验证命令：`node tools/check-site.mjs --only entrance,reduced,reveal`。

@@ -353,11 +353,10 @@ PPT 与网站共用同一套审美，但刻度不同：屏幕用 px，投影用 
 | `--radius` | `12px` |
 | `--radius-lg` | `18px` |
 
-### 动效 · 时长（27 个）
+### 动效 · 时长（26 个）
 
 | Token | 值 |
 | --- | --- |
-| `--m-ambient` | `8s` |
 | `--m-count` | `1000ms` |
 | `--m-data-grow` | `640ms` |
 | `--m-enter` | `.01ms` |
@@ -385,7 +384,7 @@ PPT 与网站共用同一套审美，但刻度不同：屏幕用 px，投影用 
 | `--rise` | `var(--m-rise)` |
 | `--stagger` | `var(--m-stagger)` |
 
-### 动效 · 曲线（9 个）
+### 动效 · 曲线（8 个）
 
 | Token | 值 |
 | --- | --- |
@@ -394,7 +393,6 @@ PPT 与网站共用同一套审美，但刻度不同：屏幕用 px，投影用 
 | `--m-ease-enter` | `cubic-bezier(.34, 1.3, .64, 1)` |
 | `--m-ease-expo` | `cubic-bezier(.23, 1, .32, 1)` |
 | `--m-ease-glide` | `cubic-bezier(.22, .61, .36, 1)` |
-| `--m-ease-out` | `ease-out` |
 | `--m-ease-settle` | `cubic-bezier(.22, 1, .36, 1)` |
 | `--m-ease-spring` | `cubic-bezier(.34, 1.45, .64, 1)` |
 | `--m-ease-standard` | `ease` |
