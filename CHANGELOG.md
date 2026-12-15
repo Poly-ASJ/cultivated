@@ -6,6 +6,18 @@ v162 及更早只记在那页上，这里从 v163 起记。
 部署时强制：`tools/ce.mjs deploy` 会检查这里有没有目标版本号的条目，没有就拒绝发布
 （站点页面和资源完全没变时豁免）。条目格式：两井号 + 版本号 + 破折号 + 日期，下面跟几条要点。
 
+## 0.10.3 — 2026-12-15
+
+动效：九处手感、无障碍与性能修复（构建 285）
+
+- `site/assets/app.js`：拖动顶栏选中胶囊后松手改为过渡落位（原来瞬移），跳页推迟到过渡走完；`prefers-reduced-motion` 下保持原来的直接跳转。
+- `site/assets/review.css` / `review.js` / `session.js`：评论抽屉与登录、自检弹窗补退场（进 200ms / 出 150ms）；抽屉由 24px 位移改为按自身宽度 `translateX(100%)`，用 `@starting-style` + `allow-discrete` 实现。
+- `site/assets/motion.css`：卡片悬停抬起改用 `translate` 承载，绕开 `.reveal.in` 的 `transform: none` 压制；`--m-ease-out` 并入 `--m-ease-expo`；退场曲线改用强 ease-out；骨架屏时长改引用 `--m-shimmer`。
+- `site/assets/motion.js`：首屏文案不再被 `.reveal.instant` 中途掐断；删除从未被创建的 `.nav-pill` 清除代码，`setupNavPill` 改名 `centerActiveNavTab`。
+- `site/assets/style.css`：缩略图与成员卡的悬停位移补上 `prefers-reduced-motion: no-preference` 门控；禁脚本时写死在 HTML 里的 6 张 `.reveal` 卡片不再永久透明。
+- `site/assets/toc-rail.js`：目录竖条不再逐帧读 `scrollHeight`、写 `block-size`，高度只在换段时更新。
+- `tools/check-site.mjs`：`rail` 与 `reduced` 两项的页面键由过期的 `evidence` 改为 `paper-trail/index`，两项此前一直空跑。
+- 校验：`node tools/ce.mjs check` 绿；`node --test tools/tests/*.test.mjs` 115 项全过；`check-design` 全走 token；`check-site` 10 项 9 通过（`datanote` 为既有失败，基准提交上同样未达标）。
 ## 0.10.2 — 2026-12-14
 
 支持与鸣谢页：学校与手册背后的三家机构（构建 284）
