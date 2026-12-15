@@ -58,6 +58,7 @@
 | `mission.html` 任务 | 四项任务详情，按「手册原文 → 我们的理解 → 计划 → 成果」四段排 |
 | `story-our-climate.html` 完整故事 | 比汇报稿细：谁做了什么、数字从哪来、哪里还没做到 |
 | `team.html` 关于我们 | 八个人怎么分工、四个阶段走到哪、谁在维护这个站 |
+| `support.html` 支持与鸣谢 | 学校与校徽，手册背后的 FAO、YUNGA、Sida，各自做了什么 |
 | `artifacts/*` 阶段页 | Our Climate / Our Food / Our World 各自的阶段叙述与材料 |
 | `changelog.html` 更新日志 | 每一版改了什么的摘要版，给人看的 |
 | `feedback.html` 反馈 | 访客留言与投稿，走 Netlify Functions 收 |

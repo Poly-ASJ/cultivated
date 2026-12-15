@@ -6,6 +6,17 @@ v162 及更早只记在那页上，这里从 v163 起记。
 部署时强制：`tools/ce.mjs deploy` 会检查这里有没有目标版本号的条目，没有就拒绝发布
 （站点页面和资源完全没变时豁免）。条目格式：两井号 + 版本号 + 破折号 + 日期，下面跟几条要点。
 
+## 0.10.2 — 2026-12-14
+
+支持与鸣谢页：学校与手册背后的三家机构（构建 284）
+
+- 新增 `site/support.html`：学校（全名照用户给的写法）与校徽，加手册背后的 FAO、YUNGA、Sida 三张卡片，末尾一段写明它们没有审过、也没有资助这个站。
+- `site/assets/img/school-crest.webp` / `.jpg`：用户提供的高清校徽，按图案边界裁成方形、缩到 640px，背景染成 `--bg`（#faf9f5），落在页面上没有色块接缝。
+- `site/assets/content.js`：新增 k1625–k1648 共 24 条中英词条，全部走 `tools/i18n-set.mjs` 写入。
+- `site/_partials/footer.html` 与 15 页页脚：About 列加 Support 入口；`tools/sync-shell.mjs` 的顶栏名单补 `support.html`。
+- `tools/lib/seo-pages.mjs`：新页进分享标签与 sitemap；`tools/ce.mjs shoot` 页面表补 `support.html`。根目录与 `site/README.md` 的页面表各补一行。
+- 校验：`node tools/ce.mjs check` 绿；`node --test tools/tests/*.test.mjs` 115 项全过；手机 390 与桌面 1440 两档、中英各截图人工比对，页脚入口中英都对；线上 `/support` 实测 200 且内容齐全。
+
 ## 0.10.1 — 2026-12-13
 
 动态图片版本戳、截图覆盖面与基线稳定性（构建 279）

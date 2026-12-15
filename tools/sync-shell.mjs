@@ -26,6 +26,7 @@ export const TARGETS = [
   "changelog.html",
   "feedback.html",
   "team.html",
+  "support.html",
   "stages/our-climate.html",
   "stages/our-food.html",
   "stages/our-world.html",
