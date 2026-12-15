@@ -2058,36 +2058,36 @@ window.CE_CONTENT = {
 "en": "The first sheet fell apart at a touch because the pulp was too thin. Adding more pulp made it hold together. A spoon stirred the pulp worse than hands did. Steps 05 and 06 (forming and drying) are diagrams in the deck; there are no photos of them from the site."
 },
 "k1174": {
-"zh": "下面的图来自 M9 的幻灯片，有几张只是示意。拍到实照会一张张换掉，换一张就删一条说明。",
-"en": "The images below come from the M9 deck, and a few are only diagrams. Real photos will replace them one by one, and each swap takes its note with it."
+"zh": "下面的七张照片来自 M9 的幻灯片，从收集废纸到打浆。",
+"en": "The seven photos below come from the M9 deck, from collected waste paper to pulp."
 },
 "k1175": {
-"zh": "幻灯片配图 01",
-"en": "Deck image 01"
+"zh": "收集来的废纸",
+"en": "Waste paper collected for recycling"
 },
 "k1176": {
-"zh": "幻灯片配图 02",
-"en": "Deck image 02"
+"zh": "撕成小碎片",
+"en": "Torn into small pieces"
 },
 "k1177": {
-"zh": "幻灯片配图 03",
-"en": "Deck image 03"
+"zh": "纸和水打成纸浆",
+"en": "Paper and water blended into pulp"
 },
 "k1178": {
-"zh": "幻灯片配图 04",
-"en": "Deck image 04"
+"zh": "给纸浆加水用的清水",
+"en": "A bottle of water for the pulp"
 },
 "k1179": {
-"zh": "幻灯片配图 05",
-"en": "Deck image 05"
+"zh": "泡在水里的纸片",
+"en": "Paper pieces soaking in water"
 },
 "k1180": {
-"zh": "幻灯片配图 06",
-"en": "Deck image 06"
+"zh": "还有一叠印刷纸",
+"en": "More printed sheets to recycle"
 },
 "k1181": {
-"zh": "幻灯片配图 07",
-"en": "Deck image 07"
+"zh": "用来打浆的搅拌杯",
+"en": "The blender used to mix the pulp"
 },
 "k1182": {
 "zh": "下载完整幻灯片（EN）",
@@ -3362,13 +3362,23 @@ window.CE_CONTENT = {
 "en": "A page for who backs the site"
 }
 ,
-"k1649": {
-"zh": "让动效变老实",
-"en": "Motion that behaves"
+"k1651": {
+"zh": "查看任务",
+"en": "Read the mission"
 }
 ,
-"k1650": {
-"zh": "九处修复：拖动顶栏胶囊松手不再瞬移，评论抽屉与登录弹窗有了退场，卡片悬停真的抬起来了，「减少动态效果」漏掉的两处补齐，证据页目录条滚动不再每帧重排。",
-"en": "Nine fixes: dragging the nav pill no longer teleports on release, the comment drawer and login dialog gained an exit, card hovers actually lift, two reduced-motion gaps are closed, and the evidence rail stops reflowing on every scroll frame."
+"k1652": {
+"zh": "预览幻灯片",
+"en": "Preview deck"
+}
+,
+"k1653": {
+"zh": "任务卡更完整，幻灯片直接看",
+"en": "Mission cards fill out, decks preview in place"
+}
+,
+"k1654": {
+"zh": "Our Climate 阶段页的四张任务卡加了封面角标、底部操作区和预览按钮，主任务卡换成主任务汇报封面。主任务和 M9 都能直接点开中英幻灯片预览，下载入口保留；任务详情页也加了同样的汇报卡片，M9 的七张过程照换成具体图注并在手机两列排开。预览页顶栏不再压住幻灯片，标题也不再停在 Loading。",
+"en": "The four mission cards on the Our Climate stage page gained cover tags, a footer row and preview buttons, and the main mission card now uses the main deck cover. Both the main mission and M9 open their English and Chinese decks in place while keeping the download link. Mission detail pages gained the same deck cards, the seven M9 process photos now carry step captions and sit two across on a phone. The preview page header no longer covers the slides on a phone, and the title no longer stays on Loading."
 }
 };

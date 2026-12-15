@@ -182,8 +182,16 @@
 
 /* 窄屏：工具条允许收缩换行，避免右侧按钮顶出视口 */
 @media (max-width: 560px) {
-  .pv-bar { flex-wrap: wrap; row-gap: 6px; }
-  .pv-tools { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
-  .pv-title { flex: 1 1 100%; }
-  .pv-btn { padding-inline: 10px; }
+  .pv-bar {
+    height: auto;
+    min-height: var(--pv-bar-h);
+    flex-wrap: wrap;
+    row-gap: var(--sp-2);
+    padding-block: var(--sp-2);
+  }
+  .pv-back { order: 0; }
+  .pv-title { order: 1; flex: 1 1 0; }
+  .pv-loc { order: 2; }
+  .pv-tools { order: 3; flex: 0 0 auto; flex-wrap: wrap; margin-left: auto; }
+  .pv-btn { padding-inline: var(--sp-3); }
 }

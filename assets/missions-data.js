@@ -47,6 +47,7 @@ window.CE.missionDetail = {
         p: "k1161"
       }
     ],
+    decks: ["mission-deck"],
     outputs: [
       {
         img: "assets/img/ledger-11.webp",
@@ -181,6 +182,7 @@ window.CE.missionDetail = {
       }
     ],
     outputNote: "k1174",
+    decks: ["recycled-paper"],
     outputs: [
       { img: "assets/img/missions/m9-01.webp", caption: "k1175" },
       { img: "assets/img/missions/m9-02.webp", caption: "k1176" },

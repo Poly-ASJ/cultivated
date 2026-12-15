@@ -13,6 +13,11 @@
 
   var main = document.getElementById("pv-main");
   var titleEl = document.getElementById("pv-title");
+  // 标题由脚本按当前作品写入：先摘掉 i18n 属性，免得 DOMContentLoaded 后语言脚本改回兜底文案
+  titleEl.removeAttribute("data-i18n");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-title]"), function (el) {
+    el.removeAttribute("data-i18n-title");
+  });
   var countEl = document.getElementById("pv-count");  var zoomBtn = document.getElementById("pv-zoom");
   var fsBtn = document.getElementById("pv-fs");
   var dlEl = document.getElementById("pv-dl");
@@ -265,6 +270,7 @@
   var activeLocale = null;
   if (localeList.length) {
     var wantLang = (qs.get("lang") || "").toLowerCase();
+    if (!wantLang) wantLang = lang;
     for (var li = 0; li < localeList.length; li++) {
       if (localeList[li].code === wantLang) activeLocale = localeList[li];
     }
@@ -284,7 +290,10 @@
     locHost.setAttribute("aria-label", lang === "zh" ? "语言" : "Language");
     localeList.forEach(function (l) {
       var link = document.createElement("a");
-      link.href = "preview?w=" + idx + "&lang=" + encodeURIComponent(l.code);
+      var base = work.slug && window.CE && window.CE.catalogue
+        ? window.CE.catalogue.resolveUrl(work, idx)
+        : "preview?w=" + idx;
+      link.href = base + (base.indexOf("?") >= 0 ? "&" : "?") + "lang=" + encodeURIComponent(l.code);
       link.textContent = l.label ? (l.label[lang] || l.label.en || l.code) : l.code;
       if (activeLocale && l.code === activeLocale.code) link.setAttribute("aria-current", "true");
       locHost.appendChild(link);
