@@ -3361,4 +3361,14 @@ window.CE_CONTENT = {
 "zh": "支持方与鸣谢页",
 "en": "A page for who backs the site"
 }
+,
+"k1649": {
+"zh": "让动效变老实",
+"en": "Motion that behaves"
+}
+,
+"k1650": {
+"zh": "九处修复：拖动顶栏胶囊松手不再瞬移，评论抽屉与登录弹窗有了退场，卡片悬停真的抬起来了，「减少动态效果」漏掉的两处补齐，证据页目录条滚动不再每帧重排。",
+"en": "Nine fixes: dragging the nav pill no longer teleports on release, the comment drawer and login dialog gained an exit, card hovers actually lift, two reduced-motion gaps are closed, and the evidence rail stops reflowing on every scroll frame."
+}
 };
