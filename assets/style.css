@@ -76,7 +76,7 @@ html[data-lang="zh"]:not([data-i18n-ready]) [data-i18n] {
 
   --bg: #faf9f5;
   --paper: #faf9f5;   /* 灯箱里用到的浅色，与 --bg 同值 */
-  --surface: #fffdf7;
+  --surface: #ffffff;
   --surface-2: #f3f0e8;
   --ink: #1f1e1d;
   --ink-soft: #3d3a35;
@@ -100,8 +100,6 @@ html[data-lang="zh"]:not([data-i18n-ready]) [data-i18n] {
   --radius: 12px;
   --radius-lg: 18px;
   --max: 1120px;
-  /* 证据截图：相框限宽 + 折叠高度。原图 1172×13622，裸贴会把整页拉成一万四千像素高 */
-  --ev-shot-w: 760px;
   --serif: "Cultivated Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
     "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --sans: "Cultivated Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
@@ -158,7 +156,6 @@ html[data-lang="zh"]:not([data-i18n-ready]) [data-i18n] {
 
   /* 行高：四档 */
   --lh-tight: 1.1;   /* 展示级大标题 */
-  --lh-tight-zh: 1.2; /* 中文大标题：汉字是方块字，1.1 行距会让上下两行贴住 */
   --lh-snug: 1.3;    /* 小标题、卡片标题 */
   --lh-body: 1.6;    /* 正文默认 */
   --lh-loose: 1.7;   /* 长段落 */
@@ -565,12 +562,11 @@ a:focus-visible, button:focus-visible {
   color: var(--ink);
   transition: background var(--m-move, 200ms), border-color var(--m-move, 200ms), color var(--m-move, 200ms), transform var(--m-move, 200ms);
 }
-.btn:active { transform: scale(0.99); }
 /* 次按钮悬停：只提边框亮度，不做位移 */
 @media (hover: hover) and (pointer: fine) {
   .btn:not(.btn-lime):not(.btn-ghost):hover { border-color: var(--line-strong); }
 }
-.btn-lime { background: var(--accent); border-color: var(--accent); color: var(--bg); } @media (hover: hover) and (pointer: fine) { .btn-lime:hover { background: var(--accent-deep); border-color: var(--accent-deep); } }
+.btn-lime { background: var(--ink); border-color: var(--ink); color: var(--bg); } @media (hover: hover) and (pointer: fine) { .btn-lime:hover { background: #000; } }
 
 .btn-ghost {
   background: transparent;
@@ -622,10 +618,10 @@ a:focus-visible, button:focus-visible {
   justify-content: center;
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-5);
-  font-size: var(--fs-meta, 13px);
-  letter-spacing: 0.06em;
+  font-size: var(--fs-caption, 12px);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-quiet);
+  color: var(--faint);
   animation: none;
 }
 .marquee div span:nth-child(even) { display: none; }
@@ -670,7 +666,7 @@ section { padding: var(--sp-56) 0; }
   border-radius: var(--radius);
   padding: var(--sp-4);
   transition: border-color var(--m-move, 200ms), transform var(--m-move, 200ms);
-} @media (hover: hover) and (pointer: fine) { .member:hover { border-color: var(--line-strong); transform: translateY(-2px); } }
+} @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .member:hover { border-color: var(--line-strong); transform: translateY(-2px); } }
 
 .member b {
   display: block;
@@ -1059,6 +1055,11 @@ section { padding: var(--sp-56) 0; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+/* 脚本没跑起来时（浏览器禁脚本、脚本被拦），.reveal 永远等不到 .in，写死在 HTML 里
+   的那几张卡会永久透明。与上面 i18n 闸门同一口径：明确禁了脚本就直接给终态。 */
+@media (scripting: none) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
 
 /* ================= tablet ================= */
 @media (min-width: 720px) {
@@ -1165,17 +1166,7 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
   html[lang="en"] .hero h1 { font-size: var(--fs-d3); line-height: var(--lh-tight); }
   html[lang="en"] .hero p.lead { max-width: 32ch; }
   html[lang="en"] .page-head h1 { font-size: var(--fs-d2); }
-  /* 中文标题单独一档：中文字形更重，同字号会比英文版压一头 */
-  html:lang(zh) .hero h1 { font-size: var(--fs-d3-zh); }
-  html:lang(zh) .page-head h1 { font-size: var(--fs-d2-zh); }
 }
-
-/* 中文标题的字距与行高。
-   站里那些 -0.01em ~ -0.03em 是给拉丁字母收边距的；汉字是方块字，
-   收紧只会让笔画贴在一起，标点也没有呼吸的余地。
-   只动 h1–h4：数字（.stat b、#transport-total b）保留负字距，tabular 更好认。 */
-html:lang(zh) :is(h1, h2, h3, h4) { letter-spacing: normal; }
-html:lang(zh) :is(h1, h2) { line-height: var(--lh-tight-zh); }
 
 /* ---------------- figures / photos ---------------- */
 .figure {
@@ -1691,7 +1682,7 @@ body.lb-lock { overflow: hidden; }
   overflow: hidden;
   background: var(--paper, #faf9f5);
   transition: transform var(--m-move, 200ms) var(--m-ease-settle);
-} @media (hover: hover) and (pointer: fine) { .ev-card:hover { transform: translateY(calc(-1 * var(--m-nudge))); box-shadow: 0 10px 30px color-mix(in srgb, var(--media-void) 8%, transparent); } }
+} /* .ev-card:hover 的位移与投影由 motion.css 的 v0.3 段统一负责，此处不再重复定义 */
 .ev-card:active { transform: none; }
 @media (prefers-reduced-motion: reduce) { .ev-card, .ev-card:hover, .ev-card:active { transition: none; transform: none; } }
 
@@ -1798,9 +1789,9 @@ body.lb-lock { overflow: hidden; }
   animation: ce-grow var(--m-enter, 320ms) var(--m-ease-settle) both;
 }
 
-.card .cover img { transition: transform var(--m-move, 200ms) var(--m-ease-settle); } @media (hover: hover) and (pointer: fine) { .card:hover .cover img { transform: scale(1.05); } }
+.card .cover img { transition: transform var(--m-move, 200ms) var(--m-ease-settle); }
 
-.bike-cell img, .ev-thumb img, .steps-shots img { transition: transform var(--m-move, 200ms) var(--m-ease-settle); } @media (hover: hover) and (pointer: fine) { .bike-cell:hover img, .ev-card:hover .ev-thumb img, .steps-shots a:hover img { transform: scale(1.05); } }
+.bike-cell img, .ev-thumb img, .steps-shots img { transition: transform var(--m-move, 200ms) var(--m-ease-settle); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .bike-cell:hover img, .ev-card:hover .ev-thumb img, .steps-shots a:hover img { transform: scale(1.05); } }
 
 
 .stat b, .steps-avg { display: inline-block; }
@@ -1871,7 +1862,6 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   background: transparent;
   transition: background var(--m-move, 200ms), color var(--m-move, 200ms), transform var(--m-surface, 150ms);
 }
-.lang:active { transform: scale(0.96); }
 .lang.on { background: var(--ink, #1f1e1d); color: var(--paper, #faf9f5); }
 
 /* 状态标签选中态 */
@@ -1994,32 +1984,6 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 /* 组员提交入口：作品库末尾一行，轻，但 44px 可点 */
 .upload-entry { margin: var(--sp-36) 0 0; }
 .upload-entry .act { gap: var(--sp-2, 8px); }
-
-/* 作品点赞：卡片的命中链接铺满整张卡，按钮要自己站到它上面 */
-.work-like { position: relative; z-index: 3; margin-top: var(--sp-3); }
-.like-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  min-height: 44px;
-  padding: var(--sp-1) var(--sp-4) var(--sp-1) var(--sp-3);
-  font: inherit;
-  font-size: var(--fs-meta, 13px);
-  color: var(--muted);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  cursor: pointer;
-  transition: color var(--m-move, 200ms) var(--m-ease-settle), border-color var(--m-move, 200ms) var(--m-ease-settle), background-color var(--m-move, 200ms) var(--m-ease-settle);
-}
-.like-icon { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.like-n { font-variant-numeric: tabular-nums; min-width: 1.2ch; }
-.like-btn.is-on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-.like-btn.is-on .like-icon { fill: color-mix(in srgb, var(--accent) 20%, transparent); }
-.like-btn.is-busy { opacity: .6; }
-@media (hover: hover) and (pointer: fine) {
-  .like-btn:hover { color: var(--accent); border-color: var(--accent); }
-}
 
 /* 作品库筛选条 */
 .works-filter { display: flex; flex-wrap: wrap; gap: var(--sp-2, 8px); margin: 0 0 var(--sp-5); }
@@ -2379,10 +2343,7 @@ html[lang="zh-CN"] .repo-tree-zh { display: block; }
      此前 h1 在四页有 34 / 48.96 / 52 / 59.04 四个值，48.96 来自 3.4vw。 */
   --fs-d1: 40px;   /* 区块级大标题：.sec-head h2、.shift-head h2 */
   --fs-d2: 48px;   /* 页面主标题：.page-head h1、故事页 h1 */
-  --fs-d3: 56px;
-  /* 中文：同样字号下中文衬线的视觉重量明显高于英文，降一档才和英文版同重 */
-  --fs-d2-zh: 43px;
-  --fs-d3-zh: 47px;   /* 首页 hero h1，全站唯一最大字 */
+  --fs-d3: 56px;   /* 首页 hero h1，全站唯一最大字 */
 
   /* 圆角：只允许四类 —— 0 / 控件 12 / 容器 18 / 胶囊 999 */
   --r-control: 12px;
@@ -2580,20 +2541,8 @@ body .page-head h2 { font-size: var(--fs-head); }
 .c-chart .c-fill-ink { fill: var(--ink); }
 
 /* 账单分月：图 + 月份小标签 */
-/* 证据截图不再裸贴：进相框、限宽、默认只露一截。
-   以前原图 1172×13622 撑满 1246px 宽，结论区一个区块就占掉三千多像素。 */
-/* 整个相框收到和图同宽：只收图不收卡片，两侧会留下两条等宽的空白带 */
-.figure.wide { padding: var(--sp-3); max-width: min(100%, var(--ev-shot-w)); }
-.figure.wide .ledger-months,
-.bill-shots { max-width: min(100%, var(--ev-shot-w)); margin-inline: auto; }
-.ledger-months { display: block; position: relative; }
-.ledger-shot { width: 100%; height: auto; display: block; }
-/* 16:9 裁的是原图正中，开头半行会被拦腰切掉；对齐顶部才读得出这是哪个月的账单 */
-.figure.wide .ledger-shot { object-position: top; }
-/* 关键：.ledger-shot 的 display:block 会盖掉 [hidden] 的 UA 样式，
-   四个季度图于是全部渲染（实测结论区因此多出 1284px 高度）。 */
-.ledger-shot[hidden] { display: none; }
-
+.ledger-months { display: block; }
+.ledger-shot { width: 100%; height: auto; display: block; border-radius: var(--r-container); }
 .ledger-tabs { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); flex-wrap: wrap; }
 .ledger-tab { font: inherit; font-size: var(--fs-caption); padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--muted); cursor: pointer; }
 .ledger-tab[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }

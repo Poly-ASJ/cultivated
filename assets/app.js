@@ -524,9 +524,6 @@
       '<h3 title="' + esc(t(w.title)) + '">' + esc(t(w.title)) + "</h3><p>" + esc(t(w.desc)) + "</p>" +
       (acts ? '<div class="acts">' + acts + "</div>" : "") +
       '<div class="work-review" data-slug="' + esc(slug) + '" data-title="' + esc(t(w.title)) + '"></div>' +
-      '<div class="work-like" data-slug="' + esc(slug) + '"><button class="like-btn" type="button" aria-pressed="false" data-i18n-aria="k1622">' +
-        '<svg class="like-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10v10H4V10z"/><path d="M7 10l4.4-6.8c1.1-.1 1.9.7 1.9 1.8v3h4.1c1.3 0 2.2 1.2 1.9 2.4l-1.3 5.6c-.2.9-1 1.6-1.9 1.6H7"/></svg>' +
-        '<span class="like-n"></span></button></div>' +
       "</div>";
     var hit = "";
     if (w.preview) {
@@ -1063,8 +1060,13 @@
       window.setTimeout(function () { suppressClick = false }, 350)
       var target = clamp(Math.round(g.index + g.dx / step()), 0, tabs.length - 1)
       var changed = target !== g.index
-      setIndicator(target, false, hasActive || changed)
-      if (changed) window.requestAnimationFrame(function () { window.location.href = tabs[target].href })
+      // 松手要让胶囊滑进最近一格，不能瞬移（瞬移是跟手交互里最容易察觉的廉价感）
+      setIndicator(target, true, hasActive || changed)
+      // 200ms 与 .nav-indicator 的 --m-move 对齐：先让胶囊落地，再换页
+      if (changed) {
+        if (reduce) window.location.href = tabs[target].href
+        else window.setTimeout(function () { window.location.href = tabs[target].href }, 200)
+      }
     }
 
     tabsWrap.addEventListener("pointerdown", function (e) {
@@ -1343,7 +1345,6 @@
     setupHeader();
     renderAll();
     setupBadgePhases();
-    if (window.CE && window.CE.likes) window.CE.likes.load();
     document.addEventListener("click", function (e) {
     });
     var btn = document.querySelector("[data-lang-toggle]");
@@ -1457,105 +1458,3 @@
   if (hash === 'rides' || hash === 'steps') state.top = hash;
   render();
 })();
-
-
-/* ---------------- 作品点赞 ----------------
-   计数存在 Netlify Blobs（netlify/functions/likes.mjs）；同一浏览器点过就记在 localStorage，
-   不重复提交。卡片的命中链接铺满整张卡，所以这里的按钮要自己站到它上面。 */
-(function initLikes() {
-  "use strict";
-
-  var KEY = "ce-liked";
-  var liked = {};
-  try {
-    liked = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
-  } catch (e) {
-    liked = {};
-  }
-  var counts = {};
-  var loaded = false;
-
-  function apiBase() {
-    if (window.CE_API_BASE) return window.CE_API_BASE;
-    var h = location.hostname;
-    if (h === "127.0.0.1" || h === "localhost" || h === "0.0.0.0") return location.origin;
-    return "https://cultivated-upload.netlify.app";
-  }
-
-  function fmt(n) {
-    /* 计数还没取到时不写占位符：一个假的数字比空着更容易误导 */
-    if (typeof n !== "number" || n < 0) return "";
-    if (n > 999) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "k";
-    return String(n);
-  }
-
-  function paint() {
-    document.querySelectorAll(".work-like").forEach(function (el) {
-      var slug = el.getAttribute("data-slug");
-      var num = el.querySelector(".like-n");
-      var btn = el.querySelector(".like-btn");
-      if (!slug || !num || !btn) return;
-      /* 计数读到了才写：没记录的作品显示 0，读不到就留空，不假装是 0 */
-      num.textContent = loaded ? fmt(counts[slug] || 0) : "";
-      var on = Boolean(liked[slug]);
-      btn.classList.toggle("is-on", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  }
-
-  function load() {
-    paint();
-    if (loaded) return;
-    fetch(apiBase() + "/api/likes", { cache: "no-store" })
-      .then(function (r) {
-        return r.ok ? r.json() : null;
-      })
-      .then(function (d) {
-        if (d && d.items) {
-          counts = d.items;
-          loaded = true;
-          paint();
-        }
-      })
-      .catch(function () {});
-  }
-
-  /* 筛选、动态上传都会重排卡片，重排后按缓存重画 */
-  document.addEventListener("ce:works-painted", paint);
-
-  document.addEventListener("click", function (e) {
-    var btn = e.target && e.target.closest ? e.target.closest(".like-btn") : null;
-    if (!btn) return;
-    e.preventDefault();
-    e.stopPropagation();
-    var host = btn.closest(".work-like");
-    var slug = host && host.getAttribute("data-slug");
-    if (!slug || liked[slug]) return;
-    btn.classList.add("is-busy");
-    fetch(apiBase() + "/api/likes", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ slug: slug })
-    })
-      .then(function (r) {
-        return r.ok ? r.json() : null;
-      })
-      .then(function (d) {
-        if (!d || typeof d.count !== "number") return;
-        counts[slug] = d.count;
-        liked[slug] = true;
-        try {
-          localStorage.setItem(KEY, JSON.stringify(liked));
-        } catch (e) {}
-        paint();
-      })
-      .catch(function () {})
-      .then(function () {
-        btn.classList.remove("is-busy");
-      });
-  });
-
-  window.CE = window.CE || {};
-  window.CE.likes = { load: load, paint: paint };
-})();
-

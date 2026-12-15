@@ -3242,41 +3242,6 @@ window.CE_CONTENT = {
 "en": "English presentation"
 }
 ,
-"k1617": {
-"zh": "0.9.8 到 0.10.2",
-"en": "0.9.8 to 0.10.2"
-}
-,
-"k1618": {
-"zh": "属性双语、动态版本戳与设计审计",
-"en": "Bilingual attributes, versioned images and a design audit"
-}
-,
-"k1619": {
-"zh": "图片替代文字与图标标签接入词表，中英读者都能读到自己语言的说明。",
-"en": "Image alt text and icon labels joined the word list, so readers get the wording in their own language."
-}
-,
-"k1620": {
-"zh": "缩略图和证据图的版本号跟着构建走；截图基线扩到十个页面。",
-"en": "Thumbnail and evidence image addresses follow the build number, and the screenshot baseline covers ten pages."
-}
-,
-"k1621": {
-"zh": "账单截图不再四个月叠在一起；卡片改暖白、主按钮换陶土，中文标题的字距和行高重新调过。",
-"en": "Ledger screenshots stopped stacking four months at once; cards turned warm white, primary buttons clay, and Chinese headlines got their own letter spacing and line height."
-}
-,
-"k1622": {
-"zh": "点赞这件作品",
-"en": "Like this work"
-}
-,
-"k1624": {
-"zh": "作品可以点赞了：每张作品卡下面有个按钮，计数存在站点后端。",
-"en": "Works can be liked now: each card carries a button, and the counts live in the site's own backend."
-}
-,
 "k1625": {
 "zh": "支持与鸣谢 · CultivatED",
 "en": "Support · CultivatED"
@@ -3390,5 +3355,20 @@ window.CE_CONTENT = {
 "k1647": {
 "zh": "新增支持与鸣谢页：学校全名与校徽，加手册背后的 FAO、YUNGA 与 Sida，页脚关于栏留了入口。",
 "en": "A support page went up: the school name and crest, plus FAO, YUNGA and Sida from the handbook, with an entry in the footer."
+}
+,
+"k1648": {
+"zh": "支持方与鸣谢页",
+"en": "A page for who backs the site"
+}
+,
+"k1649": {
+"zh": "让动效变老实",
+"en": "Motion that behaves"
+}
+,
+"k1650": {
+"zh": "九处修复：拖动顶栏胶囊松手不再瞬移，评论抽屉与登录弹窗有了退场，卡片悬停真的抬起来了，「减少动态效果」漏掉的两处补齐，证据页目录条滚动不再每帧重排。",
+"en": "Nine fixes: dragging the nav pill no longer teleports on release, the comment drawer and login dialog gained an exit, card hovers actually lift, two reduced-motion gaps are closed, and the evidence rail stops reflowing on every scroll frame."
 }
 };
