@@ -11,13 +11,9 @@
     if (backLink) backLink.setAttribute("aria-label", lang === "zh" ? "返回成果库" : "Back to Artifacts");
   } catch (e) {}
 
+  var bar = document.querySelector(".pv-bar");
   var main = document.getElementById("pv-main");
   var titleEl = document.getElementById("pv-title");
-  // 标题由脚本按当前作品写入：先摘掉 i18n 属性，免得 DOMContentLoaded 后语言脚本改回兜底文案
-  titleEl.removeAttribute("data-i18n");
-  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-title]"), function (el) {
-    el.removeAttribute("data-i18n-title");
-  });
   var countEl = document.getElementById("pv-count");  var zoomBtn = document.getElementById("pv-zoom");
   var fsBtn = document.getElementById("pv-fs");
   var dlEl = document.getElementById("pv-dl");
@@ -138,6 +134,40 @@
   }
   setupFullscreen();
 
+  /* 窄屏阅读时顶栏向下滚收起、向上滚回或回顶出现；焦点在顶栏内时不收起 */
+  var narrowBar = window.matchMedia("(max-width: 560px)");
+  var lastScrollY = window.scrollY || 0;
+  var barHidden = false;
+  var barTick = false;
+  function setBarHidden(hidden) {
+    if (!bar || barHidden === hidden) return;
+    barHidden = hidden;
+    bar.classList.toggle("is-hidden", hidden);
+  }
+  function updateBar() {
+    barTick = false;
+    if (!bar || !narrowBar.matches) { setBarHidden(false); return; }
+    var y = window.scrollY || 0;
+    if (y <= 8 || bar.contains(document.activeElement)) { setBarHidden(false); lastScrollY = y; return; }
+    if (Math.abs(y - lastScrollY) < 6) return;
+    setBarHidden(y > lastScrollY);
+    lastScrollY = y;
+  }
+  if (bar) {
+    window.addEventListener("scroll", function () {
+      if (barTick) return;
+      barTick = true;
+      (window.requestAnimationFrame || function (fn) { return window.setTimeout(fn, 16); })(updateBar);
+    }, { passive: true });
+    bar.addEventListener("focusin", function () { setBarHidden(false); });
+    function onBarViewportChange() {
+      if (!narrowBar.matches) setBarHidden(false);
+      lastScrollY = window.scrollY || 0;
+    }
+    if (narrowBar.addEventListener) narrowBar.addEventListener("change", onBarViewportChange);
+    else if (narrowBar.addListener) narrowBar.addListener(onBarViewportChange);
+  }
+
   /* 骑行记录模式：preview.html?bike=1&n=<index> */
   var bikeMode = new URLSearchParams(location.search).get("bike");
   if (bikeMode !== null) {
@@ -174,7 +204,8 @@
     var target = pages[start];
     markShared(target);
     if (target) {
-      var y = target.getBoundingClientRect().top + window.scrollY - 70;
+      var barH = bar ? bar.getBoundingClientRect().height : 56;
+      var y = target.getBoundingClientRect().top + window.scrollY - (barH + 14);
       window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
     }
     observePages(pages, pages.length, null, start + 1);
@@ -270,7 +301,6 @@
   var activeLocale = null;
   if (localeList.length) {
     var wantLang = (qs.get("lang") || "").toLowerCase();
-    if (!wantLang) wantLang = lang;
     for (var li = 0; li < localeList.length; li++) {
       if (localeList[li].code === wantLang) activeLocale = localeList[li];
     }
@@ -290,10 +320,7 @@
     locHost.setAttribute("aria-label", lang === "zh" ? "语言" : "Language");
     localeList.forEach(function (l) {
       var link = document.createElement("a");
-      var base = work.slug && window.CE && window.CE.catalogue
-        ? window.CE.catalogue.resolveUrl(work, idx)
-        : "preview?w=" + idx;
-      link.href = base + (base.indexOf("?") >= 0 ? "&" : "?") + "lang=" + encodeURIComponent(l.code);
+      link.href = "preview?w=" + idx + "&lang=" + encodeURIComponent(l.code);
       link.textContent = l.label ? (l.label[lang] || l.label.en || l.code) : l.code;
       if (activeLocale && l.code === activeLocale.code) link.setAttribute("aria-current", "true");
       locHost.appendChild(link);

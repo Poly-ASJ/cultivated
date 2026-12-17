@@ -730,8 +730,8 @@ window.CE_CONTENT = {
 "en": "Full story"
 },
 "k0444": {
-"zh": "两百七十多个版本，改了什么",
-"en": "What changed across two hundred and seventy versions"
+"zh": "一版一版，改了什么",
+"en": "What changed, version by version"
 },
 "k0445": {
 "zh": "版本按阶段分组，每段写这些版本给读者带来了什么变化：多了什么、删了什么、哪里更清楚了。早期版本没有逐条记录，只有阶段小结。",
@@ -1594,8 +1594,8 @@ window.CE_CONTENT = {
 "en": "Who keeps this site"
 },
 "k1000": {
-"zh": "一个人从头维护到尾，版本号从 v1 走到 v118。",
-"en": "One person has kept this site going the whole way, from v1 to v118."
+"zh": "一个人从第一版起一直维护至今。",
+"en": "One person has kept this site going since the first version."
 },
 "k1001": {
 "zh": "主任务组里，他管汇报、素材、账本和证据，也管这个站的制作和托管。站是他一版一版改出来的：把逐笔账目做成能核对的证据库，把三份气候叙事写成能读的完整故事，还加上作品库、阶段筛选、评论、issue、站长后台，和故事页那条作品时间线。域名、部署和后台也归他。",
@@ -2058,36 +2058,36 @@ window.CE_CONTENT = {
 "en": "The first sheet fell apart at a touch because the pulp was too thin. Adding more pulp made it hold together. A spoon stirred the pulp worse than hands did. Steps 05 and 06 (forming and drying) are diagrams in the deck; there are no photos of them from the site."
 },
 "k1174": {
-"zh": "下面的七张照片来自 M9 的幻灯片，从收集废纸到打浆。",
-"en": "The seven photos below come from the M9 deck, from collected waste paper to pulp."
+"zh": "下面的图来自 M9 的幻灯片，有几张只是示意。拍到实照会一张张换掉，换一张就删一条说明。",
+"en": "The images below come from the M9 deck, and a few are only diagrams. Real photos will replace them one by one, and each swap takes its note with it."
 },
 "k1175": {
-"zh": "收集来的废纸",
-"en": "Waste paper collected for recycling"
+"zh": "幻灯片配图 01",
+"en": "Deck image 01"
 },
 "k1176": {
-"zh": "撕成小碎片",
-"en": "Torn into small pieces"
+"zh": "幻灯片配图 02",
+"en": "Deck image 02"
 },
 "k1177": {
-"zh": "纸和水打成纸浆",
-"en": "Paper and water blended into pulp"
+"zh": "幻灯片配图 03",
+"en": "Deck image 03"
 },
 "k1178": {
-"zh": "给纸浆加水用的清水",
-"en": "A bottle of water for the pulp"
+"zh": "幻灯片配图 04",
+"en": "Deck image 04"
 },
 "k1179": {
-"zh": "泡在水里的纸片",
-"en": "Paper pieces soaking in water"
+"zh": "幻灯片配图 05",
+"en": "Deck image 05"
 },
 "k1180": {
-"zh": "还有一叠印刷纸",
-"en": "More printed sheets to recycle"
+"zh": "幻灯片配图 06",
+"en": "Deck image 06"
 },
 "k1181": {
-"zh": "用来打浆的搅拌杯",
-"en": "The blender used to mix the pulp"
+"zh": "幻灯片配图 07",
+"en": "Deck image 07"
 },
 "k1182": {
 "zh": "下载完整幻灯片（EN）",
@@ -3362,23 +3362,63 @@ window.CE_CONTENT = {
 "en": "A page for who backs the site"
 }
 ,
+"k1650": {
+"zh": "第 {n} 次骑行订单截图",
+"en": "Bike ride #{n} order screenshot"
+}
+,
 "k1651": {
-"zh": "查看任务",
-"en": "Read the mission"
+"zh": "{m}日均步数截图",
+"en": "{m} daily average steps screenshot"
 }
 ,
 "k1652": {
-"zh": "预览幻灯片",
-"en": "Preview deck"
+"zh": "{m}步数达成日历截图",
+"en": "{m} step goal calendar screenshot"
 }
 ,
 "k1653": {
-"zh": "任务卡更完整，幻灯片直接看",
-"en": "Mission cards fill out, decks preview in place"
+"zh": "账单原始记录缩略图",
+"en": "Bills raw record thumbnail"
 }
 ,
 "k1654": {
-"zh": "Our Climate 阶段页的四张任务卡加了封面角标、底部操作区和预览按钮，主任务卡换成主任务汇报封面。主任务和 M9 都能直接点开中英幻灯片预览，下载入口保留；任务详情页也加了同样的汇报卡片，M9 的七张过程照换成具体图注并在手机两列排开。预览页顶栏不再压住幻灯片，标题也不再停在 Loading。",
-"en": "The four mission cards on the Our Climate stage page gained cover tags, a footer row and preview buttons, and the main mission card now uses the main deck cover. Both the main mission and M9 open their English and Chinese decks in place while keeping the download link. Mission detail pages gained the same deck cards, the seven M9 process photos now carry step captions and sit two across on a phone. The preview page header no longer covers the slides on a phone, and the title no longer stays on Loading."
+"zh": "骑行订单原始记录缩略图",
+"en": "Bike order pages thumbnail"
+}
+,
+"k1655": {
+"zh": "打卡与步数原始记录缩略图",
+"en": "Check-ins and steps thumbnail"
+}
+,
+"k1656": {
+"zh": "{title}材料缩略图",
+"en": "{title} evidence thumbnail"
+}
+,
+"k1649": {
+"zh": "跳到正文",
+"en": "Skip to content"
+}
+,
+"k1657": {
+"zh": "读得顺、查得到、开得快",
+"en": "A pass over reading, proof and speed"
+}
+,
+"k1658": {
+"zh": "首页四个统计数字现在都能点进对应的证据；写死的旧版本数换成了不过期的说法；每个公开页面都有主内容地标和跳到正文的链接。",
+"en": "The four front-page numbers now open the evidence behind each one; fixed old version counts became wording that stays true; every public page has a main landmark and a skip link."
+}
+,
+"k1659": {
+"zh": "证据图补上了中英双语的文字说明；手机上看预览时，向下滚动顶栏会收起，向上滚或回到顶部再出现。",
+"en": "Evidence images carry bilingual text descriptions; on a phone, the preview top bar slides away while scrolling down and comes back on scrolling up or at the top."
+}
+,
+"k1660": {
+"zh": "五个自托管字体按实际用字重新生成子集，补齐了之前缺的字，合计从大约 568 KB 降到 372 KB；以后缺字会被字形覆盖检查拦下。",
+"en": "The five self-hosted fonts were rebuilt as subsets from the characters pages actually use, covering the characters that were missing and dropping from about 568 KB to 372 KB in total; future gaps now fail the glyph coverage check."
 }
 };

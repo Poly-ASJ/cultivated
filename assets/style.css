@@ -206,6 +206,47 @@ a:focus-visible, button:focus-visible {
   outline-offset: 2px;
 }
 
+/* 跳到正文：平时视觉隐藏，获得焦点时在左上角可见（深色预览页用浅底高对比） */
+.skip-link {
+  position: fixed;
+  top: var(--sp-3);
+  left: var(--sp-3);
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--sp-44);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  box-shadow: 0 var(--sp-1) var(--sp-4) color-mix(in srgb, var(--ink) 22%, transparent);
+  transform: translateY(-200%);
+  opacity: 0;
+  pointer-events: none;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  outline: var(--sp-0-5) solid var(--accent);
+  outline-offset: var(--sp-0-5);
+}
+.pv-body .skip-link {
+  background: var(--surface-2);
+  color: var(--ink);
+  box-shadow: 0 var(--sp-1) var(--sp-4) color-mix(in srgb, var(--media-void) 45%, transparent);
+}
+.pv-body .skip-link:focus,
+.pv-body .skip-link:focus-visible {
+  outline: var(--sp-0-5) solid var(--surface-2);
+  outline-offset: var(--sp-0-5);
+}
+main[tabindex="-1"]:focus { outline: none; }
+
 .wrap {
   width: 100%;
   max-width: var(--max);
@@ -605,6 +646,12 @@ a:focus-visible, button:focus-visible {
   line-height: var(--lh-body);
   color: var(--muted);
 }
+a.stat { transition: background-color var(--m-surface) var(--m-ease-settle); }
+@media (hover: hover) and (pointer: fine) {
+  a.stat:hover b { color: var(--accent); }
+  a.stat:hover span { color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { a.stat { transition: none; } }
 
 /* ---------------- marquee → quiet strip ---------------- */
 .marquee {

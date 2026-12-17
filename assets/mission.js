@@ -317,71 +317,6 @@
     });
   }
 
-  function decksFor(m) {
-    var slugs = (m && m.decks) || [];
-    var works = (window.CE_DATA && window.CE_DATA.works) || [];
-    var out = [];
-    slugs.forEach(function (slug) {
-      for (var i = 0; i < works.length; i++) {
-        if (works[i] && works[i].slug === slug) { out.push(works[i]); return; }
-      }
-    });
-    return out;
-  }
-
-  function deckPreviewHref(work, code) {
-    var href = "preview?k=" + encodeURIComponent(work.slug || "");
-    if (code) href += "&lang=" + encodeURIComponent(code);
-    return href;
-  }
-
-  function deckLocaleRow(work, loc, l) {
-    var row = el("div", "mx-deck-row");
-    var langBox = el("span", "mx-deck-lang");
-    if (loc.label) langBox.appendChild(el("b", null, pick(loc.label, l)));
-    if (loc.slides) langBox.appendChild(el("span", null, loc.slides + "p"));
-    row.appendChild(langBox);
-    var acts = el("span", "mx-deck-acts");
-    var pv = el("a", "mx-deck-preview", pick("k1652", l) + " →");
-    pv.href = deckPreviewHref(work, loc.code);
-    acts.appendChild(pv);
-    (loc.downloads || work.downloads || []).forEach(function (d) {
-      var a = el("a", "mx-deck-dl", pick(d.label, l));
-      a.href = d.href;
-      a.setAttribute("download", "");
-      acts.appendChild(a);
-    });
-    row.appendChild(acts);
-    return row;
-  }
-
-  function deckBlock(work, l) {
-    var box = el("div", "mx-deck");
-    var locales = (work.locales || []).filter(function (x) { return x && x.preview; });
-    var first = locales[0] || null;
-    var cover = el("a", "mx-deck-cover");
-    cover.href = deckPreviewHref(work, first ? first.code : "");
-    cover.setAttribute("aria-label", pick("k1652", l) + " · " + pick(work.title, l));
-    var img = el("img");
-    img.src = (first && first.cover) || work.cover || "";
-    img.alt = "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    cover.appendChild(img);
-    box.appendChild(cover);
-
-    var body = el("div", "mx-deck-body");
-    body.appendChild(el("h3", null, pick(work.title, l)));
-    if (work.desc) body.appendChild(el("p", null, pick(work.desc, l)));
-    var list = el("div", "mx-deck-list");
-    (locales.length ? locales : [{ code: "", downloads: work.downloads || [] }]).forEach(function (loc) {
-      list.appendChild(deckLocaleRow(work, loc, l));
-    });
-    body.appendChild(list);
-    box.appendChild(body);
-    return box;
-  }
-
   function render() {
     var l = lang();
     var data = CE.missionDetail;
@@ -500,43 +435,30 @@
       }
     }
 
-    var decksHost = document.querySelector("#m-decks");
-    var decks = decksFor(m);
-    if (decksHost) {
-      decksHost.innerHTML = "";
-      decks.forEach(function (w) { decksHost.appendChild(deckBlock(w, l)); });
-    }
-
     // 成果
     var outWrap = document.querySelector("#m-outputs-wrap");
     var grid = document.querySelector("#m-outputs");
     if (outWrap && grid) {
       grid.innerHTML = "";
       var outs = (m.detail && !m.outputsAfterDetail) ? [] : (m.outputs || []);
-      var oldNote = outWrap.querySelector(".mx-outnote");
-      if (oldNote) oldNote.remove();
-      if (decks.length || outs.length) {
+      if (outs.length) {
         outWrap.hidden = false;
         if (m.outputNote) {
-          outWrap.insertBefore(el("p", "mx-outnote", pick(m.outputNote, l)), grid);
+          var note = el("p", "mx-outnote", pick(m.outputNote, l));
+          outWrap.insertBefore(note, grid);
         }
-        if (outs.length) {
-          grid.style.display = "";
-          outs.forEach(function (o) {
-            var fig = el("figure", "mx-fig");
-            var img = el("img");
-            img.src = o.img;
-            img.alt = pick(o.caption, l);
-            img.loading = "lazy";
-            img.decoding = "async";
-            fig.appendChild(img);
-            var cap = el("figcaption", null, pick(o.caption, l));
-            fig.appendChild(cap);
-            grid.appendChild(fig);
-          });
-        } else {
-          grid.style.display = "none";
-        }
+        outs.forEach(function (o) {
+          var fig = el("figure", "mx-fig");
+          var img = el("img");
+          img.src = o.img;
+          img.alt = pick(o.caption, l);
+          img.loading = "lazy";
+          img.decoding = "async";
+          fig.appendChild(img);
+          var cap = el("figcaption", null, pick(o.caption, l));
+          fig.appendChild(cap);
+          grid.appendChild(fig);
+        });
       } else {
         outWrap.hidden = false;
         grid.innerHTML = "";
