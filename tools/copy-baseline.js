@@ -3361,4 +3361,64 @@ window.CE_CONTENT = {
 "zh": "支持方与鸣谢页",
 "en": "A page for who backs the site"
 }
+,
+"k1650": {
+"zh": "第 {n} 次骑行订单截图",
+"en": "Bike ride #{n} order screenshot"
+}
+,
+"k1651": {
+"zh": "{m}日均步数截图",
+"en": "{m} daily average steps screenshot"
+}
+,
+"k1652": {
+"zh": "{m}步数达成日历截图",
+"en": "{m} step goal calendar screenshot"
+}
+,
+"k1653": {
+"zh": "账单原始记录缩略图",
+"en": "Bills raw record thumbnail"
+}
+,
+"k1654": {
+"zh": "骑行订单原始记录缩略图",
+"en": "Bike order pages thumbnail"
+}
+,
+"k1655": {
+"zh": "打卡与步数原始记录缩略图",
+"en": "Check-ins and steps thumbnail"
+}
+,
+"k1656": {
+"zh": "{title}材料缩略图",
+"en": "{title} evidence thumbnail"
+}
+,
+"k1649": {
+"zh": "跳到正文",
+"en": "Skip to content"
+}
+,
+"k1657": {
+"zh": "读得顺、查得到、开得快",
+"en": "A pass over reading, proof and speed"
+}
+,
+"k1658": {
+"zh": "首页四个统计数字现在都能点进对应的证据；写死的旧版本数换成了不过期的说法；每个公开页面都有主内容地标和跳到正文的链接。",
+"en": "The four front-page numbers now open the evidence behind each one; fixed old version counts became wording that stays true; every public page has a main landmark and a skip link."
+}
+,
+"k1659": {
+"zh": "证据图补上了中英双语的文字说明；手机上看预览时，向下滚动顶栏会收起，向上滚或回到顶部再出现。",
+"en": "Evidence images carry bilingual text descriptions; on a phone, the preview top bar slides away while scrolling down and comes back on scrolling up or at the top."
+}
+,
+"k1660": {
+"zh": "五个自托管字体按实际用字重新生成子集，补齐了之前缺的字，合计从大约 568 KB 降到 372 KB；以后缺字会被字形覆盖检查拦下。",
+"en": "The five self-hosted fonts were rebuilt as subsets from the characters pages actually use, covering the characters that were missing and dropping from about 568 KB to 372 KB in total; future gaps now fail the glyph coverage check."
+}
 };
