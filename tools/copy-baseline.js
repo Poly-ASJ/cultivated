@@ -730,8 +730,8 @@ window.CE_CONTENT = {
 "en": "Full story"
 },
 "k0444": {
-"zh": "两百七十多个版本，改了什么",
-"en": "What changed across two hundred and seventy versions"
+"zh": "一版一版，改了什么",
+"en": "What changed, version by version"
 },
 "k0445": {
 "zh": "版本按阶段分组，每段写这些版本给读者带来了什么变化：多了什么、删了什么、哪里更清楚了。早期版本没有逐条记录，只有阶段小结。",
@@ -1594,8 +1594,8 @@ window.CE_CONTENT = {
 "en": "Who keeps this site"
 },
 "k1000": {
-"zh": "一个人从头维护到尾，版本号从 v1 走到 v118。",
-"en": "One person has kept this site going the whole way, from v1 to v118."
+"zh": "一个人从第一版起一直维护至今。",
+"en": "One person has kept this site going since the first version."
 },
 "k1001": {
 "zh": "主任务组里，他管汇报、素材、账本和证据，也管这个站的制作和托管。站是他一版一版改出来的：把逐笔账目做成能核对的证据库，把三份气候叙事写成能读的完整故事，还加上作品库、阶段筛选、评论、issue、站长后台，和故事页那条作品时间线。域名、部署和后台也归他。",
@@ -3240,5 +3240,125 @@ window.CE_CONTENT = {
 "k1616": {
 "zh": "英文汇报",
 "en": "English presentation"
+}
+,
+"k1625": {
+"zh": "支持与鸣谢 · CultivatED",
+"en": "Support · CultivatED"
+}
+,
+"k1626": {
+"zh": "谁在支持这个站",
+"en": "Who backs this site"
+}
+,
+"k1627": {
+"zh": "这页列两件事：组员所在的学校，和任务所依据那本手册背后的机构。",
+"en": "One school and three organisations, named for what this project takes from them: the campus that holds the team and the handbook that sets the tasks."
+}
+,
+"k1628": {
+"zh": "学校",
+"en": "The school"
+}
+,
+"k1629": {
+"zh": "四项 Climate 任务和 Our World 主任务由琶洲校区八名学生完成，指导老师 George。校区在广州。",
+"en": "Eight students at the Pazhou campus did the four Climate tasks and the Our World entry, with George as mentor. The campus is in Guangzhou."
+}
+,
+"k1630": {
+"zh": "八个人的分工列在「关于我们」那一页。",
+"en": "The part each person took is listed on the About us page."
+}
+,
+"k1631": {
+"zh": "看谁做了什么 →",
+"en": "See who did what →"
+}
+,
+"k1632": {
+"zh": "任务依据的那本手册",
+"en": "The handbook behind the tasks"
+}
+,
+"k1633": {
+"zh": "站上每个阶段都能追到同一本徽章手册《Food Security and Climate Change》，2009 年 10 月印刷。它要求每个板块先做一个必做活动，再自选三个，四项 Climate 任务就是这么挑出来的。",
+"en": "Every stage here traces back to one badge handbook: Food Security and Climate Change, printed in October 2009. It sets one must-do activity per section plus three chosen ones, and the four Climate tasks were picked that way."
+}
+,
+"k1634": {
+"zh": "联合国粮农组织，徽章项目挂在它的青年工作上，这本手册出自这条线。",
+"en": "The UN agency that runs the badge programme. The handbook comes out of its youth work."
+}
+,
+"k1635": {
+"zh": "联合国机构 · 出版方",
+"en": "UN agency · publisher"
+}
+,
+"k1636": {
+"zh": "由粮农组织牵头的青年网络，把联合国议题做成学校能做的徽章活动。",
+"en": "A youth network led by FAO. It turns UN topics into badge activities a school can run."
+}
+,
+"k1637": {
+"zh": "联合国青年网络 · 出版方",
+"en": "UN youth network · publisher"
+}
+,
+"k1638": {
+"zh": "2009 年那本手册的印刷由它出资；手册允许学校为教学用途自由复制。",
+"en": "It paid for the printing of the 2009 handbook, which schools may copy freely for teaching."
+}
+,
+"k1639": {
+"zh": "出资方",
+"en": "Funder"
+}
+,
+"k1640": {
+"zh": "这里只列项目直接依靠的三家；手册自己的署名页更长。",
+"en": "The list names the three bodies this project leans on directly. The credits page printed in the handbook is longer."
+}
+,
+"k1641": {
+"zh": "关系到这里为止",
+"en": "Where the relation stops"
+}
+,
+"k1642": {
+"zh": "这三家参与做成了手册：FAO 与 YUNGA 是出版方，Sida 出印费。它们没有审过这个站，没有背书，也没有出钱；站上的数字全部来自组员自己的记录。",
+"en": "These three are part of how the handbook was made: FAO and YUNGA as publishers, Sida as the funder. None of them has reviewed, endorsed or funded this site, and every number on it comes from records kept by the team."
+}
+,
+"k1643": {
+"zh": "鸣谢：George 提供手册日期，八名组员留下原始记录。",
+"en": "Thanks to George for the handbook dates, and to the eight students who kept the records."
+}
+,
+"k1644": {
+"zh": "这页写错或漏了什么？直接反馈，消息会到组员手里。",
+"en": "Something wrong or missing on this page? Send feedback and it reaches the team directly."
+}
+,
+"k1645": {
+"zh": "校徽：月桂环绕着一本打开的书、一束火苗和水纹。",
+"en": "The school crest: a laurel wreath around an open book, a flame and water."
+}
+,
+"k1646": {
+"zh": "支持与鸣谢",
+"en": "Support"
+}
+,
+"k1647": {
+"zh": "新增支持与鸣谢页：学校全名与校徽，加手册背后的 FAO、YUNGA 与 Sida，页脚关于栏留了入口。",
+"en": "A support page went up: the school name and crest, plus FAO, YUNGA and Sida from the handbook, with an entry in the footer."
+}
+,
+"k1648": {
+"zh": "支持方与鸣谢页",
+"en": "A page for who backs the site"
 }
 };

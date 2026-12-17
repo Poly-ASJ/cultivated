@@ -66,6 +66,7 @@
       var v = get(el.getAttribute("data-i18n-tip"));
       if (v) el.setAttribute("aria-label", v);
     });
+    document.documentElement.setAttribute("data-i18n-ready", "");
   }
 
   if (document.readyState === "loading") {
