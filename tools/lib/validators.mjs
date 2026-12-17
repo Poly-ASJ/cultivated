@@ -9,6 +9,7 @@ import { renderTokenTables, replaceBlock } from "./design-doc.mjs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pages, versionOf } from "./site-model.mjs";
+import { checkFontsStatic } from "../check-fonts.mjs";
 
 /**
  * 站的六类「不对劲」，每条校验器只回答一句话：
@@ -388,6 +389,15 @@ const validators = [
     if (!bad.length) return null;
     return "子目录页面缺 <base>（顶栏裸链接会全部失效）：\n    " + bad.join("\n    ") +
       "\n    修法：<head> 里加 <base href=\"../\">，层级多深就几个 ../；\n    或把该页站内链接全改写成带正确相对前缀的形式。";
+  },
+
+  // 字体字形覆盖：站点文字与词表必须在自托管 woff2 的 cmap 里，缺字立刻拦下（纯 Node 解析 WOFF2）
+  function fontsCoverSite(dir) {
+    const fontsDir = path.join(dir, "assets", "fonts");
+    if (!fs.existsSync(fontsDir)) return null;
+    const res = checkFontsStatic({ siteDir: dir, fontsDir });
+    if (res.ok) return null;
+    return res.issues.join("；");
   }
 ];
 

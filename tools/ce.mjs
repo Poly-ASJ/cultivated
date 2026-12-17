@@ -191,6 +191,18 @@ function check(dir, opts = {}) {
     for (const p of problems) console.error("  - " + p);
     process.exit(1);
   }
+  // 浏览器按 computed font-family 复核字形覆盖（缺字非零失败；无 Playwright 环境自动退回上方纯 Node cmap 校验）
+  const fontCheck = spawnSync(
+    process.execPath,
+    [path.join(HERE, "check-fonts.mjs"), "--site", dir],
+    { cwd: PROJECT, encoding: "utf8", timeout: 120000 }
+  );
+  if (fontCheck.status !== 0) {
+    console.error((fontCheck.stderr || fontCheck.stdout || "✗ 字体检查失败").trim());
+    process.exit(1);
+  }
+  const fontLine = String(fontCheck.stdout || "").trim();
+  if (fontLine) console.log(fontLine);
   // 页面行内兜底跟词表漂移了：给一行提示 + 修法，不拦发布
   try {
     const sf = spawnSync(process.execPath, ["tools/sync-fallback.mjs", "--check"], { cwd: PROJECT, encoding: "utf8", timeout: 30000 });

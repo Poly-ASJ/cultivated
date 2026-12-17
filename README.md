@@ -167,10 +167,12 @@ node tools/ce.mjs deploy "这次改了什么"
 
 ```bash
 python3 -m http.server 8917        # 在仓库根，打开 http://127.0.0.1:8917/site/
-node tools/ce.mjs check            # 自检：版本、链接、JS 语法、CSS 配平、文案残留
+node tools/ce.mjs check            # 自检：版本、链接、JS 语法、CSS 配平、文案残留、字体字形覆盖
 node tools/ce.mjs pending          # 会动哪些文件（忽略发布时补的版本号后缀）
 node tools/ce.mjs status           # 版本、锁、并行会话、发布副本状态
 node tools/ce.mjs probe paper-trail/index.html   # 某页真实渲染：标题、tab、高亮块、眉标
+node tools/check-fonts.mjs         # 检查中英文公开页与词表字形是否 100% 被 woff2 覆盖
+node tools/subset-fonts.mjs        # 从完整 TTF（默认 /root/workspace/claude-font/open，或 --src）重建 5 个 woff2 子集
 ```
 
 端口别挑 8765 和 8899，这两个被占过，服务起不来只报一行 `OSError`。关服务别写 `pkill -f "http.server 8765"`，它会匹配到执行它的那条命令、静默不执行；写成 `pkill -f "[h]ttp.server 8917"`，或者按 PID 关。
