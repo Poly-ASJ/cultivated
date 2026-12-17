@@ -142,6 +142,9 @@ test("isCopyLiteral：文案留、路径/标识符/纯符号去", () => {
   assert.equal(isCopyLiteral("Posted — thank you."), true);
   assert.equal(isCopyLiteral("正在发送…"), true);
   assert.equal(isCopyLiteral("story-our-climate.html"), false);
+  assert.equal(isCopyLiteral("paper-trail#g2"), false);
+  assert.equal(isCopyLiteral("stages/our-climate/full-story#deliver"), false);
+  assert.equal(isCopyLiteral("artifacts?phase=world"), false);
   assert.equal(isCopyLiteral("assets/content.js"), false);
   assert.equal(isCopyLiteral("admin.view"), false);
   assert.equal(isCopyLiteral("—"), false);
