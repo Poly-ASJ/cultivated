@@ -6,6 +6,17 @@ v162 及更早只记在那页上，这里从 v163 起记。
 部署时强制：`tools/ce.mjs deploy` 会检查这里有没有目标版本号的条目，没有就拒绝发布
 （站点页面和资源完全没变时豁免）。条目格式：两井号 + 版本号 + 破折号 + 日期，下面跟几条要点。
 
+## 0.10.3 — 2026-12-17
+
+网站优化：证据可点、无障碍、双语 alt、预览顶栏与字体子集化（构建 287）
+
+- 首页四个统计数字（57 次骑行、6,504 步/天、−69%、12.18）变为数据驱动的链接，分别落到 Paper Trail 的 g2、新增的 steps、g1 与 Our Climate 完整故事的 deliver；修补 tools/lib/copy-rules.mjs 对带锚点站内路径的误判并补单测。
+- 关于我们与更新日志标题去掉写死的版本数；17 个公开页补唯一 main 地标与跳到正文链接（tools/sync-shell.mjs、site/_partials/nav.html、style.css、shared.js 与页面 HTML）。
+- Paper Trail 与 Raw records 的 60 张骑行图、4 张步数图、3 张材料缩略图补中英双语 alt（k1650–k1656），语言切换即更新。
+- 手机预览页窄屏顶栏改自适应高度，向下滚动收起、向上滚回或回顶显示，焦点在栏内不收起；骑行定位偏移取实际顶栏高度（site/assets/preview.css、preview.js）。
+- 5 个 woff2 按字体族重建子集（568.3 KB → 372.1 KB），补齐缺字；新增 tools/check-fonts.mjs、tools/subset-fonts.mjs、tools/lib/font-collect.mjs、woff2-cmap.mjs 并接入 ce check；更新日志页补 0.10.3 摘要（k1657–k1660）。
+- 校验：node tools/ce.mjs check（19 个测试文件 + 字形覆盖 23 条路由）、check-design、check-copy、121 个单测全过（更新日志摘要新增 k1657–k1660 后重新生成字体子集）；Playwright 390×844 复核 17 个公开页、双语 alt、首页链接落点与预览顶栏。
+
 ## 0.10.2 — 2026-12-14
 
 支持与鸣谢页：学校与手册背后的三家机构（构建 284）
