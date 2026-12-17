@@ -167,7 +167,7 @@
         return (
           '<a class="ev-card reveal" href="preview?ev=' + i + '">' +
           '<span class="ev-id">' + esc(f.id) + "</span>" +
-          '<div class="ev-thumb"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async"></div>' +
+          '<div class="ev-thumb"><img src="' + esc(thumb) + '" alt="' + esc(t("k1656").replace("{title}", t(f.title))) + '" loading="lazy" decoding="async"></div>' +
           '<div class="ev-body"><b>' + esc(t(f.title)) + "</b>" +
           '<span class="ev-span">' + esc(t(f.span)) + "</span>" +
           '<p>' + esc(t(f.note)) + "</p></div></a>"
@@ -186,7 +186,7 @@
       var n = pad2(i);
       html +=
         '<a class="bike-cell reveal" href="preview?bike=1&n=' + (i - 1) + '" title="' + esc("#" + i) + '">' +
-        '<img src="' + esc(B.thumb) + "/t" + n + '.jpg' + ASSET_V + '" alt="" loading="lazy" decoding="async">' +
+        '<img src="' + esc(B.thumb) + "/t" + n + '.jpg' + ASSET_V + '" alt="' + esc(t("k1650").replace("{n}", i)) + '" loading="lazy" decoding="async">' +
         '<span class="bike-no">' + i + "</span></a>";
     }
     el.innerHTML = html;
@@ -272,8 +272,8 @@
           '<span class="steps-total">' + (lang === "zh" ? "共走 " : "total ") + esc(m.total) + (lang === "zh" ? " 步" : " steps") + "</span>" +
           '<span class="steps-met">' + esc(t(m.met)) + "</span>" +
           '<div class="steps-shots">' +
-          '<a href="' + esc(m.img) + '" target="_blank" rel="noopener"><img src="' + esc(m.img) + '" alt="" loading="lazy" decoding="async" data-label="' + esc(lang === "zh" ? "日均" : "daily average") + '"></a>' +
-          '<a href="' + esc(m.cal) + '" target="_blank" rel="noopener"><img src="' + esc(m.cal) + '" alt="" loading="lazy" decoding="async" data-label="' + esc(lang === "zh" ? "达成日历" : "goal calendar") + '"></a>' +
+          '<a href="' + esc(m.img) + '" target="_blank" rel="noopener"><img src="' + esc(m.img) + '" alt="' + esc(t("k1651").replace("{m}", t(m.label))) + '" loading="lazy" decoding="async" data-label="' + esc(lang === "zh" ? "日均" : "daily average") + '"></a>' +
+          '<a href="' + esc(m.cal) + '" target="_blank" rel="noopener"><img src="' + esc(m.cal) + '" alt="' + esc(t("k1652").replace("{m}", t(m.label))) + '" loading="lazy" decoding="async" data-label="' + esc(lang === "zh" ? "达成日历" : "goal calendar") + '"></a>' +
           "</div></div>"
         );
       })
