@@ -150,9 +150,12 @@
     if (!el || !D.stats) return;
     el.innerHTML = D.stats
       .map(function (s) {
-        return (
-          '<div class="stat"><b' + (s.tone ? ' class="' + esc(s.tone) + '"' : "") + (s.static ? ' data-static="true"' : "") + ">" + esc(s.value) + "</b><span>" + esc(t(s.label)) + "</span></div>"
-        );
+        var body =
+          "<b" + (s.tone ? ' class="' + esc(s.tone) + '"' : "") + (s.static ? ' data-static="true"' : "") + ">" + esc(s.value) + "</b>" +
+          "<span>" + esc(t(s.label)) + "</span>";
+        return s.href
+          ? '<a class="stat" href="' + esc(s.href) + '">' + body + "</a>"
+          : '<div class="stat">' + body + "</div>";
       })
       .join("");
   }

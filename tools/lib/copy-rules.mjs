@@ -172,7 +172,7 @@ export function stripComments(src) {
 const FILE_EXT = /\.(?:html?|m?js|cjs|css|json|txt|md|pdf|pptx?|xlsx?|csv|png|jpe?g|gif|svg|webp|mp4|mov|webm|woff2?|ttf|otf|ico)$/i;
 const URL_PATH = /^(?:[a-z][a-z0-9+.-]*:|\/|\.{1,2}\/|#)/i;
 // 站内链接现在写不带后缀的干净地址（artifacts/our-climate），也算路径，不是给人读的文案。
-const REL_PATH = /^[a-z0-9][\w.-]*(?:\/[a-z0-9][\w.-]*)*\/?$/i;
+const REL_PATH = /^[a-z0-9][\w.-]*(?:\/[a-z0-9][\w.-]*)*\/?(?:[?#][^\s]*)?$/i;
 
 /**
  * 这个字符串字面量算不算「文案」。

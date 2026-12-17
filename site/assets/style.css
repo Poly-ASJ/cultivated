@@ -605,6 +605,12 @@ a:focus-visible, button:focus-visible {
   line-height: var(--lh-body);
   color: var(--muted);
 }
+a.stat { transition: background-color var(--m-surface) var(--m-ease-settle); }
+@media (hover: hover) and (pointer: fine) {
+  a.stat:hover b { color: var(--accent); }
+  a.stat:hover span { color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { a.stat { transition: none; } }
 
 /* ---------------- marquee → quiet strip ---------------- */
 .marquee {
