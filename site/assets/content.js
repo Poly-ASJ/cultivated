@@ -730,8 +730,8 @@ window.CE_CONTENT = {
 "en": "Full story"
 },
 "k0444": {
-"zh": "两百七十多个版本，改了什么",
-"en": "What changed across two hundred and seventy versions"
+"zh": "一版一版，改了什么",
+"en": "What changed, version by version"
 },
 "k0445": {
 "zh": "版本按阶段分组，每段写这些版本给读者带来了什么变化：多了什么、删了什么、哪里更清楚了。早期版本没有逐条记录，只有阶段小结。",
@@ -1594,8 +1594,8 @@ window.CE_CONTENT = {
 "en": "Who keeps this site"
 },
 "k1000": {
-"zh": "一个人从头维护到尾，版本号从 v1 走到 v118。",
-"en": "One person has kept this site going the whole way, from v1 to v118."
+"zh": "一个人从第一版起一直维护至今。",
+"en": "One person has kept this site going since the first version."
 },
 "k1001": {
 "zh": "主任务组里，他管汇报、素材、账本和证据，也管这个站的制作和托管。站是他一版一版改出来的：把逐笔账目做成能核对的证据库，把三份气候叙事写成能读的完整故事，还加上作品库、阶段筛选、评论、issue、站长后台，和故事页那条作品时间线。域名、部署和后台也归他。",
