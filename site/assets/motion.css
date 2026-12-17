@@ -478,7 +478,7 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
 .submit-menu[popover] { --m-nudge: 4px; }
 /* 全覆盖 v0.5（仅 token 模式）：所有可交互元素统一反馈时长与曲线。
    卡片、弹层、图片另有专属规则，这里用 :not 排除，避免互相覆盖。 */
-:is(a, button, summary, input, select, textarea, [role="button"], [role="tab"], .chip):not(.card):not(.ev-card) {
+:is(a, button, summary, input, select, textarea, [role="button"], [role="tab"], .chip):not(.card):not(.ev-card):not(.skip-link) {
   transition-property: color, background-color, border-color, opacity, transform;
   transition-duration: var(--m-feedback);
   transition-timing-function: var(--m-ease-standard), var(--m-ease-standard),
@@ -488,7 +488,7 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
 :is(button, .chip, [role="tab"]):not(:disabled):active {
   transform: scale(.97);
 }
-a:not(.card):not(.ev-card):active {
+a:not(.card):not(.ev-card):not(.skip-link):active {
   opacity: .82;
 }
 .chip[aria-pressed="true"] {

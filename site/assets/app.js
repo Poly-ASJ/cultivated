@@ -918,6 +918,25 @@
     });
   }
 
+  /* ---------------- skip link: <base> 与焦点兜底 ---------------- */
+  function setupSkipLink() {
+    var skip = document.querySelector(".skip-link");
+    if (!skip) return;
+    var href = skip.getAttribute("href") || "";
+    var hashAt = href.indexOf("#");
+    if (hashAt < 0) return;
+    var frag = href.slice(hashAt);
+    if (document.querySelector("base[href]")) {
+      skip.setAttribute("href", window.location.pathname + window.location.search + frag);
+    }
+    skip.addEventListener("click", function () {
+      var target = document.getElementById(frag.slice(1));
+      if (target && target.focus) {
+        setTimeout(function () { target.focus({ preventScroll: true }); }, 0);
+      }
+    });
+  }
+
   /* ---------------- header: tabs + submit menu ---------------- */
   function setupHeader() {
     var tabsWrap = document.querySelector("[data-nav-tabs]")
@@ -1343,6 +1362,7 @@
     }
     applyStatic();
     setupHeader();
+    setupSkipLink();
     renderAll();
     setupBadgePhases();
     document.addEventListener("click", function (e) {

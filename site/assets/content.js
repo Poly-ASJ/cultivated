@@ -3361,4 +3361,9 @@ window.CE_CONTENT = {
 "zh": "支持方与鸣谢页",
 "en": "A page for who backs the site"
 }
+,
+"k1649": {
+"zh": "跳到正文",
+"en": "Skip to content"
+}
 };

@@ -44,6 +44,14 @@ export function activeTab(page) {
   return TABS.includes(base) ? base : "";
 }
 
+export function skipHrefFor(page, html) {
+  if (!/<base\s[^>]*href\s*=/i.test(html)) return "#main";
+  const clean = page
+    .replace(/(?:^|\/)index\.html$/, (m) => (m.startsWith("/") ? "/" : ""))
+    .replace(/\.html$/, "");
+  return clean + "#main";
+}
+
 export function syncNav({ siteDir = path.join(PROJECT, "site"), partialsDir, write = true, targets = TARGETS } = {}) {
   const partial = path.join(partialsDir || path.join(siteDir, "_partials"), "nav.html");
   if (!fs.existsSync(partial)) {
@@ -56,10 +64,10 @@ export function syncNav({ siteDir = path.join(PROJECT, "site"), partialsDir, wri
     pages: targets,
     write,
     transform(page, before) {
-      const navBlock = before.match(/<header[\s\S]*?<\/header>/);
+      const navBlock = before.match(/(?:<a\s+class="skip-link"[^>]*>[\s\S]*?<\/a>\s*)?<header[\s\S]*?<\/header>/);
       if (!navBlock) return { skip: true, reason: "没有 header" };
       const active = activeTab(page);
-      let nav = navTpl;
+      let nav = navTpl.replace("{{SKIP_HREF}}", skipHrefFor(page, before));
       for (const tab of TABS) {
         nav = nav.replace("{{CUR_" + tab + "}}", tab === active ? ' aria-current="page"' : "");
       }
