@@ -23,6 +23,11 @@
   background: color-mix(in srgb, var(--pv-ink) 94%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid color-mix(in srgb, var(--pv-line) 12%, transparent);
+  transition: transform var(--m-surface, 150ms) var(--m-ease-settle, ease);
+}
+.pv-bar.is-hidden { transform: translateY(-100%); }
+.ce-motion .pv-body .pv-bar {
+  transition: background-color var(--m-move) var(--m-ease-settle), transform var(--m-surface, 150ms) var(--m-ease-settle, ease);
 }
 .pv-back {
   display: inline-flex;
@@ -174,15 +179,15 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
-  .pv-body *, .pv-bar * {
+  .pv-body *, .pv-bar *, .pv-bar {
     transition-property: color, background-color, border-color, opacity !important;
     transition-duration: var(--m-feedback) !important;
   }
 }
 
-/* 窄屏：工具条允许收缩换行，避免右侧按钮顶出视口 */
+/* 窄屏：工具条允许收缩换行，顶栏高度随内容撑开，避免内容溢到幻灯片上 */
 @media (max-width: 560px) {
-  .pv-bar { flex-wrap: wrap; row-gap: 6px; }
+  .pv-bar { flex-wrap: wrap; row-gap: 6px; height: auto; min-height: var(--pv-bar-h); }
   .pv-tools { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
   .pv-title { flex: 1 1 100%; }
   .pv-btn { padding-inline: 10px; }
