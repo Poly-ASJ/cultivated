@@ -3362,8 +3362,44 @@ window.CE_CONTENT = {
 "en": "A page for who backs the site"
 }
 ,
+"k1650": {
+"zh": "第 {n} 次骑行订单截图",
+"en": "Bike ride #{n} order screenshot"
+}
+,
+"k1651": {
+"zh": "{m}日均步数截图",
+"en": "{m} daily average steps screenshot"
+}
+,
+"k1652": {
+"zh": "{m}步数达成日历截图",
+"en": "{m} step goal calendar screenshot"
+}
+,
+"k1653": {
+"zh": "账单原始记录缩略图",
+"en": "Bills raw record thumbnail"
+}
+,
+"k1654": {
+"zh": "骑行订单原始记录缩略图",
+"en": "Bike order pages thumbnail"
+}
+,
+"k1655": {
+"zh": "打卡与步数原始记录缩略图",
+"en": "Check-ins and steps thumbnail"
+}
+,
+"k1656": {
+"zh": "{title}材料缩略图",
+"en": "{title} evidence thumbnail"
+}
+,
 "k1649": {
 "zh": "跳到正文",
 "en": "Skip to content"
+}
 }
 };
